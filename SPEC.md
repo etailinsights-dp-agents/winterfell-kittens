@@ -690,13 +690,13 @@ Chunk 0 was merged on 26 December 2026 as pull request 3, and the preview is liv
 
 Chunk 1 turns the design system into working templates and ships Home, the page the owner approves the look on.
 
-- [ ] Write `_config.yml` and `_config.staging.yml`, with the permalink rules and the single business name.
-- [ ] Build the head include: title, description, canonical, sharing tags, verification tags, and `noindex` when the staging flag is on.
-- [ ] Build the header and its drawer menu from `_data/nav.yml`, and the footer.
-- [ ] Turn the color, type and spacing tokens into CSS, and self-host the two typefaces.
-- [ ] Build the shared parts: button, card, status label, gallery and form field.
-- [ ] Build Home with its current title, description and text, corrected only, with labeled placeholders where photos are still to come.
-- [ ] Wire the checks into `checks.yml`: build, markup, layout widths, text size, accessibility, links, speed budgets, and parity for Home.
+- [x] Write `_config.yml` and `_config.staging.yml`, with the permalink rules and the single business name.
+- [x] Build the head include: title, description, canonical, sharing tags, verification tags, and `noindex` when the staging flag is on.
+- [x] Build the header and its drawer menu from `_data/nav.yml`, and the footer.
+- [x] Turn the color, type and spacing tokens into CSS, and self-host the two typefaces.
+- [x] Build the shared parts: button, card, status label, gallery and form field.
+- [x] Build Home with its current title, description and text, corrected only, with labeled placeholders where photos are still to come.
+- [x] Wire the checks into `checks.yml`: build, markup, layout widths, text size, accessibility, links, speed budgets, and parity for Home.
 
 Done when:
 
@@ -704,6 +704,21 @@ Done when:
 - The owner has approved Home at 390 px and 1280 px on staging.
 
 Needs a hero photo under G5. The build can proceed on a placeholder, but her approval waits for the real photo.
+
+#### Status on 26 December 2026
+
+Chunk 1 is in pull request 4 on the branch `chunk-1-scaffold-home`, and its check passes on GitHub. Two things wait on the owner: her approval of Home at 390 px and 1280 px, and the photos for its two photo slots.
+
+| Part | State |
+| --- | --- |
+| Design tokens, the two typefaces, header, drawer menu, footer | Built. The fonts weigh 40 KB together and are served from the site itself |
+| Shared parts: button, kitten card, status label, gallery, form field, photo slot | Built, and shown on the preview’s parts page |
+| Home | Built with the Wix page’s title, description and text. The parity check finds 99% of its 282 distinct words kept, the one loss being a grammar fix |
+| Business markup and ownership tags | The markup is on Home and the tags are on every page, all printed from `_config.yml` |
+| Checks on GitHub | 288 tests pass. All 27 preview pages pass at seven widths in Chrome, and axe-core finds no WCAG 2.1 A or AA failure. Lighthouse on Home scores 100 for performance, accessibility and SEO, with the largest paint at 0.9 s and 54 KB transferred |
+| Phone layout of the Wix home page | Not compared yet. Home’s baseline was read from the desktop layout, and the phone layout is in the private snapshot |
+| Hero photo and nursery photo | Wait on gate G5. Labeled slots stand in, and they block a production build |
+| Owner approval of Home | Waits on the merge, which publishes Home to the preview |
 
 ### Chunk 2: Kittens
 
