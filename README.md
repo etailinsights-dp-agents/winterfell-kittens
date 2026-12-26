@@ -34,15 +34,8 @@ SPEC.md                 the site audit, the rebuild spec and the build plan
 
 ## One-time setup of the repo
 
-1. **Commit `Gemfile.lock`.** It pins every gem, and the workflows stop without it. Create it once, on a machine that can reach rubygems.org:
-
-   ```sh
-   bundle lock --add-platform x86_64-linux aarch64-linux arm64-darwin x86_64-darwin ruby
-   git add Gemfile.lock
-   ```
-
-2. **Switch on Pages.** In the repo's Settings, under Pages, set the source to **GitHub Actions**.
-3. **Protect `main`.** Require a pull request, and require the check named **Build and check** to pass before merging.
+1. **Switch on Pages.** In the repo's Settings, under Pages, set the source to **GitHub Actions**.
+2. **Protect `main`.** Require a pull request, and require the check named **Build and check** to pass before merging.
 
 ## Run it
 
@@ -92,3 +85,4 @@ python3 scripts/snapshot_site.py all                         # back up the live 
 - Every page sets its own `permalink`, with no trailing slash and no `.html`, matching its entry in the address list.
 - The repo is public. Never commit a buyer's or applicant's name, a private link or a secret.
 - `site-backup/snapshot/` is written by a script. Do not edit it by hand.
+- `Gemfile.lock` pins every gem, and the workflows stop without it. After changing the `Gemfile`, run `bundle lock` and commit the result.
