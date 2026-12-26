@@ -1,0 +1,43 @@
+# TEMPORARY, on a throwaway branch. Fetches the live site once and hands the pages over
+# as a short-lived artifact. Nothing is committed: the raw pages name buyers, and this
+# repo is public.
+name: Snapshot fetch (temporary)
+
+on:
+  push:
+    branches: ["run-snapshot/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    name: Fetch the live site
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          ruby: "false"
+
+      - name: Fetch every address
+        id: fetch
+        run: |
+          set +e
+          python3 scripts/snapshot_site.py fetch --out "$RUNNER_TEMP/wix-snapshot"
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: wix-snapshot
+          path: ${{ runner.temp }}/wix-snapshot
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Fail if a page could not be fetched
+        if: steps.fetch.outputs.status != '0'
+        run: exit 1
