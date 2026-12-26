@@ -1,55 +1,94 @@
-# Winterfell Kittens — New Website Build
+# Winterfell Siberian Kittens: the new website
 
-Rebuilding the Winterfell Siberian Kittens website from scratch.
+A rebuild of [winterfellsiberiankittens.com](https://www.winterfellsiberiankittens.com) as a static Jekyll site, replacing the Wix site.
 
-**Live site being replaced:** [winterfellsiberiankittens.com](https://www.winterfellsiberiankittens.com)
+**Status: Chunk 0 of the build plan (foundations).** Nothing on the live site has changed.
 
----
+The preview is published at <https://etailinsights-dp-agents.github.io/winterfell-kittens/> on every push to `main`. It is hidden from search engines, and its [preview map](https://etailinsights-dp-agents.github.io/winterfell-kittens/preview-map) lists every address with what is built so far.
 
-## 📦 Original Site Backup
+## The one rule
 
-A full backup of the original Wix site was captured on **2026-12-26** prior to the rebuild.
+The site's search rankings must survive the move. So every address the Wix site answers on keeps answering here, and no page is renamed.
 
-→ [`site-backup/`](./site-backup/) — raw HTML + cleaned text extracts for all 13 pages
+All 27 of those addresses live in one file, [`_data/legacy_urls.yml`](_data/legacy_urls.yml): 19 are rebuilt at their exact address and 8 retire behind a redirect to the nearest kept page. The redirect stubs, the preview's placeholders and the URL checks are all generated from that file. To add an address, add one entry there.
 
-Use the backup as a reference for:
-- Preserving copy and content during the rebuild
-- Understanding the original page structure
-- Checking what existed on any given page before it was replaced
+## What is in the repo
 
-The `site-backup/text-extracts/` folder has script-stripped readable versions of each page — the most useful reference for content work.
+```text
+_config.yml             production settings: the live address, the post address pattern
+_config.staging.yml     the three settings that differ on the preview: url, baseurl, staging
+_data/legacy_urls.yml   every live address and what it becomes
+_data/spike.yml         test pages for the address test on GitHub Pages (temporary)
+_layouts/ _includes/    page shells: default, redirect, placeholder, preview map
+_plugins/               redirect stubs, placeholders and the build guards
+_posts/                 the blog post, at its Wix address
+assets/                 styles (only the preview's, until Chunk 1)
+scripts/                the build script, the URL checks, the launch report, the Wix snapshot
+tests/                  tests for the build and the scripts
+.github/                checks on pull requests, the preview deploy, the Wix snapshot
+site-backup/            the backup of the Wix site, never published
+SPEC.md                 the site audit, the rebuild spec and the build plan
+```
 
----
+[`SPEC.md`](SPEC.md) is the full plan this repo follows: the audit of the Wix site, the rebuild spec, and the build plan in nine chunks.
 
-## 📋 Audit
+## One-time setup of the repo
 
-A full site audit was conducted at the same time as the backup. Key findings:
+1. **Commit `Gemfile.lock`.** It pins every gem, and the workflows stop without it. Create it once, on a machine that can reach rubygems.org:
 
-- Platform: Wix (684KB homepage, bloated/slow)
-- Duplicate H1 tags on homepage
-- Broken header hierarchy (H6 used for features, H4 for sections — skips H2/H3)
-- Inconsistent brand name across title tags, domain, and social
-- No LocalBusiness / Breeder schema (JSON-LD)
-- `/about` returns 404
-- URL slugs missing hyphens (e.g. `/availablekittens` → `/available-kittens`)
-- Strong content depth — FAQs, breed info, waitlist, kitten pickup guide are worth preserving
+   ```sh
+   bundle lock --add-platform x86_64-linux aarch64-linux arm64-darwin x86_64-darwin ruby
+   git add Gemfile.lock
+   ```
 
----
+2. **Switch on Pages.** In the repo's Settings, under Pages, set the source to **GitHub Actions**.
+3. **Protect `main`.** Require a pull request, and require the check named **Build and check** to pass before merging.
 
-## Pages to Build
+## Run it
 
-| New URL | Original URL | Notes |
+You need Ruby 3.3.6 with Bundler and Python 3.13.
+
+```sh
+bundle install
+pip install -r requirements.txt
+
+scripts/build.sh preview        # builds the preview into _site and checks every address
+python3 -m pytest               # runs the tests (they build the site for real)
+
+bundle exec jekyll serve --config _config.yml,_config.staging.yml
+# then open http://localhost:4000/winterfell-kittens/preview-map
+```
+
+## What the build refuses to do
+
+These rules are enforced by the build itself, in `_plugins/`, so they cannot be skipped.
+
+- **Settings that contradict each other.** A preview build must use its own address, and a production build must use the live one. A preview can never be published at the live address, and a production build can never carry the preview's `noindex`.
+- **A broken address list.** A duplicate, a misspelled field, a redirect to an address that is not kept, or a real page sitting on a retired address stops the build.
+- **Going live unfinished.** A production build stops while any kept address has no finished page, or while a fact is still listed under `confirm` in `_config.yml`. The preview shows the same list of blockers on its preview map.
+
+## What runs when
+
+| When | Workflow | What it does |
 |---|---|---|
-| `/` | `/` | Homepage |
-| `/available-kittens` | `/availablekittens` | |
-| `/kittens` | `/kittens` | Clarify vs available-kittens |
-| `/adoption-application` | `/adoptionapplication` | Key conversion page |
-| `/adoption-application/waitlist` | `/adoptionapplication/waitlist` | |
-| `/contact` | `/contact` | |
-| `/faq` | `/faqs` | |
-| `/blog` | `/blog` | |
-| `/kitten-pickup` | `/kittenpickup` | |
-| `/kitten-supplies` | `/kittensupplies` | |
-| `/parents-baby-book` | `/parentsbabybook` | |
-| `/siberian-breed` | `/siberianbreedinformation` + `/siberianbreedstandards` | Merge two pages |
-| `/about` | *(404 on original)* | Build fresh |
+| Every pull request | `checks.yml` | Builds the preview, checks every address in the built files, runs the tests, and posts one report on the pull request. |
+| Every push to `main` | `deploy.yml` | Builds and publishes the preview, then requests all 27 addresses from the published site (as written, with a trailing slash and with `.html`) and records how the host answered. |
+| By hand | `snapshot.yml` | Saves every page of the live Wix site in both layouts, writes the SEO snapshot to `site-backup/snapshot/` on a new branch, and stores the photos as a workflow artifact. |
+
+Each chunk of the build plan is one branch and one pull request. Merge with **Squash and merge**, so `main` holds one commit per chunk.
+
+## The checks, by hand
+
+```sh
+python3 scripts/check_urls.py built --site _site --staging   # the built files
+python3 scripts/check_urls.py live --staging                 # the published preview
+python3 scripts/launch_report.py                             # what still blocks a launch
+python3 scripts/snapshot_site.py all                         # back up the live Wix site
+```
+
+## Rules for anyone editing
+
+- Every internal link, image and stylesheet path goes through Jekyll's `relative_url` filter. The preview lives under `/winterfell-kittens`, and the URL check fails on a hard-coded root path.
+- Every page sets its own `permalink`, with no trailing slash and no `.html`, matching its entry in the address list.
+- The repo is public. Never commit a buyer's or applicant's name, a private link or a secret.
+- `site-backup/snapshot/` is written by a script. Do not edit it by hand.

@@ -1,0 +1,73 @@
+---
+layout: default
+---
+{%- assign kept = site.data.legacy_status | where: "action", "keep" -%}
+{%- assign retired = site.data.legacy_status | where: "action", "redirect" -%}
+{%- assign built = kept | where: "built", true -%}
+<section class="note">
+  <p class="eyebrow">Preview map</p>
+  <h1>Every address in this build</h1>
+  <p>The live site answers on {{ site.data.legacy_status | size }} addresses. This build answers on all of them: {{ kept | size }} are kept, {{ built | size }} of those are built so far, and {{ retired | size }} forward to a kept page.</p>
+  {%- if page.commit %}
+  <p>Built from commit <code data-build-commit="{{ page.commit }}">{{ page.commit | slice: 0, 7 }}</code>.</p>
+  {%- endif %}
+</section>
+
+<section>
+  <h2>Kept pages ({{ kept | size }})</h2>
+  <ul class="map">
+  {%- for row in kept %}
+    <li>
+      <a href="{{ row.url | relative_url }}">{{ row.path }}</a>
+      <span class="map-name">{{ row.name | escape }}</span>
+      {%- if row.built %}
+      <span class="label label-done">Built</span>
+      {%- else %}
+      <span class="label">Chunk {{ row.chunk }}, not built yet</span>
+      {%- endif %}
+    </li>
+  {%- endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>Retired addresses ({{ retired | size }})</h2>
+  <ul class="map">
+  {%- for row in retired %}
+    <li>
+      <a href="{{ row.path | relative_url }}">{{ row.path }}</a>
+      <span class="map-name">{{ row.was | escape }}</span>
+      <span class="label">Forwards to {{ row.to }}</span>
+    </li>
+  {%- endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2>Before launch ({{ site.data.launch_blockers | size }})</h2>
+  {%- if site.data.launch_blockers.size == 0 %}
+  <p>Nothing is blocking a production build.</p>
+  {%- else %}
+  <p>A production build stops while any of these remain.</p>
+  <ul class="plain">
+  {%- for blocker in site.data.launch_blockers %}
+    <li>{{ blocker | escape }}</li>
+  {%- endfor %}
+  </ul>
+  {%- endif %}
+</section>
+{%- if site.data.spike %}
+
+<section>
+  <h2>Address test pages</h2>
+  <p>These pages exist on the preview only. They show how the host maps an address to a file.</p>
+  <ul class="map">
+  {%- for fixture in site.data.spike %}
+    <li>
+      <a href="{{ fixture.permalink | relative_url }}">{{ fixture.permalink }}</a>
+      <span class="map-name">{{ fixture.asks | escape }}</span>
+    </li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

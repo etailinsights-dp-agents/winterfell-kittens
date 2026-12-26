@@ -1,8 +1,32 @@
 # Winterfell Siberian Kittens — Site Backup
 
-Backup of the original Wix site captured on **2026-12-26** prior to rebuild.
+Two backups of the original Wix site live here. Neither is ever published: the folder is left out of the build, and the URL check fails if any of it reaches the built site.
 
-Use this as a reference for content, copy, and structure decisions during the new build.
+## 1. `snapshot/` — the record the checks use
+
+Written by `scripts/snapshot_site.py` (the **Snapshot the live site** workflow). Do not edit it by hand.
+
+It covers all 27 addresses in `_data/legacy_urls.yml`, each in the desktop and the phone layout, and is what the parity checks compare the rebuilt site against.
+
+| Path | Holds |
+|---|---|
+| `snapshot/SUMMARY.md` | What was captured, and anything that needs attention |
+| `snapshot/raw/` | Every answer exactly as Wix sent it, gzipped: pages, sitemaps, `robots.txt`, the blog feed |
+| `snapshot/pages/<address>.json` | What search engines see: status, title, description, canonical, headings, links, structured data, images |
+| `snapshot/text/<address>.<layout>.txt` | The page's own text, without the site-wide menu and footer |
+| `snapshot/images.json` | Every image and where it is used. The photo files themselves are stored outside the repo |
+| `snapshot/sitemap.json` | The addresses in the live sitemaps, compared with the address list |
+| `snapshot/fetch.json` | The log of every request: when, status, size, checksum |
+
+`extract` can be re-run at any time without the network and always gives the same files from `raw/`:
+
+```sh
+python3 scripts/snapshot_site.py extract
+```
+
+## 2. The first backup (below)
+
+Captured on **2026-12-26** before the rebuild: 13 of the 27 addresses, desktop layout only, without images. It stays as a reference until `snapshot/` is in the repo, and can be removed after that.
 
 ## Pages
 

@@ -1,0 +1,26 @@
+# Test pages for the address spike on GitHub Pages (build plan, Chunk 0).
+#
+# They exist on the staging build only and answer one question each about how the
+# host maps an address to a file. scripts/check_urls.py requests every one of them
+# as written, with a trailing slash and with .html, and reports which file answered.
+#
+# Remove this file and _plugins/spike_fixtures.rb once the hosting review (gate G6)
+# has recorded the results.
+
+- permalink: /spike/file
+  asks: A page that is only a file, like most kept pages.
+
+- permalink: /spike/folder/
+  asks: A page that is only a folder with an index.
+
+- permalink: /spike/both
+  asks: A file that shares its name with a folder that has its own index.
+
+- permalink: /spike/both/
+  asks: The folder index next to that file.
+
+- permalink: /spike/parent
+  asks: A file that shares its name with a folder holding another page, like /adoptionapplication.
+
+- permalink: /spike/parent/child
+  asks: The page inside that folder, like /adoptionapplication/waitlist.

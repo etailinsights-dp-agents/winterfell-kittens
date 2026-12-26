@@ -1,0 +1,33 @@
+name: Set up the tools
+description: Installs the Ruby gems and the Python packages at the versions the repo pins.
+
+inputs:
+  ruby:
+    description: Install Ruby and the gems. Jobs that only run the Python scripts set this to false.
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    # Without a committed lockfile each run would pick its own gem versions.
+    - if: inputs.ruby == 'true'
+      shell: bash
+      run: |
+        if ! git ls-files --error-unmatch Gemfile.lock >/dev/null 2>&1; then
+          echo "::error title=Gemfile.lock is not committed::Run 'bundle lock --add-platform x86_64-linux aarch64-linux arm64-darwin x86_64-darwin ruby' and commit Gemfile.lock, so that every build uses the same gem versions."
+          exit 1
+        fi
+
+    # Reads the Ruby version from .ruby-version and installs the gems in Gemfile.lock.
+    - if: inputs.ruby == 'true'
+      uses: ruby/setup-ruby@v1
+      with:
+        bundler-cache: true
+
+    - uses: actions/setup-python@v7
+      with:
+        python-version-file: .python-version
+        cache: pip
+
+    - run: pip install --quiet -r requirements.txt
+      shell: bash

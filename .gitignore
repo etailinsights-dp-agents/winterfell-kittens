@@ -1,0 +1,21 @@
+# Jekyll output and caches
+_site/
+_site-production/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Ruby
+.bundle/
+vendor/
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Check reports written by the scripts. The underscore keeps Jekyll from publishing them.
+/_reports/
+
+# Photos pulled from Wix are stored outside the repo. Only the manifest is committed.
+/site-backup/snapshot/images/

@@ -1,0 +1,161 @@
+# Every address the Wix site answered on, and what each one becomes.
+#
+# This is the one list behind the redirect stubs, the staging placeholders,
+# the preview map and the URL checks. Nothing else in the repo repeats it.
+# Source: the four live sitemaps, read on 26 December 2026 (27 addresses).
+#
+# Fields
+#   path     The address exactly as it is live: lower case, no trailing slash, no .html.
+#   action   keep      The page is rebuilt at this exact address.
+#            redirect  The address retires behind a redirect stub.
+#   name     keep only. The page's name.
+#   chunk    keep only. The build chunk that delivers the real page.
+#   to       redirect only. The kept address it forwards to.
+#   was      redirect only. What the address holds on the Wix site.
+#   folder_style
+#            keep only, optional. Set to true to build the page as <path>/index.html.
+#            This is the fallback for an address that is also a folder, if the host
+#            cannot serve it as a file. The page then answers at <path>/.
+#
+# Adding an address (for example one that Search Console shows with clicks or links):
+# add one entry here. The build and the checks pick it up from this file.
+
+# Kept at their current address (19)
+
+- path: /
+  action: keep
+  name: Home
+  chunk: 1
+
+- path: /availablekittens
+  action: keep
+  name: Available Kittens
+  chunk: 2
+
+- path: /kittens
+  action: keep
+  name: Kitten gallery
+  chunk: 2
+
+- path: /adoptionapplication
+  action: keep
+  name: Adoption
+  chunk: 3
+
+- path: /adoptionapplication/waitlist
+  action: keep
+  name: Waitlist
+  chunk: 3
+
+- path: /sireandqueens
+  action: keep
+  name: Kings & Queens
+  chunk: 4
+
+- path: /titlesandshows
+  action: keep
+  name: Titles & shows
+  chunk: 4
+
+- path: /parentsbabybook
+  action: keep
+  name: Parents' baby book
+  chunk: 4
+
+- path: /testimonials
+  action: keep
+  name: Testimonials
+  chunk: 4
+
+- path: /siberianbreedinformation
+  action: keep
+  name: About Siberians
+  chunk: 5
+
+- path: /siberiancolorsandpatterns
+  action: keep
+  name: Colors & patterns
+  chunk: 5
+
+- path: /siberianbreedstandards
+  action: keep
+  name: Breed standard
+  chunk: 5
+
+- path: /kittensupplies
+  action: keep
+  name: Kitten supplies
+  chunk: 5
+
+- path: /kittenpickup
+  action: keep
+  name: Pickup and delivery
+  chunk: 5
+
+# The misspelling is part of the live address, so it stays.
+- path: /sold-litters-b-i/kittensocialziation
+  action: keep
+  name: How we raise our kittens
+  chunk: 5
+
+- path: /faqs
+  action: keep
+  name: FAQ
+  chunk: 5
+
+- path: /contact
+  action: keep
+  name: Contact
+  chunk: 5
+
+- path: /blog
+  action: keep
+  name: Blog
+  chunk: 5
+
+- path: /post/welcoming-your-winterfell-siberian-kitten-home-tips-for-a-smooth-transition
+  action: keep
+  name: "Blog post: Welcoming your Winterfell Siberian kitten home"
+  chunk: 5
+
+# Retired behind a redirect (8)
+
+- path: /sold-litter-a
+  action: redirect
+  to: /kittens
+  was: Archive of Litter A, 2023
+
+- path: /copy-of-kittens
+  action: redirect
+  to: /kittens
+  was: A second copy of the Litter A archive
+
+- path: /sold-litters-b-i
+  action: redirect
+  to: /kittens
+  was: Archive of about 44 kittens from eight litters, 2023 to 2024
+
+- path: /litter/a-litter---available
+  action: redirect
+  to: /kittens
+  was: Litter A listing from late 2023
+
+- path: /litter/blitter---available
+  action: redirect
+  to: /kittens
+  was: Litter listing from 2023
+
+- path: /litter/c-litter--waiting
+  action: redirect
+  to: /kittens
+  was: Litter listing from 2023
+
+- path: /book-online
+  action: redirect
+  to: /adoptionapplication
+  was: Empty booking page
+
+- path: /coming-soon-02
+  action: redirect
+  to: /kittenpickup
+  was: Placeholder for scheduling a pickup

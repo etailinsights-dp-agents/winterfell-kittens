@@ -1,0 +1,10 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | default: site.title | escape }}</title>
+{%- unless page.preview_only %}
+<link rel="canonical" href="{{ site.production_url }}{{ page.url }}">
+{%- endunless %}
+{%- if site.staging %}
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="{{ '/assets/css/preview.css' | relative_url }}">
+{%- endif %}
