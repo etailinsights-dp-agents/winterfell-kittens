@@ -39,7 +39,10 @@ def production_build(root: Path, destination: Path) -> tuple[int, str]:
         "build", "--source", str(root), "--destination", str(destination),
         "--config", str(root / "_config.yml"), "--disable-disk-cache",
     ]
-    process = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=600,
+    # Bundler looks for the Gemfile in the working folder. A copy of the site's source
+    # that has none is built with this repo's gems.
+    home = root if (root / "Gemfile").exists() else ROOT
+    process = subprocess.run(command, cwd=home, capture_output=True, text=True, timeout=600,
                              env={**os.environ, "JEKYLL_ENV": "production"})
     return process.returncode, _COLOR.sub("", process.stdout + process.stderr)
 
