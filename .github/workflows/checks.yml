@@ -1,5 +1,7 @@
-# Runs on every pull request: builds the preview site, checks every address in it,
-# runs the tests, and posts one report on the pull request.
+# Runs on every pull request: builds the preview site, checks every address, the
+# markup and each rebuilt page against what the Wix page said, opens every page in
+# Chrome at seven widths, measures speed, runs the tests, and posts one report on
+# the pull request.
 name: Checks
 
 on:
@@ -16,7 +18,7 @@ jobs:
   checks:
     name: Build and check
     runs-on: ubuntu-26.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
       pull-requests: write # to post the report as a comment
@@ -24,17 +26,31 @@ jobs:
       - uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup
+        with:
+          browser-tools: "true"
 
-      - name: Check privacy, build the preview site and check every address in it
+      - name: Check privacy, build the preview site, and check its addresses, markup and ranking parity
         run: scripts/build.sh preview
 
+      # The steps below run even when an earlier check failed, so that one report
+      # shows every result. Any failed step still fails the job.
+      - name: Check layout, text size, tap targets and accessibility at seven widths
+        if: ${{ !cancelled() }}
+        run: python3 scripts/check_layout.py --site _site --staging --report _reports/layout.md
+
+      - name: Measure speed and page weight with Lighthouse
+        if: ${{ !cancelled() }}
+        run: python3 scripts/check_speed.py --site _site --staging --report _reports/speed.md
+
       - name: Run the tests
+        if: ${{ !cancelled() }}
         run: |
           set -o pipefail
           mkdir -p _reports
           python3 -m pytest | tee _reports/pytest.txt
 
       - name: Report what still blocks a launch
+        if: ${{ !cancelled() }}
         run: python3 scripts/launch_report.py --report _reports/launch.md
 
       - name: Write the report
@@ -49,6 +65,14 @@ jobs:
             tail -n 1 _reports/privacy.txt 2>/dev/null || echo "The privacy check did not run."
             echo
             cat _reports/urls-built.md 2>/dev/null || echo "The preview site was not built."
+            echo
+            cat _reports/html.md 2>/dev/null || echo "The markup check did not run."
+            echo
+            cat _reports/parity.md 2>/dev/null || echo "The parity check did not run."
+            echo
+            cat _reports/layout.md 2>/dev/null || echo "The layout check did not run."
+            echo
+            cat _reports/speed.md 2>/dev/null || echo "The speed check did not run."
             echo
             echo "## Tests"
             echo

@@ -2,14 +2,27 @@
 
 from __future__ import annotations
 
+import yaml
+
 import launch_report
-from conftest import ROOT, add_page
+from conftest import ROOT, add_page, open_blockers, photo_slots, unbuilt
+
+
+def expected_summary() -> str:
+    """The summary line, counted from the source files instead of from the build."""
+    facts = len(yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))["confirm"])
+    slots = photo_slots(ROOT)
+    count = launch_report.count
+    return (f"**Not ready: {count(open_blockers(ROOT), 'blocker')}.** A production build stops while any remain: "
+            f"{count(len(unbuilt(ROOT)), 'page')} to build, {count(facts, 'fact')} to confirm, "
+            f"{count(sum(slots.values()), 'photo')} to add on {count(len(slots), 'page')}.")
 
 
 def test_the_repo_today_is_blocked_and_says_by_what():
     state, markdown = launch_report.report(ROOT)
     assert state == "blocked"
-    assert "**Not ready: 20 blockers.** A production build stops while any remain: 19 pages to build, 1 fact to confirm." in markdown
+    assert expected_summary() in markdown
+    assert "18 pages to build, 3 facts to confirm, 2 photos to add on 1 page." in markdown, "the state after Chunk 1"
     assert "- Unconfirmed in _config.yml: title. Gate G1: the one business name used everywhere" in markdown
     assert "- Not built yet: /availablekittens (Available Kittens, chunk 2)" in markdown
     assert "The site was not built" not in markdown
@@ -19,7 +32,7 @@ def test_blocked_only_fails_when_strict(capsys, tmp_path):
     assert launch_report.main(["--report", str(tmp_path / "launch.md")]) == 0
     assert launch_report.main(["--strict"]) == 1
     assert (tmp_path / "launch.md").read_text().startswith("## Launch readiness")
-    assert "Not ready: 20 blockers." in capsys.readouterr().out
+    assert expected_summary() in capsys.readouterr().out
 
 
 def test_a_finished_site_is_ready(launch_ready):

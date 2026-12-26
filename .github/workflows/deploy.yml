@@ -28,9 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # The tests open pages in Chrome and read them with axe-core, so they need the browser tools.
       - uses: ./.github/actions/setup
+        with:
+          browser-tools: "true"
 
-      - name: Check privacy, build the preview site and check every address in it
+      - name: Check privacy, build the preview site, and check its addresses, markup and ranking parity
         run: scripts/build.sh preview
 
       - name: Run the tests

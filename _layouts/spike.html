@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
-<section class="note">
-  <p class="eyebrow">Address test page</p>
-  <h1>{{ page.url }}</h1>
-  <p>{{ page.asks | escape }}</p>
-  <p>Served from the file <code data-spike-file="{{ page.spike_file }}">{{ page.spike_file }}</code>.</p>
+<section class="section">
+  <div class="wrap prose">
+    <h1>{{ page.url }}</h1>
+    <p class="preview-note"><strong>Address test page.</strong> {{ page.asks | escape }}</p>
+    <p>Served from the file <code data-spike-file="{{ page.spike_file }}">{{ page.spike_file }}</code>.</p>
+  </div>
 </section>

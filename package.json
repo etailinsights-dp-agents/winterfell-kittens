@@ -1,0 +1,13 @@
+{
+  "name": "winterfell-kittens-checks",
+  "description": "Tools for the checks only. Nothing here is part of the published site.",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "lighthouse": "13.9.1"
+  }
+}

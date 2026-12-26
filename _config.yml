@@ -4,7 +4,33 @@
 # overrides exactly three keys: url, baseurl and staging. _plugins/build_guards.rb
 # stops any build where those three disagree with each other.
 
+# The business. Each value is printed from here and nowhere else.
 title: Winterfell Siberian Kittens
+legal_name: Winterfell Siberians LLC
+location: Apex, NC (Raleigh area)
+# The same place in parts, for the business markup on the home page. The build
+# stops if location does not begin with "<locality>, <region>".
+address:
+  locality: Apex
+  region: NC
+  country: US
+email: Winterfellcats@gmail.com
+tica_verify_url: "https://tica.org/browse-all-breeders/?filter_by_breed=siberian"
+social:
+  - name: Instagram
+    url: "https://www.instagram.com/winterfellsiberiankittens"
+  - name: Facebook
+    url: "https://www.facebook.com/SiberianWinterfellcats"
+  - name: YouTube
+    url: "https://www.youtube.com/channel/UCR9RC1J8iIuaTIscacsmyXA"
+
+# The codes that prove ownership of the site to Google, Bing and Facebook. They are
+# copied from the Wix pages, where they are public, so that access survives the move.
+verification:
+  google-site-verification: tphMHNwQMIVS13BEXCpvTtYxBJ7CZwhTAF_Pmso1bzY
+  msvalidate.01: 5DDBC848AD9F4C6CA2272A168F001E0A
+  facebook-domain-verification: 4evj0a1nc15u6wnm1i7oc5k1r8r32v
+
 lang: en
 
 # The live address is written once. Canonical tags read production_url on every
@@ -17,6 +43,8 @@ baseurl: ""
 # fails while this list holds anything, so nothing unconfirmed can go live.
 confirm:
   title: "Gate G1: the one business name used everywhere"
+  legal_name: "Fact sheet: the legal name printed in the footer"
+  location: "Gate G4: the location wording"
 
 timezone: America/New_York
 
@@ -28,6 +56,8 @@ markdown: kramdown
 
 # Left out of the built site.
 exclude:
+  - package.json
+  - package-lock.json
   - README.md
   - SPEC.md
   - site-backup/

@@ -1,0 +1,7 @@
+{%- comment -%}
+  The business name as the site's mark, printed from the one value in _config.yml.
+  The first word and the rest sit in their own spans so that a phone can stack them.
+{%- endcomment -%}
+{%- assign words = site.title | split: " " -%}
+<span class="wordmark__first">{{ words | first | escape }}</span>
+{%- if words.size > 1 %} <span class="wordmark__rest">{{ words | slice: 1, words.size | join: " " | escape }}</span>{% endif -%}

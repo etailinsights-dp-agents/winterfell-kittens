@@ -1,0 +1,89 @@
+# What search engines read on the Wix page at / on 26 December 2026, and every
+# deliberate difference in the rebuilt page. scripts/check_parity.py compares the
+# built home page with this file on every build.
+#
+# Read by a person before it was committed: it names no buyer.
+
+path: /
+captured: 2026-12-26
+source: >-
+  site-backup/index.html, the desktop layout. The phone layout is in the private
+  snapshot and has not been compared with this file yet.
+
+title: "WinterfellCats | Siberian cat breeder"
+description: >-
+  Winterfellcats Siberian Cats specializes in healthy, well‑socialized,
+  hypoallergenic kittens from championship Siberian bloodlines—raised at home
+  near Raleigh, NC with love and integrity.
+  https://www.winterfellsiberiankittens.com/
+canonical: https://www.winterfellsiberiankittens.com
+
+# The Wix page has two top headings.
+h1:
+  - WinterfellCats Siberian Kittens
+  - 1 Year Health Guarantee
+
+# The Wix page carries two WebSite blocks and one LocalBusiness block. One of the
+# WebSite blocks describes a search box at /search, which the new site does not
+# have, so its SearchAction is not carried over. Google stopped showing that box
+# on 21 November 2024.
+structured_data:
+  - WebSite
+  - LocalBusiness
+
+changes:
+  - what: h1
+    was: WinterfellCats Siberian Kittens
+    now: "{title}"
+    why: >-
+      A page gets one top heading, and it is the one business name from
+      _config.yml (gate G1). The second top heading, the health guarantee,
+      stays on the page as a section heading.
+
+not_carried_over:
+  - text: 5 STAR RATINGS
+    why: The badge names no source for the rating (audit finding S5).
+
+# The page's own text, without the site-wide menu and footer.
+text: |
+  WinterfellCats Siberian Kittens
+  WinterfellCats is a boutique cattery specializing in exceptional Siberian kittens from international championship and therapy-cat bloodlines. Celebrated for their majestic beauty, lower allergenic potential, and affectionate, dog-like personalities, our kittens are lovingly raised in our spacious, cage-free family home, where they have room to explore, play, socialize and thrive.
+  5 STAR RATINGS
+  HYPOALLERGENIC
+  CHAMPION BLOODLINES
+  OUR ADOPTION PROCESS
+  VERIFY OUR TICA REGISTRATION
+  APPLY FOR A KITTEN
+  Show Gallery
+  Sires & Queens
+  Raised In-Home
+  Well-socialized kittens raised in a loving large clean home, 5 dedicated large rooms for nurseries & Litter robot trained
+  Hypoallergenic
+  Low Fel d 1 Siberians, known for reduced allergens
+  Kitten Health
+  Parents health tested,
+  30-day health insurance,
+  2 FVRCP vaccines,
+  1 year health guarantee & high quality food
+  Championship Bloodlines
+  International champion and therapy lineage with proven temperament
+  Why Families choose Winterfellcats?
+  Ethical Breeding
+  TICA best breeding standards, early queen retirement & health first breeding practices
+  No Cage Policy
+  Private Family Community
+  Exclusive Facebook group, growth updates in shared photo folders per litter
+  Dog-like Companions
+  Unique Beauty & Grace
+  Raised with Love
+  Winterfellcats Philosophy
+  We believe that welcoming a kitten into your family is more than a transaction; it's the beginning of a lifelong bond. Every Winterfell kitten is raised in our home with love, premium nutrition, early socialization, and age-appropriate veterinary care.
+  Following TICA guidelines, our kittens remain with us until at least 12-14 weeks of age, giving them the time they need to grow into confident, affectionate companions.
+  To make the experience even more special, each kitten is given a birth name inspired by the book series A Song of Ice and Fire, a tribute to our namesake and love for the magical world of Winterfell. Families on our waitlist or those with reserved kittens receive access to a shared photo and video folder, regularly updated so you can watch your kitten grow and revisit those memories anytime.
+  Once you join the waitlist for your kitten, we invite you to join our private Winterfellcats Facebook group, where over 100 families of Winterfell only adopters shares stories, updates, and adorable pictures as the kittens grow. It’s a space to stay connected, celebrate milestones, and enjoy the community of fellow Siberian lovers.
+  We’d be honored to match you with the perfect Winterfell Siberian kitten to bring love, companionship, and joy into your home.
+  1 Year Health Guarantee
+  We are dedicated to safeguarding the well-being of our Siberian kittens, recognizing that purchasing a Siberian kitten is a significant commitment.
+  Therefore, we place paramount importance on the fitness of our Siberian breeders to produce robust and healthy kittens. Our Siberian cat parents undergo comprehensive veterinary examinations, blood tests for disease screening, Cardiac HCM Exams (Echocardiography), and genetic testing.
+  These measures ensure our ability to confidently uphold our promise to clients by providing a one-year health guarantee against fatal genetic defects. If the kitten has a fatal genetic condition it will be replaced.
+  Free 30 day Trupanion Health Insurance for all kittens

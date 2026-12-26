@@ -1,0 +1,5 @@
+# Written by scripts/build_brand_images.py: the name and place drawn into the share
+# image and the icons. The build stops when these differ from _config.yml, so run
+# the script again after changing either.
+location: Apex, NC (Raleigh area)
+title: Winterfell Siberian Kittens

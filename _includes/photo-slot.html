@@ -1,0 +1,12 @@
+{%- comment -%}
+  A place where one of her photos will go. It says so in words, so nobody mistakes it
+  for a finished page, and a production build stops while any slot is left.
+
+    {% include photo-slot.html what="A portrait of one of our cats" shape="portrait" %}
+
+  shape: portrait (4:5), landscape (4:3) or arch (4:5 with a rounded top).
+{%- endcomment -%}
+<div class="photo-slot photo-slot--{{ include.shape | default: 'landscape' }}" data-photo-placeholder>
+  <p class="photo-slot__label">Photo to come</p>
+  <p class="photo-slot__what">{{ include.what | escape }}</p>
+</div>

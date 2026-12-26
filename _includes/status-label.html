@@ -1,0 +1,11 @@
+{%- comment -%}
+  A kitten's status, written in words from _data/statuses.yml.
+
+    {% include status-label.html status="available" %}
+
+  A status without a label there, such as placed, prints nothing.
+{%- endcomment -%}
+{%- assign known = site.data.statuses[include.status] -%}
+{%- if known -%}
+<span class="status status--{{ include.status | replace: '_', '-' }}">{{ known.label | escape }}</span>
+{%- endif -%}

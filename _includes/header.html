@@ -1,0 +1,33 @@
+{%- assign here = page.url | relative_url -%}
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="wordmark" href="{{ '/' | page_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{% include wordmark.html %}</a>
+    {%- comment %} Without scripts this link jumps to the full menu in the footer. With them it opens the drawer. {% endcomment %}
+    <a class="menu-button" href="#footer-menu" data-menu-button>Menu</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-site-nav>
+      <ul class="site-nav__list">
+      {%- for item in site.data.nav.menu %}
+        {%- if item.pages %}
+        {%- assign inside = false %}
+        {%- for sub in item.pages %}{% assign link = sub.url | page_url %}{% if link == here %}{% assign inside = true %}{% endif %}{% endfor %}
+        <li>
+          <details class="site-nav__group{% if inside %} is-here{% endif %}" name="site-nav">
+            <summary>{{ item.label | escape }}</summary>
+            <ul>
+            {%- for sub in item.pages %}
+              {%- assign link = sub.url | page_url %}
+              <li><a href="{{ link }}"{% if link == here %} aria-current="page"{% endif %}>{{ sub.label | escape }}</a></li>
+            {%- endfor %}
+            </ul>
+          </details>
+        </li>
+        {%- else %}
+        {%- assign link = item.url | page_url %}
+        <li><a class="site-nav__link" href="{{ link }}"{% if link == here %} aria-current="page"{% endif %}>{{ item.label | escape }}</a></li>
+        {%- endif %}
+      {%- endfor %}
+      </ul>
+    </nav>
+    <a class="button button--light site-header__apply" href="{{ site.data.nav.apply.url | page_url }}">{{ site.data.nav.apply.label | escape }}</a>
+  </div>
+</header>

@@ -15,7 +15,7 @@ Rebuild the site rather than patch it. The brand idea and the breeder’s creden
 
 Three rules drive every section of the spec. The first is the owner’s main concern and outranks the other two:
 
-1. **Rankings first.** Every page that exists today keeps its exact address, title, description and text at launch, so no ranking signal has to survive a redirect or a rewrite.
+1. **Rankings first.** Every page that exists today keeps its exact address, title, description and text at launch, so no ranking signal has to survive a redirect or a rewrite. The move from Wix to plain HTML does not itself affect ranking (Leaving Wix for plain HTML).
 2. **One responsive layout, real photos first.** One fluid layout replaces the separate desktop and phone layouts, and her own cats lead every page.
 3. **One source of truth.** Each fact (name, location, fees, dates, kitten status) is stored once and printed everywhere from that one place.
 
@@ -130,6 +130,41 @@ Six owner decisions gate the work. Each has a recommended default, so building c
 | G5 | Photos: who supplies originals, and whether themed AI art stays | She supplies originals. No AI image of a cat anywhere. Themed art only as background decoration. | Chunk 1 | Open |
 | G6 | Hosting and ownership: accept GitHub Pages’ business-use limit or deploy elsewhere, and who holds the repo, the domain and Search Console | Build host-neutral. She gets admin access to the repo and keeps the domain. Hosting is decided for now: GitHub Pages, reviewed before cutover (Stack and hosting). Her repo access, the domain and Search Console stay open. | Chunk 0 | Open |
 
+### Leaving Wix for plain HTML: the effect on search ranking
+
+Moving from Wix to plain HTML, also called raw or static HTML, does not lower a page’s ranking. Google ranks the page it receives, not the tool that made it. Moves lose rankings when addresses, titles or page text change, and the 19 kept pages keep all three at launch.
+
+**Google does not rank by platform.** Its [technical requirements](https://developers.google.com/search/docs/essentials/technical) for appearing in Search are three: its crawler is not blocked, the page loads, and the page has content to index. None of them names a website builder.
+
+In Google’s own video series, John Mueller said: “Hand-created webpages can be just as good” as those made by WordPress, Wix or Squarespace ([Search Engine Journal, July 2022](https://www.searchenginejournal.com/does-the-cms-matter-for-search-rankings/457580/)). In October 2025 he wrote that the mainstream builders do not differ in any basic way for search, and that static hosting is fine ([Search Engine Roundtable](https://www.seroundtable.com/google-best-cms-for-seo-40329.html)).
+
+**Every page is already HTML.** HTML is the format every web page arrives in, whoever built it. Wix writes that HTML for her, and [its SEO features](https://wix.com/seo/features) are settings that place standard tags in it. The rebuild writes the same tags directly.
+
+Google’s [JavaScript guide](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) says its crawler works well with pages whose HTML already holds all the content. Every page of the new site is built that way.
+
+**What Google reads on a page stays the same or improves.** A script checks most of these rows on every pull request, and the Cutover checklist covers the rest.
+
+| What Google reads | On Wix today | After the move |
+| --- | --- | --- |
+| Page address | 27 live addresses | 19 keep their exact address. 8 unlisted leftovers forward to a kept page. |
+| Title and description | Typed into the Wix editor | Copied unchanged. Only three descriptions that are missing or broken today are written fresh. |
+| Page text | As published | Carried over in full, with typos corrected |
+| Links between pages | 18 menu links on a computer, 9 on a phone | Every kept page in the menu or footer of every page, and the blog post linked from Blog |
+| Canonical tag, sitemap and `robots.txt` | Written by Wix | Written by the build, naming the same `www` addresses |
+| Business markup | `WebSite` and `LocalBusiness` blocks | The same two blocks |
+| Ownership tags for Google, Bing and Facebook | In the Wix pages | Copied into the new pages |
+| Secure connection | Certificate from Wix | Certificate from the new host |
+| Phone version | A separate layout fixed at 320 px wide | One layout that fits every screen |
+| Speed | Available Kittens loads 8.3 MB of page data and takes 7.4 s to be ready | A limit of 1.5 MB, with the main content shown within 2.5 s |
+
+**Two changes are ones Google measures.** Google [indexes and ranks from the phone version](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing) of a page and recommends one responsive layout, which the new site has. Its ranking systems also [use loading speed and layout stability](https://developers.google.com/search/docs/appearance/page-experience), which the speed limits target. Google still puts relevant content first, so this plan promises no gain from either.
+
+**What the move takes on.** Wix writes the sitemap, the canonical tags and `robots.txt`, compresses images and supplies the security certificate without being asked. After the move the build does the first four and the host supplies the certificate. Each has a rule under SEO and structured data.
+
+**What can still move.** GitHub Pages cannot send a server-side redirect, so the 8 retired addresses forward by meta refresh. Google’s [redirects guide](https://developers.google.com/search/docs/crawling-indexing/301-redirects) reads an instant one as permanent, but ranks a server-side redirect as the surest form, which is why gate G6 stays open. GitHub Pages also answers not-found when a kept address is typed with a trailing slash, which Wix accepts today. Chunk 6 closes that with forwarding stubs if the site stays on GitHub Pages. The new design also makes Google re-read every page, so positions can shift for a few weeks, as they would after a redesign inside Wix.
+
+[Ranking protection](#mykgy5atba4.44854) lists every remaining risk with its control.
+
 ### Ranking protection
 
 Keeping the search rankings the site has built is the owner’s first concern, so the launch changes the platform and the design and nothing else. Addresses, titles, descriptions and page text go live as they are today, and content improvements follow one at a time after the move has settled.
@@ -144,12 +179,12 @@ That follows Google’s own advice for site moves: [make changes one after the o
 | Titles and descriptions change | They shape how a page is matched to searches and who clicks | Carried over unchanged at launch | Nothing at launch |
 | Listings leave Available Kittens | The page loses the names, colors and places it may rank for | Earlier listings stay on the page, collapsed by litter, without family names | Low. Family names leave by design. |
 | A page is hidden from search by mistake | A stray `noindex` removes it from results | The production build fails if the staging flag is on, and the URL script checks every kept page after cutover | Very low |
-| The menu changes | A page loses the links that point to it | All 19 kept pages stay linked from every page, in the menu or the footer | Low |
-| A trailing slash | Wix answers `/availablekittens/` today. GitHub Pages may not. | Chunk 0 tests both forms. A host with server-side redirects answers both. | Depends on the host (gate G6) |
+| The menu changes | A page loses the links that point to it | The 18 kept pages stay linked from every page, in the menu or the footer, and the blog post stays linked from Blog | Low |
+| A trailing slash | Wix answers `/availablekittens/` today. GitHub Pages may not. | Tested on 26 December 2026: GitHub Pages answers 404 for the trailing-slash form of a kept page. A forwarding stub in a folder of the same name answers it, and so does a host with server-side redirects. Chunk 6 builds the stubs if the site stays on GitHub Pages. | Open until Chunk 6 or gate G6. The Search Console export will show whether any slash form has clicks or links. |
 | Photo addresses change | Image-search results point at Wix’s servers | The same photos stay on the same pages, with descriptive file names and alt text | Image search has to re-read every photo. No move off Wix avoids this. |
 | An address nobody listed | An old link returns not-found | The Search Console export adds every address with clicks or links to the legacy list | Low once the export is in |
 | The design changes | Google re-evaluates each page’s layout and content | The one change accepted at launch. It is the reason for the rebuild. | Some movement in the first weeks is possible |
-| A page and a folder share a name | /adoptionapplication and /sold-litters-b-i are each an address and also the folder for a page beneath them. A host can answer such a parent with a redirect to a trailing slash, or not at all. | Chunk 0 tests all four addresses on staging. The fallback builds the parent folder-style. The pages beneath never move. | If GitHub Pages needs the fallback, the application page answers through one server redirect. A host with server-side redirects avoids that. |
+| A page and a folder share a name | /adoptionapplication and /sold-litters-b-i are each an address and also the folder for a page beneath them. A host can answer such a parent with a redirect to a trailing slash, or not at all. | Tested on 26 December 2026: all four addresses answer 200 on GitHub Pages, so the folder-style fallback is not needed. The pages beneath never move. | Nothing on GitHub Pages |
 
 After launch:
 
@@ -173,7 +208,7 @@ The site is a Jekyll build in the existing GitHub repo, deployed as static files
 
 #### Hosting decision
 
-[GitHub’s limits page](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) says Pages is not meant as free hosting for an online business or for sites mainly used for commercial transactions. This site takes no payments, but it is a business site. Under gate G6 the owner either accepts that limit, or the same repo deploys unchanged to a static host without it, such as Cloudflare Pages or Netlify. Those hosts also offer true server-side 301 redirects. Check their current terms before choosing. Because keeping rankings is her first concern, a host with server-side redirects is the recommended default: it answers the 8 retired addresses with real 301s and can answer trailing-slash forms too. GitHub Pages remains workable, with those two weaknesses. Decision on 26 December 2026: the build and staging run on GitHub Pages for now, and the choice is reviewed before cutover with the Chunk 0 test results.
+[GitHub’s limits page](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) says Pages is not meant as free hosting for an online business or for sites mainly used for commercial transactions. This site takes no payments, but it is a business site. Under gate G6 the owner either accepts that limit, or the same repo deploys unchanged to a static host without it, such as Cloudflare Pages or Netlify. Those hosts also offer true server-side 301 redirects. Check their current terms before choosing. Because keeping rankings is her first concern, a host with server-side redirects is the recommended default: it answers the 8 retired addresses with real 301s and can answer trailing-slash forms too. GitHub Pages remains workable, with those two weaknesses. Decision on 26 December 2026: the build and staging run on GitHub Pages for now, and the choice is reviewed before cutover with the Chunk 0 test results. Those results are in: every listed address answers on GitHub Pages, and the trailing-slash form of a kept page answers 404 (Ranking protection).
 
 GitHub Pages limits to design for: a 1 GB repository, a 1 GB published site, 100 GB of traffic a month, and a 10-minute deploy. Photos are therefore resized before they are committed (Design system: Imagery).
 
@@ -328,6 +363,7 @@ One fluid layout, two typefaces and ten color tokens replace the two fixed layou
 | --- | --- | --- |
 | Page title (H1) | Cormorant Garamond 600 | 36 to 64 px |
 | Section heading (H2) | Cormorant Garamond 600 | 28 to 40 px |
+| Section lead, one line under a heading | Cormorant Garamond 600 | 20 to 24 px |
 | Sub-heading (H3) | Jost 600 | 20 to 24 px |
 | Body | Jost 400 | 17 to 18 px, line height 1.6 |
 | Labels and captions | Jost 500 | 14 to 15 px |
@@ -344,7 +380,7 @@ The palette keeps the colors that already read as her brand and drops the magent
 | `night` | `#15122B` | Hero and footer background |
 | `mist` | `#F2F1F4` | Page background |
 | `white` | `#FFFFFF` | Cards and form fields |
-| `plum` | `#410B3F` | Headings and links on light, primary buttons |
+| `plum` | `#410B3F` | Headings and links on light, primary buttons, and the closing band above the footer |
 | `lavender` | `#D8BBDD` | Accents and links on dark, secondary buttons |
 | `lilac` | `#BB8FC4` | Decorative rules and icons, on dark surfaces only |
 | `slate` | `#414047` | Secondary text and field borders on light |
@@ -363,6 +399,7 @@ These are the only text and background pairs allowed. All pass the 4.5 to 1 mini
 | `slate` on `white` | 10.3 |
 | `white` on `plum` | 15.6 |
 | `plum` on `lavender` | 9.0 |
+| `lavender` on `plum` | 9.0 |
 | `mist` on `night` | 16.2 |
 | `lavender` on `night` | 10.5 |
 | `white` on `green` | 6.2 |
@@ -373,14 +410,14 @@ These are the only text and background pairs allowed. All pass the 4.5 to 1 mini
 
 | Component | Rule |
 | --- | --- |
-| Header | Logo, menu and one Apply button. At most 64 px tall on phones. |
-| Button | Primary is a plum fill with white text. Secondary is a plum outline. One label style everywhere, in sentence case. |
+| Header | Logo, menu and one Apply button. At most 64 px tall on phones. Until her logo file arrives, the logo is the business name set in the display face. |
+| Button | Primary is a plum fill with white text. Secondary is a plum outline. One label style everywhere, in sentence case. On a dark surface the fill is lavender with plum text, and the outline is lavender. |
 | Kitten card | The photo first at a fixed 4:3 ratio, then name, facts, status label and action. |
 | Cat profile | Photo, names, color, origin, titles and health tests, in the same order for every cat. |
 | Gallery | Native sideways scroll with snap points and real buttons for arrows. No carousel library. |
 | FAQ item | Native expand and collapse. The whole question row is the tap target. |
 | Form field | Label above the field, 16 px text, 48 px tall, a visible focus ring, and errors written in words under the field. |
-| Footer | Legal name, email, social links, TICA mark and a computed year. No hashtags. |
+| Footer | Legal name, email, social links, TICA registration in words with its verification link, and a computed year. No hashtags. |
 
 #### Imagery
 
@@ -509,7 +546,7 @@ Search work in this build is preservation and hygiene: keep every address, descr
 | Sitemap and robots | Generated by `jekyll-sitemap`. `robots.txt` names the sitemap. Stubs, `/thanks` and staging are excluded. |
 | Verification tags | The Google, Bing and Facebook domain-verification tags on the current site are copied into the new pages, so access survives cutover |
 | Sharing | Open Graph tags on every page, with a self-hosted 1200 by 630 share image |
-| Structured data kept | The `WebSite` and `LocalBusiness` blocks the site has today, with the name from G1, Apex NC and her social links |
+| Structured data kept | The `WebSite` and `LocalBusiness` blocks the site has today, with the name from G1, Apex NC and her social links. They arrive with Home in Chunk 1. The Wix block that described a search box is not carried over: the new site has no search page, and Google stopped showing that box in November 2024. |
 | Structured data added | `Article` on blog posts. Nothing else in this build. |
 | Structured data not added | Review stars, FAQ markup for rich results, and `Offer` markup for kittens while no price is public |
 | Phone, hours and street address | In markup only if they are published on the page under G4 |
@@ -522,14 +559,14 @@ The build is accepted on numbers, and a script checks each number on every pull 
 | Area | Criterion | Checked by |
 | --- | --- | --- |
 | URLs | All 27 legacy addresses answer on staging: kept pages with status 200, retired ones with a redirect to the address in the URL plan | A script that reads `_data/legacy_urls.yml` |
-| Ranking parity | On every kept page the title, description, canonical address and H1 match the Chunk 0 snapshot, except changes listed in the pull request | A script comparing the build with the snapshot |
-| Text parity | Every kept page keeps at least 90% of the distinct words in its snapshot text, not counting content listed as not carried over | The same script |
+| Ranking parity | On every rebuilt page the title, description, canonical address and H1 match the page’s baseline, and its business markup is still there. A difference passes only when the baseline lists it with its reason. | A script comparing the build with the page’s file in site-backup/baseline/. A rebuilt page with no such file fails. |
+| Text parity | Every rebuilt page keeps at least 90% of the distinct words in its baseline text, not counting content listed as not carried over | The same script |
 | Indexing | No kept page carries `noindex` in a production build, and a production build fails if the staging flag is on | The build, and the URL script after cutover |
-| Links | No broken internal link or image | A link checker run on the built site |
+| Links | No broken internal link or image, and every kept page linked from the menu or the footer | The URL script on the built site, and the build itself for the menu |
 | Data | Every kitten, litter and cat record passes the Data model rules | A validation script |
 | Layout | No sideways scroll at 360, 390, 768, 1024, 1280, 1440 and 1920 px on any page | A headless-browser script comparing page width to window width |
-| Text size | No body text under 16 px and no label under 14 px | The same script |
-| Accessibility | No WCAG 2.1 AA failure on any page | An automated accessibility checker |
+| Text size | No body text under 16 px and no label under 14 px. Tap targets are at least 44 by 44 px, and the phone header is at most 64 px tall. | The same script |
+| Accessibility | No WCAG 2.1 AA failure on any page | axe-core on every page at 390 and 1280 px, in the same script |
 | Speed | Lighthouse on a simulated phone, for Home, Available Kittens and Adoption: performance 90 or higher, accessibility and SEO 95 or higher, largest paint within 2.5 s, layout shift 0.1 or lower | Lighthouse in the workflow |
 | Weight | Home transfers 1 MB or less on first load. Available Kittens transfers 1.5 MB or less before its collapsed listings are opened. JavaScript totals 50 KB or less across the site. | Lighthouse budgets |
 | Markup | One H1 per page, alt text on every image that is not a filename, a unique title and description | An HTML check script |
@@ -558,13 +595,13 @@ The site is built on GitHub Pages in nine chunks, each one pull request that mus
 - **Pull request report.** Each one states what is in the pull request and what is out of scope, the check counts as `N new | M relevant | K total`, what was verified by running it and what by reading it, and which owner inputs are still open.
 - **No push access.** A builder who cannot push delivers each chunk as a complete repository archive, never a diff.
 - **Placeholders.** A fact awaiting her answer is listed under `confirm` in `_config.yml` or marked `confirm: true` in its data record, and a photo slot awaiting an original shows a labeled placeholder. A production build fails while either remains.
-- **Wix snapshot.** The snapshot of the Wix site is private, because its pages name buyers. The chunk that rebuilds a page commits that page’s title, description, canonical address, H1 and text, read by a person first and without those names.
+- **Wix snapshot.** The snapshot of the Wix site is private, because its pages name buyers. The chunk that rebuilds a page commits that page’s title, description, canonical address, H1 and text, read by a person first and without those names. The file goes into site-backup/baseline/, and the parity check fails for a rebuilt page that has none.
 
 ### Setup before Chunk 0
 
 Three settings, one lockfile and two requests come first, and none of them waits on the owner’s decisions.
 
-- [ ] In the repo’s Pages settings, set the source to GitHub Actions
+- [x] In the repo’s Pages settings, set the source to GitHub Actions
 - [ ] Protect `main`: changes arrive by pull request, and the check named Build and check must pass before merging
 - [x] Give the builder a way to push: add the repo to the Claude GitHub App’s repository list for `etailinsights-dp-agents`
 - [x] Create `Gemfile.lock` and commit it. The workflows stop without it.
@@ -574,25 +611,29 @@ Three settings, one lockfile and two requests come first, and none of them waits
 ### Repo layout
 
 ```text
-_config.yml             production settings and the post address pattern
+_config.yml             the business name and place, the live address, the post address pattern
 _config.staging.yml     the three settings that differ on staging
 Gemfile, Gemfile.lock   Jekyll 4.4.1 on Ruby 3.3.14, every gem pinned
-_data/                  legacy_urls and spike (Chunk 0). Later: site, litters, kittens,
-                        cats, faqs, testimonials, supplies, nav
-_layouts/               default, redirect, placeholder, preview-map, spike. Later: page, post
-_includes/              head, preview-banner. Later: header, footer, kitten-card,
-                        cat-profile, gallery, status-label, form-field
-_plugins/               legacy_redirects, build_guards, spike_fixtures, winterfell
+package.json            Lighthouse and axe-core, for the checks only, pinned in package-lock.json
+_data/                  legacy_urls, nav, statuses, brand_images, spike. Later: litters, kittens,
+                        cats, faqs, testimonials, supplies
+_layouts/               default, redirect, placeholder, preview-map, preview-parts, spike.
+                        Later: page, post
+_includes/              head, structured-data, header, footer, wordmark, photo-slot, kitten-card,
+                        status-label, gallery, form-field, preview-banner. Later: cat-profile
+_plugins/               legacy_redirects, build_guards, spike_fixtures, winterfell (page_url filter)
 _posts/                 the blog article
-pages/                  one file per page, each with its permalink
-assets/                 css, js, fonts, img
-scripts/                build.sh, check_privacy, check_urls, launch_report, snapshot_site,
-                        page_facts, site_config, post_report.sh. Later: validate_data,
-                        check_parity, check_html, check_layout
+pages/                  one file per page, each with its permalink. Home so far
+assets/                 css, js, the two fonts with their licenses, the share image and icons
+scripts/                build.sh, check_privacy, check_urls, check_html, check_parity, check_layout,
+                        check_speed, launch_report, snapshot_site, page_facts, site_config,
+                        ghpages_emulator, build_fonts, build_brand_images, post_report.sh.
+                        Later: validate_data
 tests/                  tests for the build and for every script
 .github/workflows/      checks.yml, deploy.yml, snapshot.yml
 .github/actions/setup/  the tool versions the workflows install
-site-backup/            the first backup. The full snapshot is private and never committed
+site-backup/            baseline/ holds what each rebuilt Wix page said. The first backup sits
+                        beside it. The full snapshot is private and never committed
 SPEC.md                 this document
 README.md               run it, set up the repo, edit data, add a kitten, add a post, hand over
 ```
@@ -604,12 +645,12 @@ The build runs as eight chunks to launch, each one pull request that passes the 
 | Chunk | Delivers | Needs first |
 | --- | --- | --- |
 | 0. Foundations | A fresh backup of all 27 addresses with their images. An SEO snapshot of each: title, description, canonical, headings, text and links. The Search Console baseline, with every address that has clicks or links added to the legacy list. A staging spike that proves the URL rules, trailing-slash forms included, with the results recorded for the hosting review. | G6, Search Console access |
-| 1. Scaffold and Home | The Jekyll project, config, design tokens, header, footer and Home, with the checks running | G5 for the hero photo |
+| 1. Scaffold and Home | The Jekyll project, config, design tokens, header, footer, the shared parts, and Home with its business markup, with the checks running | G5 for the hero photo |
 | 2. Kittens | Data files and validation, Available Kittens, the Kitten gallery, and the editing workflow | G2, kitten photos |
 | 3. Adoption | Adoption, Waitlist, the application form and the thank-you page | G3 |
 | 4. Our cats | Kings & Queens, Titles & shows, Parents’ baby book and Testimonials | Cat photos and facts |
 | 5. Content pages | The three breed pages, Supplies, Pickup, How we raise our kittens, FAQ, Contact, Blog and its post, About | G4, and her text for the kitten-raising page |
-| 6. Redirects and search | The 8 stubs, the not-found page, sitemap, feed, verification tags, structured data, the parity checks, and a full check run | Nothing new |
+| 6. Redirects and search | The not-found page, trailing-slash stubs if the site stays on GitHub Pages, sitemap, robots.txt, feed, Article markup on the post, and a full check run | Nothing new |
 | 7. Launch | Owner review on staging, fact-sheet sign-off, cutover, and weekly follow-up for eight weeks | G1, domain access |
 | 8. Improvements | One measured change at a time: fresh titles and descriptions, old listings moved to the Kitten gallery, long pages tightened | Four stable weeks after launch |
 
@@ -619,11 +660,11 @@ Chunk 0 captures everything worth keeping from Wix and proves the address rules 
 
 - [ ] Re-run the backup from the sitemap: all 27 addresses in the desktop and the phone layout, with a manifest of every image. The backup names buyers, so it is stored privately and never committed. The image files are stored with it.
 - [ ] Write the SEO snapshot for each address: status, title, description, canonical, headings, body text, internal links and structured data. It is part of the private backup.
-- [ ] Create `_data/legacy_urls.yml` with the 27 addresses and what each becomes.
+- [x] Create `_data/legacy_urls.yml` with the 27 addresses and what each becomes.
 - [ ] Export Search Console data once access arrives: pages, queries, clicks and links for 16 months. Add any address with clicks or links to the legacy list.
-- [ ] Set up the Jekyll skeleton, the `Gemfile`, and the `checks.yml`, `deploy.yml` and `snapshot.yml` workflows, and publish a staging site with `noindex`, the Preview banner and a preview map of every address.
-- [ ] Run the address spike on staging. Until its page is built, each kept address answers with a labeled placeholder, each retired address answers with its stub, and six test pages under `/spike/` show how the host maps an address to a file. Request each as written, with a trailing slash and with `.html`.
-- [ ] Record the spike results in the pull request, switch any failing parent to folder-style, and note what the hosting review needs to know.
+- [x] Set up the Jekyll skeleton, the `Gemfile`, and the `checks.yml`, `deploy.yml` and `snapshot.yml` workflows, and publish a staging site with `noindex`, the Preview banner and a preview map of every address.
+- [x] Run the address spike on staging. Until its page is built, each kept address answers with a labeled placeholder, each retired address answers with its stub, and six test pages under `/spike/` show how the host maps an address to a file. Request each as written, with a trailing slash and with `.html`.
+- [x] Record the spike results in the pull request, switch any failing parent to folder-style, and note what the hosting review needs to know.
 
 Done when:
 
@@ -633,29 +674,29 @@ Done when:
 
 #### Status on 26 December 2026
 
-Chunk 0 is in pull request 3 on the branch `chunk-0-foundations`, and its check passes on GitHub. Three results still wait on a step outside the code: a private home for the backup, the first deploy, and the owner’s Search Console access.
+Chunk 0 was merged on 26 December 2026 as pull request 3, and the preview is live at the staging address. Its address test ran on GitHub Pages the same day. Two results still wait on a step outside the code: a private home for the backup, and the owner’s Search Console access.
 
 | Part | State |
 | --- | --- |
-| Address list, redirect stubs, preview placeholders, preview map, build guards | Built. 170 tests pass on GitHub with Jekyll 4.4.1 and Ruby 3.3.14 |
+| Address list, redirect stubs, preview placeholders, preview map, build guards | Built and merged |
 | Privacy check, URL check, launch report, snapshot script | Built and tested. The privacy check and the URL check run before and after every build |
-| Workflows | The checks run green on pull request 3. The deploy runs at the first merge. The snapshot fetch ran once on a GitHub runner |
+| Workflows | The checks ran green on pull request 3, and the deploy published the preview on 26 December 2026. The snapshot fetch ran once on a GitHub runner |
 | `Gemfile.lock` | Committed |
 | Backup and SEO snapshot of the 27 addresses | Fetched on 26 December 2026: 27 of 27 addresses answered in both layouts. The copy is a workflow artifact that expires on 27 December, so it still needs a private, lasting home |
-| Address spike on GitHub Pages | Waits on the Pages setting and the first deploy, which posts the results on the pull request |
+| Address test on GitHub Pages | Run on 26 December 2026 against the published preview. All 27 listed addresses answer as planned. A page and a folder of the same name both answer, so no folder-style fallback is needed. The trailing-slash form of a kept page answers 404, and the `.html` form answers 200. The full table is in the report on [pull request 3](https://github.com/etailinsights-dp-agents/winterfell-kittens/pull/3) |
 | Search Console export | Waits on the owner’s access |
 
 ### Chunk 1: Scaffold and Home
 
 Chunk 1 turns the design system into working templates and ships Home, the page the owner approves the look on.
 
-- [ ] Write `_config.yml` and `_config.staging.yml`, with the permalink rules and the single business name.
-- [ ] Build the head include: title, description, canonical, sharing tags, verification tags, and `noindex` when the staging flag is on.
-- [ ] Build the header and its drawer menu from `_data/nav.yml`, and the footer.
-- [ ] Turn the color, type and spacing tokens into CSS, and self-host the two typefaces.
-- [ ] Build the shared parts: button, card, status label, gallery and form field.
-- [ ] Build Home with its current title, description and text, corrected only, with labeled placeholders where photos are still to come.
-- [ ] Wire the checks into `checks.yml`: build, markup, layout widths, text size, accessibility, links, speed budgets, and parity for Home.
+- [x] Write `_config.yml` and `_config.staging.yml`, with the permalink rules and the single business name.
+- [x] Build the head include: title, description, canonical, sharing tags, verification tags, and `noindex` when the staging flag is on.
+- [x] Build the header and its drawer menu from `_data/nav.yml`, and the footer.
+- [x] Turn the color, type and spacing tokens into CSS, and self-host the two typefaces.
+- [x] Build the shared parts: button, card, status label, gallery and form field.
+- [x] Build Home with its current title, description and text, corrected only, with labeled placeholders where photos are still to come.
+- [x] Wire the checks into `checks.yml`: build, markup, layout widths, text size, accessibility, links, speed budgets, and parity for Home.
 
 Done when:
 
@@ -663,6 +704,21 @@ Done when:
 - The owner has approved Home at 390 px and 1280 px on staging.
 
 Needs a hero photo under G5. The build can proceed on a placeholder, but her approval waits for the real photo.
+
+#### Status on 26 December 2026
+
+Chunk 1 is in pull request 4 on the branch `chunk-1-scaffold-home`, and its check passes on GitHub. Two things wait on the owner: her approval of Home at 390 px and 1280 px, and the photos for its two photo slots.
+
+| Part | State |
+| --- | --- |
+| Design tokens, the two typefaces, header, drawer menu, footer | Built. The fonts weigh 40 KB together and are served from the site itself |
+| Shared parts: button, kitten card, status label, gallery, form field, photo slot | Built, and shown on the preview’s parts page |
+| Home | Built with the Wix page’s title, description and text. The parity check finds 99% of its 282 distinct words kept, the one loss being a grammar fix |
+| Business markup and ownership tags | The markup is on Home and the tags are on every page, all printed from `_config.yml` |
+| Checks on GitHub | 288 tests pass. All 27 preview pages pass at seven widths in Chrome, and axe-core finds no WCAG 2.1 A or AA failure. Lighthouse on Home scores 100 for performance, accessibility and SEO, with the largest paint at 0.9 s and 54 KB transferred |
+| Phone layout of the Wix home page | Not compared yet. Home’s baseline was read from the desktop layout, and the phone layout is in the private snapshot |
+| Hero photo and nursery photo | Wait on gate G5. Labeled slots stand in, and they block a production build |
+| Owner approval of Home | Waits on the merge, which publishes Home to the preview |
 
 ### Chunk 2: Kittens
 
@@ -742,10 +798,10 @@ Needs G4 and her text for How we raise our kittens. Her own story for About can 
 
 Chunk 6 finishes the plumbing that protects the rankings and runs every check across the whole site.
 
-- [ ] Write `_plugins/legacy_redirects.rb` and the redirect layout, so the 8 stubs are generated from the legacy list.
 - [ ] Build the not-found page with its one retry without a trailing slash.
-- [ ] Add the sitemap, `robots.txt`, the carried-over structured data, and `Article` markup on the post.
-- [ ] Finish `check_urls` and `check_parity`, and run them over all 27 addresses and all 19 kept pages.
+- [ ] If the site stays on GitHub Pages, build a forwarding stub for the trailing-slash form of each kept address, and let the URL check accept it.
+- [ ] Add the sitemap, `robots.txt` and `Article` markup on the post. Each page’s carried-over business markup arrives with the page, starting with Home in Chunk 1.
+- [ ] Run `check_urls` over all 27 addresses and `check_parity` over all 19 kept pages.
 - [ ] Complete the README: run the site locally, edit data, add a kitten, add a post, hand the site over.
 
 Done when:
@@ -875,7 +931,7 @@ The measurements below are single runs from 26 December 2026 in desktop Chrome. 
 
 Not verified:
 
-- How Jekyll and GitHub Pages serve the unhyphenated paths, including their trailing-slash forms. Chunk 0 proves this on staging.
+- Whether any trailing-slash form of a kept address has clicks or links. GitHub Pages answers those forms with 404, as the address test on 26 December 2026 showed.
 - A physical phone and real-device load times.
 - Two of the three `/litter/` pages, which were not read.
 - Search Console data, which needs the owner’s access.
@@ -893,4 +949,13 @@ Sources:
 - [GitHub Docs: GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 - [GitHub Docs: Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 - [Cloudflare: Redirects](https://developers.cloudflare.com/pages/configuration/redirects/) and [Netlify: Redirects](https://docs.netlify.com/routing/redirects/), for server-side 301 support
+- [Google: Search technical requirements](https://developers.google.com/search/docs/essentials/technical)
+- [Google: JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [Google: Mobile-first indexing best practices](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing)
+- [Google: Understanding page experience in Search results](https://developers.google.com/search/docs/appearance/page-experience)
+- [Search Engine Journal: Does the CMS matter for search rankings?](https://www.searchenginejournal.com/does-the-cms-matter-for-search-rankings/457580/), 13 July 2022, reporting John Mueller in Google’s Ask Googlebot series
+- [Search Engine Roundtable: Google’s John Mueller on best CMSs for SEO](https://www.seroundtable.com/google-best-cms-for-seo-40329.html), 28 October 2025
+- [Wix: SEO features](https://wix.com/seo/features)
+- [Google Search Central: Farewell, sitelinks search box](https://developers.google.com/search/blog/2024/10/sitelinks-search-box), 21 October 2024
+- [Address test on GitHub Pages](https://github.com/etailinsights-dp-agents/winterfell-kittens/pull/3), the published-site report on pull request 3, 26 December 2026
 - The repo backup in `site-backup/`, captured 26 December 2026

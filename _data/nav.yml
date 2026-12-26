@@ -1,0 +1,61 @@
+# The one menu. The header, the phone drawer and the footer all print it, so every
+# screen size shows the same items in the same order.
+#
+# Every kept address in legacy_urls.yml must be reachable from here. The home page is
+# reached through the name in the header, and the blog post through the blog.
+# scripts/check_urls.py fails the build if a kept page is left out.
+
+menu:
+  - label: Available Kittens
+    url: /availablekittens
+
+  - label: Adoption
+    pages:
+      - label: How it works and application
+        url: /adoptionapplication
+      - label: Waitlist
+        url: /adoptionapplication/waitlist
+      - label: Pickup and delivery
+        url: /kittenpickup
+      - label: Kitten supplies
+        url: /kittensupplies
+      - label: How we raise our kittens
+        url: /sold-litters-b-i/kittensocialziation
+
+  - label: Our Cats
+    pages:
+      - label: Kings & Queens
+        url: /sireandqueens
+      - label: Titles & shows
+        url: /titlesandshows
+      - label: Parents' baby book
+        url: /parentsbabybook
+      - label: Kitten gallery
+        url: /kittens
+
+  - label: The Breed
+    pages:
+      - label: About Siberians
+        url: /siberianbreedinformation
+      - label: Colors & patterns
+        url: /siberiancolorsandpatterns
+      - label: Breed standard
+        url: /siberianbreedstandards
+
+  - label: FAQ
+    url: /faqs
+
+  - label: Contact
+    url: /contact
+
+# Linked from the footer only. About joins this list when its page is built in Chunk 5.
+footer:
+  - label: Testimonials
+    url: /testimonials
+  - label: Blog
+    url: /blog
+
+# The one button in the header.
+apply:
+  label: Apply
+  url: /adoptionapplication#apply

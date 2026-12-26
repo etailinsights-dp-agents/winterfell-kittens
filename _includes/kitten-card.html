@@ -1,0 +1,31 @@
+{%- comment -%}
+  One kitten: the photo first, then the name, the facts, the status in words and,
+  for an available kitten, the way to apply.
+
+    {% include kitten-card.html name="Arya" sex="female" color="blue and white"
+       born="October 30, 2026" go_home="January 22, 2027" status="available" photo="/assets/img/kittens/arya-1.jpg" %}
+
+  Without a photo the card shows a labeled photo slot.
+{%- endcomment -%}
+<article class="card">
+  <div class="card__photo">
+    {%- if include.photo %}
+    <img src="{{ include.photo | relative_url }}" alt="{{ include.name | escape }}, {{ include.color | escape }} {{ include.sex | escape }} kitten" width="800" height="600" loading="lazy">
+    {%- else %}
+    {%- capture what %}A photo of {{ include.name }}{% endcapture %}
+    {% include photo-slot.html what=what %}
+    {%- endif %}
+  </div>
+  <div class="card__body">
+    <h3>{{ include.name | escape }}</h3>
+    <ul class="card__facts">
+      <li>{{ include.color | capitalize | escape }} {{ include.sex | escape }}</li>
+      <li>Born {{ include.born | escape }}</li>
+      <li>Goes home {{ include.go_home | escape }}</li>
+    </ul>
+    <p>{% include status-label.html status=include.status %}</p>
+    {%- if include.status == "available" %}
+    <a class="button" href="{{ site.data.nav.apply.url | page_url }}">Apply for {{ include.name | escape }}</a>
+    {%- endif %}
+  </div>
+</article>
