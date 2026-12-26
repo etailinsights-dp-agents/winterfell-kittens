@@ -1,31 +1,58 @@
 {%- comment -%}
-  One kitten: the photo first, then the name, the facts, the status in words and,
-  for an available kitten, the way to apply.
+  One kitten: the photo first, then the name, the facts, the status in words, any
+  note and, for an available kitten, the way to apply.
 
-    {% include kitten-card.html name="Arya" sex="female" color="blue and white"
-       born="October 30, 2026" go_home="January 22, 2027" status="available" photo="/assets/img/kittens/arya-1.jpg" %}
+    {% include kitten-card.html kitten=kitten apply=true level=3 %}
 
-  Without a photo the card shows a labeled photo slot.
+  kitten:  an entry of site.data.kitten_lists (made by _plugins/kitten_data.rb).
+  apply:   set to true to show the Apply button on an available kitten.
+  level:   the heading level of the name. Default 3.
+  grouped: set to true when the card sits under its litter's own heading, which
+           then names the litter.
+
+  A kitten that is still here and has no photo shows a labeled photo slot. A kitten
+  that is home shows its photo if it has one, and no slot.
 {%- endcomment -%}
-<article class="card">
+{%- assign kitten = include.kitten -%}
+{%- assign level = include.level | default: 3 -%}
+<article class="card{% unless kitten.here or kitten.photos.first %} card--plain{% endunless %}" id="{{ kitten.anchor }}">
+  {%- if kitten.photos.first %}
   <div class="card__photo">
-    {%- if include.photo %}
-    <img src="{{ include.photo | relative_url }}" alt="{{ include.name | escape }}, {{ include.color | escape }} {{ include.sex | escape }} kitten" width="800" height="600" loading="lazy">
-    {%- else %}
-    {%- capture what %}A photo of {{ include.name }}{% endcapture %}
-    {% include photo-slot.html what=what %}
-    {%- endif %}
+    {% include photo.html photo=kitten.photos.first alt=kitten.alt sizes="(min-width: 1200px) 352px, (min-width: 900px) 30vw, (min-width: 600px) 46vw, 92vw" %}
   </div>
+  {%- elsif kitten.here %}
+  <div class="card__photo">
+    {%- capture what %}A photo of {{ kitten.name }}{% endcapture %}
+    {% include photo-slot.html what=what %}
+  </div>
+  {%- endif %}
   <div class="card__body">
-    <h3>{{ include.name | escape }}</h3>
+    <h{{ level }}>{{ kitten.name | escape }}</h{{ level }}>
     <ul class="card__facts">
-      <li>{{ include.color | capitalize | escape }} {{ include.sex | escape }}</li>
-      <li>Born {{ include.born | escape }}</li>
-      <li>Goes home {{ include.go_home | escape }}</li>
+      <li>{{ kitten.color | escape }}, {{ kitten.sex }}</li>
+      {%- if kitten.litter.title and include.grouped != true %}
+      <li>{{ kitten.litter.title | escape }}</li>
+      {%- endif %}
+      <li>Born <time datetime="{{ kitten.born | date: '%Y-%m-%d' }}">{{ kitten.born | long_date }}</time>
+        {%- if kitten.here %}<span data-born="{{ kitten.born | date: '%Y-%m-%d' }}"></span>{% endif %}</li>
+      {%- if kitten.here %}
+      <li>Goes home around <time datetime="{{ kitten.go_home | date: '%Y-%m-%d' }}">{{ kitten.go_home | long_date }}</time></li>
+      {%- endif %}
     </ul>
-    <p>{% include status-label.html status=include.status %}</p>
-    {%- if include.status == "available" %}
-    <a class="button" href="{{ site.data.nav.apply.url | page_url }}">Apply for {{ include.name | escape }}</a>
+    {%- if kitten.here %}
+    <p>{% include status-label.html status=kitten.status %}</p>
+    {%- endif %}
+    {%- for note in kitten.notes %}
+    <p class="card__note">{{ note | escape }}</p>
+    {%- endfor %}
+    {%- if kitten.litter.collaboration and include.grouped != true %}
+    <p class="card__note">Winterfell international breeder collaboration.</p>
+    {%- endif %}
+    {%- if kitten.pedigree_url %}
+    <p class="card__note"><a href="{{ kitten.pedigree_url | escape }}">Pedigree of {{ kitten.name | escape }}</a></p>
+    {%- endif %}
+    {%- if include.apply and kitten.status == "available" %}
+    <a class="button" href="{{ site.data.nav.apply.url | page_url }}">Apply for {{ kitten.name | escape }}</a>
     {%- endif %}
   </div>
 </article>

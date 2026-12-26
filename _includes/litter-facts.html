@@ -1,0 +1,23 @@
+{%- comment -%}
+  One line of facts about a group of kittens from one litter: when they were born,
+  how many the list holds, and whether they came through the breeder collaboration.
+  The birth date is left out where it already is the group's heading.
+
+    {% include litter-facts.html litter=litter %}
+
+  litter: a group from site.data.kitten_lists, with its kittens.
+{%- endcomment -%}
+{%- assign litter = include.litter -%}
+{%- assign facts = "" | split: "" -%}
+{%- if litter.title %}
+  {%- capture fact %}Born <time datetime="{{ litter.born | date: '%Y-%m-%d' }}">{{ litter.born | long_date }}</time>{% endcapture %}
+  {%- assign facts = facts | push: fact %}
+{%- endif %}
+{%- if litter.kittens.size > 0 %}
+  {%- capture fact %}{{ litter.kittens.size }} {% if litter.kittens.size == 1 %}kitten{% else %}kittens{% endif %}{% endcapture %}
+  {%- assign facts = facts | push: fact %}
+{%- endif %}
+{%- if litter.collaboration %}
+  {%- assign facts = facts | push: "Winterfell international breeder collaboration" %}
+{%- endif %}
+{{- facts | join: ", " -}}

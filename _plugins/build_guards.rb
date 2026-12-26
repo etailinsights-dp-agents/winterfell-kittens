@@ -11,9 +11,11 @@
 #    must agree.
 #
 # 2. Launch blockers stop a production build:
-#      a fact in _config.yml still listed under confirm,
+#      a fact still listed under confirm: in _config.yml, in _data/site.yml, in a
+#      page's front matter, or on a kitten or litter record,
 #      a kept address from _data/legacy_urls.yml with no finished page,
-#      a photo slot still waiting for one of her photos.
+#      a photo slot still waiting for one of her photos, on a page or for a kitten
+#      that is still here.
 #    A preview build lists the same blockers on its preview map and carries on.
 #
 # 3. Copies that have fallen behind stop every build:
@@ -57,6 +59,10 @@ module Winterfell
         unless baseurl.empty?
           problems << "baseurl is #{baseurl.inspect} but staging is off. A production build is served from the root."
         end
+      end
+
+      unless config["date_format"].is_a?(String) && !config["date_format"].strip.empty?
+        problems << "date_format must say how a date is written, such as \"%B %-d, %Y\". It is #{config["date_format"].inspect}."
       end
 
       address = config["address"]
@@ -125,11 +131,42 @@ module Winterfell
       problems
     end
 
-    def launch_blockers(site)
+    # One line per open question: where it is, what it is about, and the question.
+    def confirm_blockers(site)
       blockers = []
       (site.config["confirm"] || {}).each do |key, reason|
         blockers << "Unconfirmed in _config.yml: #{key}. #{reason}"
       end
+      settings = site.data["site"]
+      ((settings.is_a?(Hash) && settings["confirm"]) || {}).each do |key, reason|
+        blockers << "Unconfirmed in _data/site.yml: #{key}. #{reason}"
+      end
+      { "litters" => "id", "kittens" => "name" }.each do |file, name|
+        Array(site.data[file]).each do |record|
+          next unless record.is_a?(Hash) && record["confirm"]
+
+          blockers << "Unconfirmed in _data/#{file}.yml: #{record[name]}. #{record["confirm"].to_s.strip}"
+        end
+      end
+      (site.pages + site.documents).each do |page|
+        next if page.data["preview_only"] || page.data["placeholder"]
+
+        (page.data["confirm"] || {}).each do |key, reason|
+          blockers << "Unconfirmed on #{page.url}: #{key}. #{reason.to_s.strip}"
+        end
+      end
+      blockers
+    end
+
+    # A page lists what is still open about itself under confirm, in its front matter.
+    def page_confirm_problems(site)
+      (site.pages + site.documents).flat_map do |page|
+        Winterfell::KittenData.confirm_problems(page.data["confirm"], page.relative_path.to_s)
+      end
+    end
+
+    def launch_blockers(site)
+      blockers = confirm_blockers(site)
 
       status = site.data["legacy_status"]
       if status.nil?
@@ -149,6 +186,13 @@ module Winterfell
         next if slots.zero?
 
         blockers << "Photo to come: #{slots} on #{page.url}"
+      end
+
+      # A kitten that is still here is shown as a card, and a card needs her photo.
+      # The count is per kitten, however many pages show the card.
+      waiting = site.data.dig("kitten_lists", "need_photo") || []
+      unless waiting.empty?
+        blockers << "Photo to come: #{waiting.size} for #{waiting.size == 1 ? "a kitten" : "kittens"} still here (#{waiting.join(", ")})"
       end
       blockers
     end
@@ -176,6 +220,9 @@ end
 Jekyll::Hooks.register :site, :pre_render do |site|
   problems = Winterfell::BuildGuards.menu_problems(site)
   Winterfell.stop_build("Menu", problems) unless problems.empty?
+
+  problems = Winterfell::BuildGuards.page_confirm_problems(site)
+  Winterfell.stop_build("Pages", problems) unless problems.empty?
 
   blockers = Winterfell::BuildGuards.launch_blockers(site)
   site.data["launch_blockers"] = blockers

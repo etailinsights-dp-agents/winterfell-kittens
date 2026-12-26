@@ -103,6 +103,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol,
@@ -121,7 +122,8 @@ h2 {
 h1 { font-size: var(--size-h1); line-height: 1.05; }
 h2 { font-size: var(--size-h2); line-height: 1.15; }
 
-h3 {
+h3,
+h4 {
   color: var(--ink);
   font-size: var(--size-h3);
   font-weight: 600;
@@ -137,6 +139,9 @@ a {
 a:hover { text-decoration-thickness: 0.12em; }
 
 img { display: block; height: auto; max-width: 100%; }
+
+/* The hidden attribute always hides, whatever a class says about display. */
+[hidden] { display: none !important; }
 
 :focus-visible {
   outline: 3px solid var(--ring);
@@ -728,6 +733,11 @@ html[data-menu="open"] .site-nav__list > li { border-bottom: 1px solid rgb(187 1
 }
 
 .card__body .button { justify-self: start; }
+.card__note { max-width: var(--measure); }
+.card__note a { display: inline-block; padding-block: var(--s3); }
+
+/* A kitten that is home and has no photo: the card is its words alone. */
+.card--plain { grid-template-rows: 1fr; }
 
 .cards {
   display: grid;
@@ -741,6 +751,104 @@ html[data-menu="open"] .site-nav__list > li { border-bottom: 1px solid rgb(187 1
 @media (min-width: 900px) {
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- Kitten pages: page heading, button row, status key, litters ---------- */
+
+/* The top of a page that has no hero: its heading and one line under it. */
+.page-head { padding-bottom: var(--s6); }
+.page-head h1 { margin-bottom: var(--s4); }
+.page-head .section__lead { max-width: var(--measure); }
+
+@media (min-width: 900px) {
+  .page-head { padding-bottom: var(--s7); padding-top: var(--s8); }
+}
+
+.actions {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s5);
+}
+
+@media (min-width: 600px) {
+  .actions { display: flex; flex-wrap: wrap; }
+}
+
+.section__head > p:not(.section__lead) { max-width: var(--measure); }
+
+/* The key to the status labels: each label with what it means. */
+.legend {
+  border-top: 1px solid var(--line);
+  padding-top: var(--s5);
+}
+
+.legend h3 { margin-bottom: var(--s4); }
+.legend dl { display: grid; gap: var(--s4); margin: 0; }
+.legend dl > div { display: grid; gap: var(--s1); justify-items: start; }
+.legend dd { margin: 0; }
+
+@media (min-width: 900px) {
+  .legend { border-left: 1px solid var(--line); border-top: 0; padding-left: var(--s6); padding-top: 0; }
+}
+
+/* Earlier litters: one row per litter, opened by its whole heading row. */
+.litters { border-bottom: 1px solid var(--line); }
+.litter { border-top: 1px solid var(--line); }
+
+.litter > summary {
+  align-items: baseline;
+  column-gap: var(--s4);
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  list-style: none;
+  min-height: 2.75rem;
+  padding-block: var(--s4);
+}
+
+.litter > summary::-webkit-details-marker { display: none; }
+
+/* The row says in words what a tap does, so the state does not rest on a symbol. */
+.litter > summary::after {
+  color: var(--plum);
+  content: "Show";
+  font-weight: 500;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.litter[open] > summary::after { content: "Hide"; }
+.litter > summary h3 { grid-column: 1; }
+.litter__facts { color: var(--slate); grid-column: 1; }
+.litter__body { padding-bottom: var(--s5); }
+.litter__body > p { max-width: var(--measure); }
+.litter__body > p + p { margin-top: var(--s3); }
+
+.litter__kittens {
+  display: grid;
+  gap: var(--s4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.litter__body > p + .litter__kittens { margin-top: var(--s4); }
+.litter__kittens li { display: grid; gap: var(--s1); max-width: var(--measure); }
+.litter__kittens span { color: var(--slate); }
+.litter__kittens a { display: inline-block; padding-block: var(--s3); }
+
+@media (min-width: 900px) {
+  .litter__kittens { column-gap: var(--s6); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The gallery: a heading for each litter, then its kittens. */
+.group + .group { margin-top: var(--s7); }
+.group__head { margin-bottom: var(--s5); }
+.group__head p { color: var(--slate); }
+.group__head h3:focus { outline: none; }
+.group__note { margin-bottom: var(--s4); max-width: var(--measure); }
+.groups__more { margin-top: var(--s6); }
 
 /* A gallery scrolls sideways by itself. The two buttons are a convenience on top. */
 .gallery__track {

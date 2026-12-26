@@ -18,6 +18,10 @@ A deliberate difference is allowed only when the baseline lists it under changes
 with the reason, so that every difference is a decision somebody can read. Words
 the baseline lists under not_carried_over are left out of the count.
 
+A Wix page can have several top headings, and the new page has one. Each of the
+others must still be a heading on the new page, word for word, unless a change of
+the kind "heading" says what it became: another heading, or ordinary text.
+
 A kept page that is built without a baseline fails the check, so no page can be
 rebuilt without this comparison.
 
@@ -32,9 +36,14 @@ The file format, by example (site-backup/baseline/index.yml):
     h1: [First top heading, Second top heading]
     structured_data: [WebSite, LocalBusiness]
     changes:
-      - what: h1                  # title, description or h1
+      - what: h1                  # title, description, h1 or heading
         was: First top heading    # for h1: which one changes
         now: "{title}"            # {title} and {location} are read from _config.yml
+        why: ...
+      - what: heading             # a top heading of the Wix page that is reworded or demoted
+        was: Second top heading
+        now: What it says now
+        as: heading               # heading (the default) or text
         why: ...
     not_carried_over:
       - text: Words that were left out on purpose
@@ -59,7 +68,8 @@ from site_config import ROOT, Entry, load_legacy, output_file
 
 BASELINES = "site-backup/baseline"
 WORDS_KEPT = 0.90
-CHANGEABLE = ("title", "description", "h1")
+CHANGEABLE = ("title", "description", "h1", "heading")
+HEADING_AS = ("heading", "text")
 
 
 @dataclass
@@ -128,6 +138,12 @@ def load_baseline(file: Path) -> tuple[dict, list[str]]:
             problems.append(f"{file.name}: each change needs what: {', '.join(CHANGEABLE[:-1])} or {CHANGEABLE[-1]}. Found {change!r}.")
         elif not squeeze(str(change.get("now") or "")) or not squeeze(str(change.get("why") or "")):
             problems.append(f"{file.name}: the change to {change['what']} needs both now and why.")
+        elif change["what"] == "heading":
+            tops = {squeeze(str(top)).lower() for top in data.get("h1") or []} if isinstance(data.get("h1", []), list) else set()
+            if squeeze(str(change.get("was") or "")).lower() not in tops:
+                problems.append(f"{file.name}: the heading change names {change.get('was')!r}, which is not one of the top headings under h1.")
+            if change.get("as", "heading") not in HEADING_AS:
+                problems.append(f"{file.name}: a heading change is as: {' or '.join(HEADING_AS)}. Found {change.get('as')!r}.")
     for item in data.get("not_carried_over") or []:
         if not isinstance(item, dict) or not squeeze(str(item.get("text") or "")) or not squeeze(str(item.get("why") or "")):
             problems.append(f"{file.name}: each entry under not_carried_over needs text and why. Found {item!r}.")
@@ -180,9 +196,21 @@ def compare(baseline: dict, facts: PageFacts, values: dict[str, str]) -> PageRes
             lines.append(f"h1: changed on purpose to {wanted!r}. {squeeze(change['why'])}")
         else:
             problems.append(f"the top heading is {built_tops!r}, but the baseline says it changes to {wanted!r}.")
+    # A top heading of the Wix page that was reworded, or that is ordinary text now.
+    moved = {squeeze(str(change.get("was") or "")).lower(): change for change in changes.get("heading", [])}
+    text = squeeze(facts.main_text).lower()
+    for change in moved.values():
+        wanted = now(change)
+        kind = change.get("as", "heading")
+        found = wanted.lower() in (text if kind == "text" else headings)
+        if found:
+            lines.append(f"h1: {squeeze(change['was'])!r} is now the {kind} {wanted!r}. {squeeze(change['why'])}")
+        else:
+            where = "in the page's text" if kind == "text" else "a heading on the page"
+            problems.append(f"the baseline says the top heading {squeeze(change['was'])!r} becomes {wanted!r}, but that is not {where}.")
     for was in baseline.get("h1") or []:
         key = squeeze(was).lower()
-        if key in replaced:
+        if key in replaced or key in moved:
             continue
         if not changes.get("h1") and [text.lower() for text in built_tops] == [key]:
             lines.append("h1: unchanged")

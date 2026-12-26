@@ -28,8 +28,9 @@ PAGES = {
              '<p><a href="#x" style="display:inline-block;padding:12px 20px">A link that stands alone</a></p>'
              '<p style="--label:1;font-size:14px">A label at 14 px</p>'
              '<p hidden style="font-size:8px">Hidden words</p>'
-             '<details><summary style="display:block;min-height:44px">More</summary><p style="font-size:8px">Closed</p></details>'
              '<span style="position:absolute;width:1px;height:1px;overflow:hidden;font-size:8px">For screen readers</span>',
+    "folded": '<details><summary style="display:block;min-height:44px">More</summary>'
+              '<p style="font-size:8px">Tiny words behind a fold</p><div style="width:700px">A wide box behind a fold</div></details>',
     "wide": '<div style="width:900px">A box 900 px wide</div>',
     "tiny": '<p style="font-size:12px">Twelve pixel words</p>',
     "small-unmarked": '<p style="font-size:15px">Fifteen pixels and no mark</p>',
@@ -57,7 +58,17 @@ def found(report: LayoutReport, *key) -> list[Finding]:
 
 def test_every_page_but_the_stub_was_measured(measured):
     assert measured.errors == []
-    assert (measured.pages, measured.views, measured.axe_runs) == (7, 14, 7)
+    # Eight pages at two widths, and the page with a fold once more at each width with the fold open.
+    assert (measured.pages, measured.views, measured.axe_runs) == (8, 18, 9)
+
+
+def test_what_a_page_keeps_folded_away_is_measured_once_it_is_unfolded(measured):
+    folded = [finding for finding in measured.findings if finding.where.startswith("/folded ")]
+    assert {finding.where for finding in folded} == {"/folded at 360 px, everything unfolded", "/folded at 1280 px, everything unfolded"}, \
+        "closed, the page is sound"
+    messages = {finding.message for finding in folded}
+    assert "Small text: 8 px in p ('Tiny words behind a fold'). Only a label may be under 16 px." in messages
+    assert "Sideways scroll: /folded is 700 px wide in a 360 px window." in messages
 
 
 def test_a_sound_page_has_no_findings(measured):
@@ -65,7 +76,7 @@ def test_a_sound_page_has_no_findings(measured):
 
 
 def test_a_page_wider_than_the_window_is_caught_only_where_it_overflows(measured):
-    assert [(finding.where, finding.message) for finding in found(measured, "scroll")] == [
+    assert [(finding.where, finding.message) for finding in found(measured, "scroll") if finding.where.startswith("/wide ")] == [
         ("/wide at 360 px", "Sideways scroll: /wide is 900 px wide in a 360 px window.")]
 
 
@@ -109,7 +120,7 @@ def test_the_report_groups_a_finding_seen_in_several_views(measured):
     assert not measured.ok
     text = check_layout.markdown(measured, [360, 1280])
     assert text.startswith("## Layout and accessibility check\n\n**Failed: ")
-    assert "7 pages at 2 widths (360, 1280 px): 14 views measured for sideways scroll, text size, tap targets and header height" in text
+    assert "8 pages at 2 widths (360, 1280 px): 18 views measured for sideways scroll, text size, tap targets and header height" in text
 
 
 # Pure parts
@@ -152,6 +163,13 @@ def test_the_home_page_and_the_shared_parts_pass_with_the_menu_opened(preview_si
     # Home at 390: as loaded, menu open, then each of the three groups. At 1280: as loaded, then each group.
     assert report.views == (1 + 1 + 3) + (1 + 3) + 2 + 2
     assert report.axe_runs == report.views
+
+
+def test_available_kittens_passes_closed_and_with_every_earlier_litter_open(preview_site):
+    report = check(preview_site, BASE, pages=["/availablekittens"], widths=[360, 390, 1280], axe_file=AXE)
+    assert report.problems == []
+    assert report.views == 3 * 2, "at each width as loaded, then with everything unfolded"
+    assert report.axe_runs == 2 * 2
 
 
 def test_command_line(preview_site, tmp_path, capsys):

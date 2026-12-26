@@ -33,7 +33,7 @@ jobs:
         with:
           browser-tools: "true"
 
-      - name: Check privacy, build the preview site, and check its addresses, markup and ranking parity
+      - name: Check privacy and photos, build the preview site, and check its records, addresses, markup and ranking parity
         run: scripts/build.sh preview
 
       - name: Run the tests

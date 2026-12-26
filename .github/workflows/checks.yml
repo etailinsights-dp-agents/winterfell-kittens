@@ -29,7 +29,7 @@ jobs:
         with:
           browser-tools: "true"
 
-      - name: Check privacy, build the preview site, and check its addresses, markup and ranking parity
+      - name: Check privacy and photos, build the preview site, and check its records, addresses, markup and ranking parity
         run: scripts/build.sh preview
 
       # The steps below run even when an earlier check failed, so that one report
@@ -63,6 +63,12 @@ jobs:
             echo "## Privacy"
             echo
             tail -n 1 _reports/privacy.txt 2>/dev/null || echo "The privacy check did not run."
+            echo
+            echo "## Photos and records"
+            echo
+            tail -n 1 _reports/photos.txt 2>/dev/null || echo "The photo check did not run."
+            echo
+            if [ -s _reports/data.txt ]; then echo "Records: $(cat _reports/data.txt)"; else echo "The records were not read: the build stopped first."; fi
             echo
             cat _reports/urls-built.md 2>/dev/null || echo "The preview site was not built."
             echo

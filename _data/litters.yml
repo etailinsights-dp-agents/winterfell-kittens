@@ -1,0 +1,136 @@
+# One record per litter. A kitten's birth date comes from its litter and is never
+# typed a second time.
+#
+# Fields
+#   id        Required, and no two litters share one. A litter with a letter uses the
+#             letter as she writes it, such as O.2, and is shown as "Litter O.2".
+#   born      The birth date, as YEAR-MONTH-DAY. Give born or expected, never both.
+#   expected  For a litter that is not born yet: the month it is due, as "YEAR-MONTH"
+#             in quotes, such as "2027-03".
+#   lettered  Set to false for kittens that share a birth date but have no litter
+#             letter. No litter name is shown then, and the id is only a handle.
+#   collaboration
+#             Set to true for kittens from the international breeder collaboration.
+#   placed    Set to true for a litter whose kittens are all home though none is
+#             listed by name.
+#   sire, queen
+#             The parents, by the names on their cat records. Left out until the
+#             cat records exist (Chunk 4).
+#   note      Optional public note about the litter. A new line starts a new paragraph.
+#   confirm   Optional. A question for the owner about this record. It blocks the
+#             launch until the line is removed.
+#
+# A litter with a birth date and no kitten in _data/kittens.yml is announced under
+# "Upcoming litters" on Available Kittens. So is a litter with an expected month.
+#
+# Source: the Wix page Available Kittens, read on 26 December 2026. The page prints a
+# litter code beside each kitten from A.2 to N.2, except the two kittens of H.2. The
+# letters N to Z of 2025 and the letter H.2 were worked out from the kittens' names
+# and birth dates, and wait for her confirmation (see confirm in _data/site.yml).
+
+- id: N.2
+  born: 2026-10-30
+
+- id: born-2026-09-29
+  born: 2026-09-29
+  lettered: false
+  collaboration: true
+
+- id: M.2
+  born: 2026-09-24
+
+- id: L.2
+  born: 2026-09-23
+
+- id: K.2
+  born: 2026-09-21
+
+- id: born-2026-09-12
+  born: 2026-09-12
+  lettered: false
+  collaboration: true
+
+- id: J.2
+  born: 2026-08-19
+
+- id: born-2026-07-07
+  born: 2026-07-07
+  lettered: false
+
+- id: born-2026-06-10
+  born: 2026-06-10
+  lettered: false
+
+- id: I.2
+  born: 2026-05-19
+
+- id: H.2
+  born: 2026-05-10
+
+- id: born-2026-04-29
+  born: 2026-04-29
+  lettered: false
+
+- id: F.2
+  born: 2026-03-12
+
+- id: E.2
+  born: 2026-02-06
+  placed: true
+  note: |-
+    3 kittens: 1 Smoke (Female), 1 Bimetallic Silver + Gold (Male), 1 Blue Silver with Blue Eyes (Male).
+    This litter was produced in collaboration with another breeder. One kitten will be selected by the breeder of the queen before reservations open to the public. Pricing for remaining kittens may vary depending on eye color once their features can be evaluated.
+  confirm: >-
+    The Wix page says this litter was born on February 6, 2025. Its go-home date there is May 3,
+    2026, and it sits between litters D.2 and F.2, so 2026 is stored. Confirm the year.
+
+- id: D.2
+  born: 2025-12-31
+
+- id: C.2
+  born: 2025-12-29
+
+- id: B.2
+  born: 2025-12-18
+
+- id: A.2
+  born: 2025-12-14
+
+- id: Z
+  born: 2025-10-28
+
+- id: "Y"
+  born: 2025-09-16
+
+- id: X
+  born: 2025-08-26
+
+- id: W
+  born: 2025-07-29
+
+- id: V
+  born: 2025-07-21
+
+- id: U
+  born: 2025-06-17
+
+- id: T
+  born: 2025-06-15
+
+- id: S
+  born: 2025-05-06
+
+- id: R
+  born: 2025-05-06
+
+- id: Q
+  born: 2025-03-02
+
+- id: P
+  born: 2025-02-09
+
+- id: O
+  born: 2025-01-26
+
+- id: "N"
+  born: 2025-01-22

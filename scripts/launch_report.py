@@ -22,6 +22,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import build_photos
 from check_urls import check_built
 from site_config import ROOT, load_legacy, load_settings
 
@@ -32,7 +33,7 @@ def count(number: int, noun: str) -> str:
     return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
 
 _BLOCKER = re.compile(r"^\s*Launch blocker:\s+(.*\S)\s*$")
-_PHOTOS = re.compile(r"^Photo to come: (\d+) on ")
+_PHOTOS = re.compile(r"^Photo to come: (\d+) ")
 
 
 def production_build(root: Path, destination: Path) -> tuple[int, str]:
@@ -51,6 +52,12 @@ def production_build(root: Path, destination: Path) -> tuple[int, str]:
 def report(root: Path) -> tuple[str, str]:
     """Returns (state, markdown). State is "ready", "blocked" or "broken"."""
     lines = ["## Launch readiness", ""]
+    # The build needs the sized copies of her photos, as scripts/build.sh makes them.
+    photo_problems, _ = build_photos.build(root)
+    if photo_problems:
+        lines.append(f"**Broken.** {count(len(photo_problems), 'photo problem')} must be fixed before the site can be built.")
+        lines += [""] + [f"- {problem}" for problem in photo_problems]
+        return "broken", "\n".join(lines) + "\n"
     with tempfile.TemporaryDirectory() as scratch:
         site = Path(scratch) / "site"
         status, log = production_build(root, site)
@@ -78,7 +85,7 @@ def report(root: Path) -> tuple[str, str]:
     slots = sum(int(match.group(1)) for match in map(_PHOTOS.match, photos) if match)
     lines.append(f"**Not ready: {count(len(blockers), 'blocker')}.** A production build stops while any remain: "
                  f"{count(len(pages), 'page')} to build, {count(len(facts), 'fact')} to confirm, "
-                 f"{count(slots, 'photo')} to add on {count(len(photos), 'page')}"
+                 f"{count(slots, 'photo')} to add"
                  + (f", {len(other)} other" if other else "") + ".")
     lines += ["", "<details><summary>Every blocker</summary>", ""]
     lines += [f"- {blocker}" for blocker in blockers]

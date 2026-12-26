@@ -1,0 +1,38 @@
+# Made-up kittens for the preview's parts page (/preview-parts). They are not
+# listings, and nothing else prints them. Each has the fields that
+# _plugins/kitten_data.rb gives a real kitten.
+
+kittens:
+  - name: Sample kitten one
+    anchor: sample-kitten-one
+    sex: female
+    color: Blue with White
+    status: available
+    here: true
+    born: 2026-10-30
+    go_home: 2027-01-22
+    litter: { title: Litter Z.9, collaboration: false }
+    notes: [Purple collar.]
+    photos: []
+  - name: Sample kitten two
+    anchor: sample-kitten-two
+    sex: male
+    color: Black Silver Spotted Tabby
+    status: reserved
+    here: true
+    born: 2026-10-30
+    go_home: 2027-01-22
+    litter: { title: Litter Z.9, collaboration: false }
+    notes: []
+    photos: []
+  - name: Sample kitten three
+    anchor: sample-kitten-three
+    sex: female
+    color: Seal Lynx Neva Masquerade
+    status: placed
+    here: false
+    born: 2026-03-12
+    go_home: 2026-06-04
+    litter: { title: Litter Y.9, collaboration: false }
+    notes: [A kitten that is home shows no photo slot and no status.]
+    photos: []

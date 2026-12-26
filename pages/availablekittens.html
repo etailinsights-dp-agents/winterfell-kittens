@@ -1,0 +1,201 @@
+---
+# The title is carried over from the Wix page unchanged, so that the page keeps what
+# it ranks with. scripts/check_parity.py compares the page with
+# site-backup/baseline/availablekittens.yml on every build.
+layout: default
+permalink: /availablekittens
+title: "Available Kittens | Winterfellcats"
+description: "Our Siberian kittens that can be reserved today, the litters that are on the way, and how waitlist reservations work."
+confirm:
+  description: >-
+    The description of the Wix page was not captured: its page source could not be
+    read from here, and the first backup left this page out. The one above is a
+    stand-in. Read the Wix page's description (Wix editor, the page's SEO settings,
+    or the private snapshot), then put it here and in
+    site-backup/baseline/availablekittens.yml.
+---
+{%- assign lists = site.data.kitten_lists -%}
+{%- assign facts = site.data.site -%}
+<section class="section page-head">
+  <div class="wrap">
+    <h1>Available kittens</h1>
+    <p class="section__lead">Each litter is named alphabetically, with all kitten names inspired by the “A Song of Ice and Fire” book series, including Game of Thrones, House of the Dragon, A Knight of the Seven Kingdoms, etc.</p>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="available-now">
+  <div class="wrap">
+    <h2 id="available-now">Available now</h2>
+    {%- if lists.available.size > 0 %}
+    <div class="cards">
+      {%- for kitten in lists.available %}
+      {% include kitten-card.html kitten=kitten apply=true %}
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <div class="prose">
+      <p>No kitten is open for anyone to reserve right now. Waitlist families choose first, so the waitlist is the way to your kitten.</p>
+      <p class="actions">
+        <a class="button" href="{{ site.data.nav.apply.url | page_url }}">Apply to join the waitlist</a>
+        <a class="button button--outline" href="{{ '/adoptionapplication/waitlist' | page_url }}">How the waitlist works</a>
+      </p>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- if lists.waitlist_only.size > 0 %}
+
+<section class="section" aria-labelledby="waitlist-first">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="waitlist-first">Waitlist first</h2>
+      <p class="section__lead">{{ site.data.statuses.waitlist_only.meaning | escape }}</p>
+    </div>
+    <div class="cards">
+      {%- for kitten in lists.waitlist_only %}
+      {% include kitten-card.html kitten=kitten %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section" aria-labelledby="reservations">
+  <div class="wrap split">
+    <div>
+      <h2 id="reservations">How reservations work</h2>
+      <div class="prose">
+        <p>Kittens are typically reserved by families that are on our waitlist. Kitten reservations by waitlist families start when kittens are around {{ facts.selection_age_weeks }} weeks of age. Kittens may go home between {{ facts.go_home_age_weeks }} and {{ facts.go_home_age_latest_weeks }} weeks of age, per TICA best breeding practices.</p>
+        <p>If you’d like to apply to be added to the waitlist, please fill out an application on our adoption page. A brief conversation follows, to discuss kittens, the selection process, pricing and your family.</p>
+        <p>Deposits are not accepted at the time of an application, since submitting an application does not guarantee waitlist placement: we only match kittens with families who are the best fit.</p>
+        <p class="actions">
+          <a class="button" href="{{ '/adoptionapplication' | page_url }}">Adoption and waitlist application</a>
+          <a class="button button--outline" href="{{ '/adoptionapplication/waitlist' | page_url }}">Current waitlist</a>
+        </p>
+      </div>
+    </div>
+    <div class="legend">
+      <h3>Kitten labels</h3>
+      <dl>
+        {%- for status in site.data.statuses %}
+        {%- assign key = status[0] %}
+        <div>
+          <dt>{% include status-label.html status=key %}</dt>
+          <dd>{{ status[1].meaning | escape }}</dd>
+        </div>
+        {%- endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="upcoming">
+  <div class="wrap">
+    <h2 id="upcoming">Upcoming litters</h2>
+    <div class="prose">
+      {%- for litter in lists.upcoming %}
+      {%- if litter.born %}
+      <p>{{ litter.title | default: "A litter" | escape }} was born on <time datetime="{{ litter.born | date: '%Y-%m-%d' }}">{{ litter.born | long_date }}</time>. More information will come soon.</p>
+      {%- else %}
+      <p>{{ litter.title | default: "A litter" | escape }} is expected in {{ litter.expected | month_year }}.</p>
+      {%- endif %}
+      {%- for note in litter.notes %}
+      <p>{{ note | escape }}</p>
+      {%- endfor %}
+      {%- endfor %}
+      {{ facts.upcoming_litters | markdownify }}
+    </div>
+  </div>
+</section>
+{%- if lists.reserved.size > 0 %}
+
+<section class="section" aria-labelledby="reserved">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="reserved">Reserved kittens</h2>
+      <p>Once a kitten has been reserved by their family, the kitten’s profile is moved down into this section.</p>
+    </div>
+    <div class="cards">
+      {%- for kitten in lists.reserved %}
+      {% include kitten-card.html kitten=kitten %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+{%- if lists.earlier.size > 0 %}
+
+<section class="section section--white" aria-labelledby="earlier">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="earlier">Earlier litters</h2>
+      <p>Kittens that are home with their families, litter by litter.</p>
+    </div>
+    <div class="litters">
+      {%- for litter in lists.earlier %}
+      <details class="litter" id="{{ litter.anchor }}">
+        <summary>
+          <h3>{{ litter.heading | escape }}</h3>
+          <span class="litter__facts">{% include litter-facts.html litter=litter %}</span>
+        </summary>
+        <div class="litter__body">
+          {%- for note in litter.notes %}
+          <p>{{ note | escape }}</p>
+          {%- endfor %}
+          {%- if litter.kittens.size > 0 %}
+          <ul class="litter__kittens">
+            {%- for kitten in litter.kittens %}
+            <li id="{{ kitten.anchor }}">
+              <strong>{{ kitten.name | escape }}</strong>
+              <span>{{ kitten.color | escape }}, {{ kitten.sex }}</span>
+              {%- for note in kitten.notes %}
+              <span>{{ note | escape }}</span>
+              {%- endfor %}
+              {%- if kitten.pedigree_url %}
+              <span><a href="{{ kitten.pedigree_url | escape }}">Pedigree of {{ kitten.name | escape }}</a></span>
+              {%- endif %}
+            </li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section" aria-labelledby="good-to-know">
+  <div class="wrap">
+    <h2 id="good-to-know">Good to know</h2>
+    <div class="ledger">
+      <div class="ledger__row">
+        <h3>Pictures and videos</h3>
+        <p>Waitlist families have access to shared folders for additional pictures and videos.</p>
+      </div>
+      <div class="ledger__row">
+        <h3>Delivery</h3>
+        <p>We have a trusted kitten courier that can fly with your kitten to any US airport.</p>
+      </div>
+      <div class="ledger__row">
+        <h3>Colors and parents</h3>
+        <ul class="links">
+          <li><a href="{{ '/siberiancolorsandpatterns' | page_url }}">Fur color and pattern descriptions</a></li>
+          <li><a href="{{ '/sireandqueens' | page_url }}">Kings &amp; Queens</a></li>
+          <li><a href="{{ site.tica_verify_url }}">TICA registered breeder list</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paths" aria-label="Next steps">
+  <div class="wrap">
+    <p>{% if facts.earlier_listings == "gallery" %}Every kitten we have raised is in the Kitten gallery, litter by litter.{% else %}The kittens that are with us now are in the Kitten gallery, litter by litter.{% endif %}</p>
+    <div class="paths__actions">
+      <a class="button button--light" href="{{ site.data.nav.apply.url | page_url }}">Apply for a kitten</a>
+      <a class="button button--outline-light" href="{{ '/kittens' | page_url }}">Kitten gallery</a>
+    </div>
+  </div>
+</section>

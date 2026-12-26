@@ -4,7 +4,7 @@ Dec 26, 2026 · @DarrenETI
 
 ## Summary
 
-Rebuild the site rather than patch it. The brand idea and the breeder’s credentials are strong, but two fixed-width layouts, AI art where her cats should be, and a 93-listing page with 2 kittens available hide both. Part 1 is the audit behind that verdict, Part 2 is the build spec and Part 3 is the build plan. This document supersedes the site audit report and the rebuild spec drafted on 26 December 2026. Status: draft for owner review. The repo holds a copy as SPEC.md, refreshed with each chunk.
+Rebuild the site rather than patch it. The brand idea and the breeder’s credentials are strong, but two fixed-width layouts, AI art where her cats should be, and a 116-listing page with 2 kittens available hide both. Part 1 is the audit behind that verdict, Part 2 is the build spec and Part 3 is the build plan. This document supersedes the site audit report and the rebuild spec drafted on 26 December 2026. Status: draft for owner review. The repo holds a copy as SPEC.md, refreshed with each chunk.
 
 | Item | Value |
 | --- | --- |
@@ -55,7 +55,7 @@ Four findings cost her buyers or trust today. The rest make the site harder to u
 
 - **B1. Neither layout is responsive.** The desktop site is a fixed canvas: in a 1355 px window the page is 1474 px wide and the home headline starts 81 px off-screen. Phones get a separate fixed 320 px layout, where about half the home-page text is set at 10 px, roughly 12 px once an iPhone scales it.
 - **B2. AI art stands in for her cats.** Three home-page pictures carry “ChatGPT Image” filenames and the hero is a fantasy castle illustration. On Available Kittens, each of five galleries sampled opens with an AI-style portrait of a person before any photo of the kitten. For online kitten sales that reads as a scam signal, and it hides her real photos.
-- **B3. Available Kittens is mostly unavailable.** About 93 listings, 2 available. The other 91 are reserved and print the buyer’s first name, last initial and town. The page runs roughly 70 phone screens, loads about 8 MB of page data and needed 7.4 s to become ready on a desktop computer. The one “Available” label is white on pale blue: a contrast ratio of 1.18 to 1, against the 4.5 to 1 minimum for text.
+- **B3. Available Kittens is mostly unavailable.** 116 listings, 2 available. The other 114 are reserved or home, and nearly all print the buyer’s first name, last initial and town. The page runs roughly 70 phone screens, loads about 8 MB of page data and needed 7.4 s to become ready on a desktop computer. The one “Available” label is white on pale blue: a contrast ratio of 1.18 to 1, against the 4.5 to 1 minimum for text.
 - **B4. The application is buried and off-brand.** In the phone layout the form, 22 questions across 26 controls, starts three screens down, uses a blue-violet theme that matches nothing else, and has typos in its labels (“guarentee”, “Siberiean”, “temperment”).
 
 **Should-fix**
@@ -317,7 +317,7 @@ Each page has one job, and the listed content is the minimum it ships with.
 | --- | --- | --- |
 | Home | Say who she is, prove it, and offer two paths: see kittens or apply | One H1 with the business name and “Siberian kittens”. A real hero photo. A trust row: TICA registered with the verify link, health-tested parents, one-year guarantee, raised in-home. Up to three available kittens, or the next expected litter. Adoption in four steps. Meet the parents. One real testimonial with a link to reviews. |
 | Available Kittens | Show what can be reserved now | Available kittens first, then waitlist-only, then upcoming litters. Each card: the kitten’s photo, name, sex, color, born date, go-home date, a status label in words, and an Apply button on available kittens. Reserved kittens in current litters show “Reserved” and nothing about the buyer. An empty state that points to the waitlist. Earlier listings stay below, collapsed by litter, with their text in the page. A link to the Kitten gallery. |
-| Kitten gallery | Show the track record | Every kitten grouped by litter, newest first, loaded 24 at a time, starting with the 18 the page lists today. No family names. |
+| Kitten gallery | Show the track record | Kittens grouped by litter, newest first, shown 24 at a time. At launch it lists the kittens that are still here, as its Wix page does. It holds every kitten once the earlier listings move here from Available Kittens (Chunk 8). No family names. |
 | Adoption | Explain the process, then take the application | Two paths as numbered steps: reserve an available kitten, or join the waitlist. A fees table printed from site data. What is included. Policies: no home visits with video calls instead, spay or neuter contract, TICA transfer. The application form at `#apply`. |
 | Waitlist | Explain how the list works | Order of selection, selection age, the two-day response window, that passing keeps your place, and the price-review dates. The list itself only in the form she approves (Appendix A). |
 | Pickup and delivery | Set expectations for the day | Weekend pickup in Apex by appointment. Carrier required. What goes home with the kitten. Delivery options with what she arranges and what the buyer arranges. |
@@ -424,8 +424,8 @@ These are the only text and background pairs allowed. All pass the 4.5 to 1 mini
 - Every image of a cat is a photograph of one of her cats. No AI-generated or stock cats.
 - The first image in a kitten’s gallery is the kitten.
 - Themed illustration is allowed only as background texture in the hero and footer. It never shows characters, emblems or scenes from a book or screen franchise.
-- She supplies originals. Photos are committed at no more than 2000 px on the long edge and 500 KB. The build produces 480, 960 and 1600 px versions in WebP with a JPEG fallback.
-- Location and camera data are removed from every photo before it is committed. Photos taken at home can carry the home’s coordinates, and the repo is public.
+- She supplies originals. One prepared copy of each photo is committed, at no more than 2000 px on the long edge and 500 KB. The build produces 480, 960 and 1600 px versions in WebP with a JPEG fallback, and never enlarges a photo. The sized copies are not committed.
+- Location and camera data are removed from every photo before it is committed. Photos taken at home can carry the home’s coordinates, and the repo is public. A script prepares each photo, and the checks refuse one that still carries such data.
 - Every image sets `width`, `height` and `alt`. Alt text is composed from data fields (“Orion, blue and white male kitten”), so it cannot be a filename. Images below the first screen load lazily.
 - Current kittens show up to 8 photos and placed kittens keep up to 3. That holds the repo and the published site inside the 1 GB limits. Review the archive size once a year.
 - Images from outside her own Wix media account, such as Wix’s free library, are listed apart in the image manifest and are replaced. Wix licenses its free media for [use within Wix only](https://support.wix.com/en/article/wix-media-adding-free-media-from-wix).
@@ -443,8 +443,8 @@ Every fact that appears in more than one place is stored once in a data file, an
 | File | Holds | Printed on |
 | --- | --- | --- |
 | `_config.yml` | Business name (G1), legal name, production address, email, social links, location wording | Every page, the footer and the markup |
-| `_data/site.yml` | Fees, ages in weeks, the response window, price-review dates | Adoption, Waitlist, FAQ, Pickup, Home |
-| `_data/litters.yml` | One record per litter: letter, sire, queen, born date or expected month | Available Kittens, Kitten gallery |
+| `_data/site.yml` | Ages in weeks, where earlier listings are shown, and the note on upcoming litters. Fees, the response window and price-review dates join them in Chunk 3 | Adoption, Waitlist, FAQ, Pickup, Home |
+| `_data/litters.yml` | One record per litter: its id, which is its letter, and its born date or expected month. Sire and queen join once the cat records exist | Available Kittens, Kitten gallery |
 | `_data/kittens.yml` | One record per kitten | Available Kittens, Kitten gallery, Home |
 | `_data/cats.yml` | Sires and queens: names, role, color, origin, titles, health tests, photos | Kings & Queens, Titles & shows, Parents’ baby book, litter parents |
 | `_data/faqs.yml`, `_data/testimonials.yml`, `_data/supplies.yml` | Questions, quotes and the supplies checklist | FAQ, Testimonials, Home, Kitten supplies |
@@ -462,6 +462,8 @@ Every fact that appears in more than one place is stored once in a data file, an
 | `photos` | A list of files that exist. The first is the kitten. |
 | `go_home_on` | Optional. Only for a kitten leaving later than the default, and never earlier than 12 weeks after the born date. |
 | `note` | Optional public note, such as personality or collar color |
+| `pedigree_url` | Optional link to the kitten’s pedigree |
+| `confirm` | Optional question for the owner about the record. It blocks the launch until it is removed |
 
 | Status value | Label on the site | Meaning |
 | --- | --- | --- |
@@ -477,7 +479,7 @@ Rules that hold the data together:
 - **Derived, never stored.** The go-home date is the born date plus the go-home age in `site.yml`. Age in weeks is computed in the browser, so it is right every day. Counts of available kittens come from the records.
 - **Money is whole US dollars stored as integers.** No decimals and no floating-point math. A total is added from its parts in the template.
 - **No buyer data, ever.** A record with a field for a buyer’s name or contact fails the build. The town a kitten went to may be stored only if she opts in (Appendix A).
-- **Validation fails the build** on a missing required field, an unknown status, a litter, sire or queen that does not resolve, a photo that is missing or oversized, or a go-home date earlier than 12 weeks after birth.
+- **Validation fails the build** on a missing required field, an unknown status, a litter, sire or queen that does not resolve, a field the model does not know, a photo that is missing, oversized or changed since its sized copies were made, or a go-home date earlier than 12 weeks after birth. The build does this checking itself, so no page is printed from a record that was not checked.
 
 ### Content rules
 
@@ -541,7 +543,7 @@ Search work in this build is preservation and hygiene: keep every address, descr
 | Item | Rule |
 | --- | --- |
 | Addresses | As in the URL plan. Every page carries a canonical tag naming the `www` production address. |
-| Titles and descriptions | Carried over unchanged from the live site at launch. Fresh ones are written only where they are broken or missing: Waitlist, Blog and Kittens. |
+| Titles and descriptions | Carried over unchanged from the live site at launch. Fresh ones are written only where they are broken or missing: Waitlist, Blog and Kittens. Available Kittens carries a stand-in until its Wix description has been read. |
 | Headings | Exactly one H1 per page and no skipped levels. This is an accessibility rule, not a ranking one. |
 | Sitemap and robots | Generated by `jekyll-sitemap`. `robots.txt` names the sitemap. Stubs, `/thanks` and staging are excluded. |
 | Verification tags | The Google, Bing and Facebook domain-verification tags on the current site are copied into the new pages, so access survives cutover |
@@ -563,14 +565,14 @@ The build is accepted on numbers, and a script checks each number on every pull 
 | Text parity | Every rebuilt page keeps at least 90% of the distinct words in its baseline text, not counting content listed as not carried over | The same script |
 | Indexing | No kept page carries `noindex` in a production build, and a production build fails if the staging flag is on | The build, and the URL script after cutover |
 | Links | No broken internal link or image, and every kept page linked from the menu or the footer | The URL script on the built site, and the build itself for the menu |
-| Data | Every kitten, litter and cat record passes the Data model rules | A validation script |
-| Layout | No sideways scroll at 360, 390, 768, 1024, 1280, 1440 and 1920 px on any page | A headless-browser script comparing page width to window width |
+| Data | Every kitten, litter and cat record passes the Data model rules | The build itself, which stops on a record that breaks a rule |
+| Layout | No sideways scroll at 360, 390, 768, 1024, 1280, 1440 and 1920 px on any page | A headless-browser script comparing page width to window width. A page that folds content away is measured again with everything unfolded |
 | Text size | No body text under 16 px and no label under 14 px. Tap targets are at least 44 by 44 px, and the phone header is at most 64 px tall. | The same script |
 | Accessibility | No WCAG 2.1 AA failure on any page | axe-core on every page at 390 and 1280 px, in the same script |
 | Speed | Lighthouse on a simulated phone, for Home, Available Kittens and Adoption: performance 90 or higher, accessibility and SEO 95 or higher, largest paint within 2.5 s, layout shift 0.1 or lower | Lighthouse in the workflow |
 | Weight | Home transfers 1 MB or less on first load. Available Kittens transfers 1.5 MB or less before its collapsed listings are opened. JavaScript totals 50 KB or less across the site. | Lighthouse budgets |
 | Markup | One H1 per page, alt text on every image that is not a filename, a unique title and description | An HTML check script |
-| Privacy | No family name or applicant field in any data file, and no secret in the repo | The validation script and a secret scan |
+| Privacy | No family name or applicant field in any data file, and no secret in the repo | The build, which refuses any field for a person. The privacy check on every committed file, the photo check, and a secret scan |
 | Forms | The application and the contact form submit from a phone and arrive in her inbox, and a failed send keeps the answers | A manual test on staging |
 | Owner review | She has opened every page on her own phone and signed off the fact sheet | Manual |
 | Open items | No fact still marked for confirmation and no placeholder photo remains in a production build | The build |
@@ -594,7 +596,7 @@ The site is built on GitHub Pages in nine chunks, each one pull request that mus
 - **Staging.** Until cutover, `main` deploys to the staging address with the staging flag on. A merge is the staging release.
 - **Pull request report.** Each one states what is in the pull request and what is out of scope, the check counts as `N new | M relevant | K total`, what was verified by running it and what by reading it, and which owner inputs are still open.
 - **No push access.** A builder who cannot push delivers each chunk as a complete repository archive, never a diff.
-- **Placeholders.** A fact awaiting her answer is listed under `confirm` in `_config.yml` or marked `confirm: true` in its data record, and a photo slot awaiting an original shows a labeled placeholder. A production build fails while either remains.
+- **Placeholders.** A fact awaiting her answer is listed under `confirm`, with the question: in `_config.yml`, in `_data/site.yml`, in a page’s front matter or on its data record, and a photo slot awaiting an original shows a labeled placeholder. A production build fails while either remains.
 - **Wix snapshot.** The snapshot of the Wix site is private, because its pages name buyers. The chunk that rebuilds a page commits that page’s title, description, canonical address, H1 and text, read by a person first and without those names. The file goes into site-backup/baseline/, and the parity check fails for a rebuilt page that has none.
 
 ### Setup before Chunk 0
@@ -615,20 +617,20 @@ _config.yml             the business name and place, the live address, the post 
 _config.staging.yml     the three settings that differ on staging
 Gemfile, Gemfile.lock   Jekyll 4.4.1 on Ruby 3.3.14, every gem pinned
 package.json            Lighthouse and axe-core, for the checks only, pinned in package-lock.json
-_data/                  legacy_urls, nav, statuses, brand_images, spike. Later: litters, kittens,
-                        cats, faqs, testimonials, supplies
+_data/                  legacy_urls, nav, statuses, brand_images, spike, litters, kittens, site,
+                        preview_samples. Later: cats, faqs, testimonials, supplies
 _layouts/               default, redirect, placeholder, preview-map, preview-parts, spike.
                         Later: page, post
 _includes/              head, structured-data, header, footer, wordmark, photo-slot, kitten-card,
-                        status-label, gallery, form-field, preview-banner. Later: cat-profile
-_plugins/               legacy_redirects, build_guards, spike_fixtures, winterfell (page_url filter)
+                        status-label, gallery, form-field, preview-banner, photo, litter-facts. Later: cat-profile
+_plugins/               legacy_redirects, build_guards, kitten_data (the data rules), spike_fixtures, winterfell
 _posts/                 the blog article
-pages/                  one file per page, each with its permalink. Home so far
-assets/                 css, js, the two fonts with their licenses, the share image and icons
+pages/                  one file per page, each with its permalink. Home and the two kitten pages so far
+assets/                 css, js, the two fonts with their licenses, the share image and icons. Her photos: photos/
 scripts/                build.sh, check_privacy, check_urls, check_html, check_parity, check_layout,
                         check_speed, launch_report, snapshot_site, page_facts, site_config,
-                        ghpages_emulator, build_fonts, build_brand_images, post_report.sh.
-                        Later: validate_data
+                        ghpages_emulator, build_fonts, build_brand_images, build_photos, post_report.sh
+                        The data rules run inside the build
 tests/                  tests for the build and for every script
 .github/workflows/      checks.yml, deploy.yml, snapshot.yml
 .github/actions/setup/  the tool versions the workflows install
@@ -652,7 +654,7 @@ The build runs as eight chunks to launch, each one pull request that passes the 
 | 5. Content pages | The three breed pages, Supplies, Pickup, How we raise our kittens, FAQ, Contact, Blog and its post, About | G4, and her text for the kitten-raising page |
 | 6. Redirects and search | The not-found page, trailing-slash stubs if the site stays on GitHub Pages, sitemap, robots.txt, feed, Article markup on the post, and a full check run | Nothing new |
 | 7. Launch | Owner review on staging, fact-sheet sign-off, cutover, and weekly follow-up for eight weeks | G1, domain access |
-| 8. Improvements | One measured change at a time: fresh titles and descriptions, old listings moved to the Kitten gallery, long pages tightened | Four stable weeks after launch |
+| 8. Improvements | One measured change at a time: fresh titles and descriptions, old listings moved to the Kitten gallery (one setting, once both baselines record the move), long pages tightened | Four stable weeks after launch |
 
 ### Chunk 0: Foundations
 
@@ -724,13 +726,13 @@ Chunk 1 is in pull request 4 on the branch `chunk-1-scaffold-home`, and its chec
 
 Chunk 2 moves every listing into data and rebuilds the two kitten pages without losing a word that ranks.
 
-- [ ] Seed `litters.yml` and `kittens.yml` from the backup of Available Kittens and Kittens: names, sex, color, born dates and status, with no family names.
-- [ ] Write `validate_data` for the Data model rules.
-- [ ] Map each kitten’s photos from the backup, with a real photo of the kitten first and the character portraits left out.
-- [ ] Build Available Kittens: available kittens first, upcoming litters next, and earlier listings collapsed by litter with their text in the page.
-- [ ] Build the Kitten gallery at `/kittens`, starting with the 18 kittens it lists today.
-- [ ] Add the image step that produces the three sizes, and the script that shows each kitten’s age.
-- [ ] Set up the editing route chosen under G2, and document “add a kitten” in the README.
+- [x] Seed `litters.yml` and `kittens.yml` from the Wix pages Available Kittens and Kittens: names, sex, color, born dates and status, with no family names.
+- [x] Check every record against the Data model rules inside the build, in `_plugins/kitten_data.rb`.
+- [ ] Map each kitten’s photos, with a real photo of the kitten first and the character portraits left out. This waits on her originals or on the private snapshot.
+- [x] Build Available Kittens: available kittens first, upcoming litters next, and earlier listings collapsed by litter with their text in the page.
+- [x] Build the Kitten gallery at `/kittens`, with the kittens that are still here. They are the ones its Wix page lists today.
+- [x] Add the image step that produces the three sizes, and the script that shows each kitten’s age.
+- [x] Set up the editing route: one data file, with “add a kitten” documented in the README. Gate G2 can replace it with a form-style editor.
 
 Done when:
 
@@ -740,11 +742,27 @@ Done when:
 
 Needs G2. Until she decides, editing one data file as the README describes is the default.
 
+#### Status on 26 December 2026
+
+Chunk 2 is built on the branch `chunk-2-kittens`, and every check passes in the workspace. Six answers and the kitten photos wait on the owner.
+
+| Part | State |
+| --- | --- |
+| Records | 115 kittens in 31 litters, read from the Wix page on 26 December 2026. 2 are available, 15 are reserved and still here, and 98 are home. No record holds a buyer |
+| Data rules | Enforced by the build. A record that breaks one stops the build and is named. 35 rules are each shown to fire by a test |
+| Available Kittens | Built, with the Wix title. The parity check finds 99% of the Wix page’s 636 distinct words kept. The three that are gone come from reworded sentences |
+| Kitten gallery | Built, with the Wix title and the 17 kittens that are still here. All 59 distinct words of its Wix page are kept |
+| Weight | Available Kittens transfers 61 KB against a limit of 1,500 KB. The Wix page loads 8.3 MB of page data |
+| Photo step | Built, and tested with made-up photos. None of her photos is in the repo yet |
+| Kitten photos | The 17 kittens that are still here each show a labeled slot. They wait on her originals (gate G5) or on the private snapshot |
+| Description of Available Kittens | Not captured: the Wix page’s source could not be read. The page carries a stand-in, and a production build stops until the Wix description is in |
+| Owner’s answers | Valentina, Laima’s color, the birth year of litter E.2, the litter letters worked out from names, and the two ages (Appendix A) |
+
 ### Chunk 3: Adoption
 
 Chunk 3 rebuilds the path from interest to application and proves that a form sent from a phone arrives.
 
-- [ ] Put fees, ages and policy numbers in `site.yml`, each marked `confirm: true` until the fact sheet is signed.
+- [ ] Add fees and policy numbers to `site.yml`, beside the ages, each listed under `confirm` until the fact sheet is signed.
 - [ ] Build Adoption with its current text and a fees table printed from site data.
 - [ ] Build Waitlist with its current text.
 - [ ] Build the application form: 22 questions in four parts, with the kitten list drawn from the records.
@@ -892,6 +910,11 @@ Open questions beyond the six gates:
 8. Which testimonials may be published, and how should families be named?
 9. May a placed kitten show the town it went to, without the family’s name? That keeps place names on the page, which can bring in local searches.
 10. When is her busiest season for enquiries? Cutover is planned outside it.
+11. Is Valentina, who is on the Wix page Kittens with a color and nothing else, a kitten to list? If so, what are her sex, birth date and status?
+12. Which is Laima’s color: Blue Smoke Mitted Neva Masquerade, as on Available Kittens, or Blue Silver Lynx Point with White, as on Kittens?
+13. Was litter E.2 born on February 6, 2026? The Wix page says 2025, with a go-home date in May 2026.
+14. The Wix page prints no litter letter for the 2025 kittens, or for Helaena Targaryen and Harwin. Are they litters N to Z and H.2, as their names suggest, or should those litters be shown by birth date only?
+15. What is the description of the Available Kittens page in the Wix editor, under the page’s SEO settings? It could not be read from outside.
 
 Owner homework, in the order the build needs it:
 
@@ -917,7 +940,7 @@ The measurements below are single runs from 26 December 2026 in desktop Chrome. 
 | Text under 14 px | 76% of characters | Available Kittens, phone layout |
 | Font families, text sizes, text colors | 5, 10 and 10 | Home, desktop |
 | Menu links | 18 on desktop, 9 on the phone | Site-wide |
-| Listings | 93 with a go-home line: 91 reserved, 2 available | Available Kittens |
+| Listings | 116: 115 kittens by name and one litter of three without names. 2 are available | Available Kittens |
 | Page height | 77,627 px on desktop, 46,206 px in the phone layout | Available Kittens |
 | Page elements | About 10,900 | Available Kittens |
 | Page data request | 8.3 MB uncompressed | Available Kittens |
@@ -932,7 +955,7 @@ The measurements below are single runs from 26 December 2026 in desktop Chrome. 
 Not verified:
 
 - Whether any trailing-slash form of a kept address has clicks or links. GitHub Pages answers those forms with 404, as the address test on 26 December 2026 showed.
-- A physical phone and real-device load times.
+- A physical phone and real-device load times. The description and any business markup of the Wix page Available Kittens, whose page source could not be read.
 - Two of the three `/litter/` pages, which were not read.
 - Search Console data, which needs the owner’s access.
 

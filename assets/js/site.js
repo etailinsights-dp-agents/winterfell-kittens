@@ -1,6 +1,8 @@
-// The menu drawer, the menu's groups and the gallery buttons.
+// The menu drawer, the menu's groups, the gallery buttons, a kitten's age and the
+// "show more" button of a long list.
 // Every page reads and links correctly without this file: the Menu link then
-// jumps to the full menu in the footer, and a gallery scrolls by touch or keys.
+// jumps to the full menu in the footer, a gallery scrolls by touch or keys, a
+// kitten shows its birth date, and a long list is shown whole.
 (function () {
   "use strict";
 
@@ -93,5 +95,71 @@
         track.scrollBy({ left: direction * track.clientWidth * 0.85, behavior: "smooth" });
       });
     });
+  });
+
+  // A kitten's age, counted today from its birth date, so that it is right every day.
+  function plural(count, word) { return count + " " + word + (count === 1 ? "" : "s") + " old"; }
+
+  function ageOn(born, today) {
+    var days = Math.floor((Date.UTC(today[0], today[1], today[2]) - Date.UTC(born[0], born[1], born[2])) / 86400000);
+    if (isNaN(days) || days < 1) { return ""; }
+    if (days < 7) { return plural(days, "day"); }
+    if (days < 16 * 7) { return plural(Math.floor(days / 7), "week"); }
+    var months = (today[0] - born[0]) * 12 + (today[1] - born[1]) - (today[2] < born[2] ? 1 : 0);
+    return months < 24 ? plural(months, "month") : plural(Math.floor(months / 12), "year");
+  }
+
+  var now = new Date();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-born]"), function (item) {
+    var parts = item.getAttribute("data-born").split("-").map(Number);
+    var age = ageOn([parts[0], parts[1] - 1, parts[2]], [now.getFullYear(), now.getMonth(), now.getDate()]);
+    if (age) { item.textContent = ", " + age; }
+  });
+
+  // A long list of litters shows its first kittens, and the rest a step at a time.
+  // The step is a number of kittens. A litter is never split.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-show-more]"), function (list) {
+    var step = parseInt(list.getAttribute("data-show-more"), 10);
+    var more = list.querySelector("[data-show-more-button]");
+    var groups = Array.prototype.slice.call(list.querySelectorAll("[data-group]"));
+    if (!more || !(step > 0)) { return; }
+
+    // Shows hidden litters until enough kittens were added, or until +until+ is shown.
+    var show = function (until) {
+      var added = 0;
+      var first = null;
+      groups.forEach(function (group) {
+        if (!group.hidden || (!until && added >= step) || (until && !until.closest("[hidden]"))) { return; }
+        group.hidden = false;
+        added += parseInt(group.getAttribute("data-count"), 10) || 1;
+        first = first || group;
+      });
+      more.hidden = !groups.some(function (group) { return group.hidden; });
+      return first;
+    };
+
+    var shown = 0;
+    groups.forEach(function (group) {
+      group.hidden = shown >= step;
+      shown += parseInt(group.getAttribute("data-count"), 10) || 1;
+    });
+    more.hidden = !groups.some(function (group) { return group.hidden; });
+
+    more.addEventListener("click", function () {
+      var first = show(null);
+      var heading = first && first.querySelector("h3");
+      if (heading) { heading.focus(); }
+    });
+
+    // A link straight to a kitten further down opens the list as far as that kitten.
+    var open = function () {
+      var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target && list.contains(target) && target.closest("[hidden]")) {
+        show(target);
+        target.scrollIntoView();
+      }
+    };
+    open();
+    window.addEventListener("hashchange", open);
   });
 })();

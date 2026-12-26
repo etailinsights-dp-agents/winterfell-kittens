@@ -40,9 +40,9 @@ layout: default
     <div class="preview-section">
       <h2>Kitten card</h2>
       <div class="cards">
-        {% include kitten-card.html name="Sample kitten one" sex="female" color="blue and white" born="October 30, 2026" go_home="January 22, 2027" status="available" %}
-        {% include kitten-card.html name="Sample kitten two" sex="male" color="silver tabby" born="October 30, 2026" go_home="January 22, 2027" status="reserved" %}
-        {% include kitten-card.html name="Sample kitten three" sex="female" color="golden" born="October 30, 2026" go_home="January 22, 2027" status="waitlist_only" %}
+        {%- for kitten in site.data.preview_samples.kittens %}
+        {% include kitten-card.html kitten=kitten apply=true %}
+        {%- endfor %}
       </div>
     </div>
 

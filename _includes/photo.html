@@ -1,0 +1,14 @@
+{%- comment -%}
+  One of her photos, in the sizes and formats scripts/build_photos.py made of it.
+  The browser picks WebP where it can, and the size that fits the screen.
+
+    {% include photo.html photo=kitten.photos.first alt=kitten.alt sizes="(min-width: 900px) 30vw, 92vw" %}
+
+  photo: an entry of a kitten's photos in site.data.kitten_lists.
+  sizes: how wide the picture is shown. Default: the full width of a phone.
+  eager: set to true for a picture on the first screen. Every other one loads lazily.
+{%- endcomment -%}
+<picture>
+  <source type="image/webp" srcset="{{ include.photo.srcset_webp }}" sizes="{{ include.sizes | default: '100vw' }}">
+  <img src="{{ include.photo.src }}" srcset="{{ include.photo.srcset_jpeg }}" sizes="{{ include.sizes | default: '100vw' }}" alt="{{ include.alt | escape }}" width="{{ include.photo.width }}" height="{{ include.photo.height }}"{% unless include.eager %} loading="lazy"{% endunless %} decoding="async">
+</picture>
