@@ -46,7 +46,7 @@ SPEC.md                 the site audit, the rebuild spec and the build plan
 
 ## Run it
 
-You need Ruby 3.3.6 with Bundler and Python 3.13.
+You need Ruby 3.3.14 with Bundler and Python 3.13. The versions are pinned in `.ruby-version` and `.python-version`.
 
 ```sh
 bundle install
