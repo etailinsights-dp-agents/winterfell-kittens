@@ -7,11 +7,14 @@
   extract   Reads raw/ and writes the SEO snapshot: one JSON file and one text file
             per address, an image manifest and a summary. No network is used, so
             it can be re-run at any time and always gives the same result.
+  report    Prints what was captured, as counts only, for a public run summary.
   images    Downloads every photo in the image manifest to a folder outside the repo.
   all       fetch, then extract.
 
-Everything lands in site-backup/snapshot/. The parity checks compare the rebuilt
-site with these files, so they are the record of the site as it was on Wix.
+THE SNAPSHOT IS PRIVATE. The Wix pages list buyers by name and town, and this
+repo is public. Everything lands in site-backup/snapshot/, which git ignores.
+Keep the folder in private storage. A page's facts enter the repo only when the
+chunk that rebuilds the page commits them, reviewed and without those names.
 
 Exit status 0 means all listed addresses were captured and the live sitemap
 lists nothing that _data/legacy_urls.yml does not.
@@ -407,6 +410,8 @@ def summary_markdown(origin: str, log: dict, index: list[dict], images: list[dic
     lines = [
         "# Snapshot of the live Wix site",
         "",
+        "**Private. Do not commit this folder.** These pages list buyers by name and town.",
+        "",
         "This file is written by `scripts/snapshot_site.py`. Do not edit it by hand.",
         "",
         f"- Site: {origin}",
@@ -448,6 +453,37 @@ def summary_markdown(origin: str, log: dict, index: list[dict], images: list[dic
             if desktop["words"] and abs(desktop["words"] - phone["words"]) > 0.1 * desktop["words"]:
                 different.append(f"- `{row['path']}`: {desktop['words']} words on desktop, {phone['words']} on the phone layout.")
     lines += ["", "## Where the phone layout differs", ""] + (different or ["Nowhere: titles, descriptions, canonicals and H1s match, and word counts are within 10%."])
+    return "\n".join(lines) + "\n"
+
+
+def report_markdown(out: Path) -> str:
+    """What a run captured, as counts only: safe to show in a public run summary."""
+    if not (out / "fetch.json").exists():
+        return "## Snapshot of the live site\n\nNothing was captured.\n"
+    log = json.loads((out / "fetch.json").read_text(encoding="utf-8"))
+    pages = [item for item in log["requests"] if item["layout"]]
+    saved = [item for item in pages if item["file"]]
+    addresses = {item["path"] for item in pages}
+    complete = sum(1 for path in addresses
+                   if all(any(item["path"] == path and item["layout"] == layout and item["file"] for item in pages) for layout in LAYOUTS))
+    lines = [
+        "## Snapshot of the live site",
+        "",
+        f"- Site: {log['origin']}",
+        f"- Fetched: {log['started_at']}",
+        f"- Addresses captured in both layouts: {complete} of {len(addresses)}",
+        f"- Pages saved: {len(saved)}, {sum(item['bytes'] for item in saved):,} bytes as sent",
+    ]
+    problems = list(log.get("problems", []))
+    if (out / "sitemap.json").exists():
+        sitemap = json.loads((out / "sitemap.json").read_text(encoding="utf-8"))
+        lines.append(f"- Addresses in the live sitemaps: {len(sitemap['addresses'])}. "
+                     f"Not in the legacy list: {len(sitemap['not_in_legacy_list'])}.")
+    if (out / "images.json").exists():
+        lines.append(f"- Photos and graphics the owner uploaded: {json.loads((out / 'images.json').read_text(encoding='utf-8'))['uploads']}")
+    lines += ["", "The snapshot is in the `wix-snapshot` artifact of this run. It names buyers, so download it, "
+              "store it privately and never commit it.", "", "### Needs attention", ""]
+    lines += [f"- {problem}" for problem in problems] or ["Nothing."]
     return "\n".join(lines) + "\n"
 
 
@@ -493,7 +529,7 @@ def download_images(out: Path, target: Path, workers: int = 4, getter=get) -> li
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=("fetch", "extract", "images", "all"))
+    parser.add_argument("step", choices=("fetch", "extract", "report", "images", "all"))
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="the snapshot folder")
     parser.add_argument("--origin", help="the site to read, if not production_url in _config.yml")
     parser.add_argument("--delay", type=float, default=1.0, help="fetch: seconds to wait between requests")
@@ -501,6 +537,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workers", type=int, default=4, help="images: downloads to run at once")
     parser.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+
+    if args.step == "report":
+        print(report_markdown(args.out))
+        return 0
 
     origin = (args.origin or load_settings(args.root).production_url).rstrip("/")
     entries = load_legacy(args.root)

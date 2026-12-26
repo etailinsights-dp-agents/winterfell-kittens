@@ -1,20 +1,20 @@
 # Backs up the live Wix site: every address in both layouts, the sitemaps, and what
-# search engines see on each page. The result is committed to a new branch, ready
-# for a pull request. The photos go into a workflow artifact, outside the repo.
+# search engines see on each page.
+#
+# The pages list buyers by name and town, and this repo is public. So nothing is
+# committed here. The snapshot is kept for three days as the artifact "wix-snapshot":
+# download it from the run's page and store it privately.
 #
 # Run it by hand from the Actions tab: once now, and again just before cutover.
+# Photos are not downloaded here. Run "scripts/snapshot_site.py images" on a private
+# machine for those.
 name: Snapshot the live site
 
 on:
   workflow_dispatch:
-    inputs:
-      photos:
-        description: Also download every photo into a workflow artifact
-        type: boolean
-        default: true
 
 permissions:
-  contents: write # to push the branch that holds the snapshot
+  contents: read
 
 concurrency:
   group: snapshot
@@ -24,7 +24,7 @@ jobs:
   snapshot:
     name: Snapshot
     runs-on: ubuntu-26.04
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
@@ -36,54 +36,25 @@ jobs:
         id: capture
         run: |
           set +e
-          python3 scripts/snapshot_site.py all
+          python3 scripts/snapshot_site.py all --out "$RUNNER_TEMP/wix-snapshot"
           echo "status=$?" >> "$GITHUB_OUTPUT"
 
-      - name: Show the summary
+      # Counts only. Page titles and text stay out of the public run summary.
+      - name: Show what was captured
         if: always()
-        run: cat site-backup/snapshot/SUMMARY.md >> "$GITHUB_STEP_SUMMARY" || echo "No snapshot was written." >> "$GITHUB_STEP_SUMMARY"
+        run: python3 scripts/snapshot_site.py report --out "$RUNNER_TEMP/wix-snapshot" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Commit the snapshot to a new branch
-        id: commit
-        run: |
-          branch="snapshot/$(date -u +%Y-%m-%d)-run-${GITHUB_RUN_NUMBER}"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ ! -d site-backup/snapshot ]; then
-            echo "No snapshot was written, so there is nothing to commit." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          git add site-backup/snapshot
-          if git diff --cached --quiet; then
-            echo "The snapshot is identical to the one in the repo. Nothing to commit." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          git commit --quiet -m "Snapshot of the live site, $(date -u +%Y-%m-%d)"
-          git push origin "HEAD:refs/heads/${branch}"
-          {
-            echo
-            echo "The snapshot is on the branch \`${branch}\`."
-            echo "Open a pull request: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${GITHUB_REF_NAME}...${branch}?expand=1"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Download the photos
-        id: photos
-        if: inputs.photos
-        continue-on-error: true
-        run: python3 scripts/snapshot_site.py images --to "$RUNNER_TEMP/wix-photos"
-
-      - name: Keep the photos as an artifact
-        if: inputs.photos
+      - name: Keep the snapshot as a short-lived artifact
+        if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: wix-photos
-          path: ${{ runner.temp }}/wix-photos
-          retention-days: 90
-          compression-level: 0
-          if-no-files-found: warn
+          name: wix-snapshot
+          path: ${{ runner.temp }}/wix-snapshot
+          retention-days: 3
+          if-no-files-found: error
 
       - name: Fail if the snapshot needs attention
-        if: steps.capture.outputs.status != '0' || steps.photos.outcome == 'failure'
+        if: steps.capture.outputs.status != '0'
         run: |
           echo "::error::The snapshot was saved, but something in it needs attention. See the summary of this run."
           exit 1

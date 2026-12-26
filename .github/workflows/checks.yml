@@ -25,7 +25,7 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - name: Build the preview site and check every address in it
+      - name: Check privacy, build the preview site and check every address in it
         run: scripts/build.sh preview
 
       - name: Run the tests
@@ -44,6 +44,10 @@ jobs:
           {
             echo "# Checks"
             echo
+            echo "## Privacy"
+            echo
+            tail -n 1 _reports/privacy.txt 2>/dev/null || echo "The privacy check did not run."
+            echo
             cat _reports/urls-built.md 2>/dev/null || echo "The preview site was not built."
             echo
             echo "## Tests"
@@ -58,4 +62,5 @@ jobs:
         if: always() && github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
+          REPORT_COMMIT: ${{ github.event.pull_request.head.sha }}
         run: scripts/post_report.sh "${{ github.event.pull_request.number }}" checks _reports/checks.md

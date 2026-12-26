@@ -30,7 +30,7 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-      - name: Build the preview site and check every address in it
+      - name: Check privacy, build the preview site and check every address in it
         run: scripts/build.sh preview
 
       - name: Run the tests

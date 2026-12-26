@@ -3,7 +3,9 @@
 This page was 24MB when backed up (heavy inline gallery/images from Wix).
 The file was not committed to avoid bloating the repo.
 
-**Text extract is available:** `text-extracts/available-kittens.txt`
+**The text extract was removed** from the repo on 2026-12-26. The page labels each
+placed kitten with the buyer's first name, last initial and town, and this repo is
+public. The page is part of the private snapshot instead (see `README.md` here).
 
 To re-fetch the raw HTML:
 ```

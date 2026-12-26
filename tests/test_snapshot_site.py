@@ -211,6 +211,32 @@ def test_summary_and_index_cover_every_address(tmp_path):
     assert "| `/kittens` | Page /kittens \\| Winterfellcats | 14 characters | Heading for /kittens | 11 | 3 |" in summary
 
 
+def test_the_summary_says_the_snapshot_is_private(tmp_path):
+    with stand_in() as (origin, _):
+        run(tmp_path, origin)
+    assert "**Private. Do not commit this folder.**" in (tmp_path / "SUMMARY.md").read_text()
+
+
+def test_the_public_report_gives_counts_and_no_page_content(tmp_path, capsys):
+    with stand_in(extra_sitemap_paths=["/new-litter"], failing=["/old"]) as (origin, _):
+        run(tmp_path, origin)
+    assert snap.main(["report", "--out", str(tmp_path)]) == 0
+    report = capsys.readouterr().out
+    assert "- Addresses captured in both layouts: 3 of 4" in report
+    assert "- Pages saved: 6, " in report
+    assert "- Addresses in the live sitemaps: 5. Not in the legacy list: 1." in report
+    assert "- Photos and graphics the owner uploaded: 2" in report
+    assert "- /old (desktop): HTTP 404" in report
+    assert "store it privately and never commit it" in report
+    for content in ("Heading for", "Winterfellcats", "Siberian kittens raised", "Luna"):
+        assert content not in report
+
+
+def test_the_report_of_an_empty_folder_says_so(tmp_path, capsys):
+    assert snap.main(["report", "--out", str(tmp_path / "nothing")]) == 0
+    assert "Nothing was captured." in capsys.readouterr().out
+
+
 def test_extract_gives_the_same_files_every_time(tmp_path):
     with stand_in() as (origin, _):
         run(tmp_path, origin)

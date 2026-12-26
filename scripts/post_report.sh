@@ -5,7 +5,8 @@
 #   scripts/post_report.sh <pull request number> <name of the report> <file>...
 #
 # Needs the gh command line tool, GH_TOKEN and GITHUB_REPOSITORY, which a GitHub
-# Actions job provides.
+# Actions job provides. REPORT_COMMIT names the commit the report is about, where
+# that is not GITHUB_SHA: on a pull request GITHUB_SHA is a merge commit.
 set -euo pipefail
 
 number=$1
@@ -18,7 +19,7 @@ body=$(mktemp)
   echo "$marker"
   cat "$@"
   echo
-  echo "_Commit ${GITHUB_SHA:-unknown}, written by the ${GITHUB_WORKFLOW:-local} workflow._"
+  echo "_Commit ${REPORT_COMMIT:-${GITHUB_SHA:-unknown}}, written by the ${GITHUB_WORKFLOW:-local} workflow._"
 } > "$body"
 
 existing=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${number}/comments" --paginate \

@@ -17,5 +17,6 @@ __pycache__/
 # Check reports written by the scripts. The underscore keeps Jekyll from publishing them.
 /_reports/
 
-# Photos pulled from Wix are stored outside the repo. Only the manifest is committed.
-/site-backup/snapshot/images/
+# The snapshot of the Wix site names buyers, and this repo is public. It is never
+# committed. scripts/check_privacy.py fails the checks if such a line gets in anyway.
+/site-backup/snapshot/

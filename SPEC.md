@@ -190,7 +190,7 @@ Rules:
 - Staging and production differ in exactly two settings, `url` and `baseurl`, plus one `staging: true` flag that turns on `noindex`, the banner and test-marked form submissions. They live in `_config.yml` and `_config.staging.yml`.
 - Every internal link, image and stylesheet path goes through Jekyll’s `relative_url` filter. The build fails on a hard-coded root-relative path.
 - Canonical tags always name the production address, on staging too.
-- The repo is public: no buyer or applicant data, no private folder links and no secrets are ever committed.
+- The repo is public: no buyer or applicant data, no private folder links and no secrets are ever committed. A check reads every committed file for a buyer’s label before each build.
 - Before launch the owner, or someone she names, gets admin access to the repo, and the README explains how to hand the repo and the domain to another maintainer.
 
 ### URL plan
@@ -388,6 +388,7 @@ These are the only text and background pairs allowed. All pass the 4.5 to 1 mini
 - The first image in a kitten’s gallery is the kitten.
 - Themed illustration is allowed only as background texture in the hero and footer. It never shows characters, emblems or scenes from a book or screen franchise.
 - She supplies originals. Photos are committed at no more than 2000 px on the long edge and 500 KB. The build produces 480, 960 and 1600 px versions in WebP with a JPEG fallback.
+- Location and camera data are removed from every photo before it is committed. Photos taken at home can carry the home’s coordinates, and the repo is public.
 - Every image sets `width`, `height` and `alt`. Alt text is composed from data fields (“Orion, blue and white male kitten”), so it cannot be a filename. Images below the first screen load lazily.
 - Current kittens show up to 8 photos and placed kittens keep up to 3. That holds the repo and the published site inside the 1 GB limits. Review the archive size once a year.
 - Images from outside her own Wix media account, such as Wix’s free library, are listed apart in the image manifest and are replaced. Wix licenses its free media for [use within Wix only](https://support.wix.com/en/article/wix-media-adding-free-media-from-wix).
@@ -557,6 +558,7 @@ The site is built on GitHub Pages in nine chunks, each one pull request that mus
 - **Pull request report.** Each one states what is in the pull request and what is out of scope, the check counts as `N new | M relevant | K total`, what was verified by running it and what by reading it, and which owner inputs are still open.
 - **No push access.** A builder who cannot push delivers each chunk as a complete repository archive, never a diff.
 - **Placeholders.** A fact awaiting her answer is listed under `confirm` in `_config.yml` or marked `confirm: true` in its data record, and a photo slot awaiting an original shows a labeled placeholder. A production build fails while either remains.
+- **Wix snapshot.** The snapshot of the Wix site is private, because its pages name buyers. The chunk that rebuilds a page commits that page’s title, description, canonical address, H1 and text, read by a person first and without those names.
 
 ### Setup before Chunk 0
 
@@ -564,8 +566,8 @@ Three settings, one lockfile and two requests come first, and none of them waits
 
 - [ ] In the repo’s Pages settings, set the source to GitHub Actions
 - [ ] Protect `main`: changes arrive by pull request, and the check named Build and check must pass before merging
-- [ ] Give the builder a way to push: install the Claude GitHub App for `etailinsights-dp-agents`, or route chunks through Clara
-- [ ] Create `Gemfile.lock` on a machine that can reach rubygems.org, and commit it with the first push. The workflows stop without it.
+- [x] Give the builder a way to push: add the repo to the Claude GitHub App’s repository list for `etailinsights-dp-agents`
+- [x] Create `Gemfile.lock` and commit it. The workflows stop without it.
 - [ ] Ask the owner for Search Console access and the domain’s registrar login
 - [ ] Send the owner the homework checklist in Appendix A
 
@@ -574,7 +576,7 @@ Three settings, one lockfile and two requests come first, and none of them waits
 ```text
 _config.yml             production settings and the post address pattern
 _config.staging.yml     the three settings that differ on staging
-Gemfile, Gemfile.lock   Jekyll 4 and plugins, pinned
+Gemfile, Gemfile.lock   Jekyll 4.4.1 on Ruby 3.3.14, every gem pinned
 _data/                  legacy_urls and spike (Chunk 0). Later: site, litters, kittens,
                         cats, faqs, testimonials, supplies, nav
 _layouts/               default, redirect, placeholder, preview-map, spike. Later: page, post
@@ -584,13 +586,13 @@ _plugins/               legacy_redirects, build_guards, spike_fixtures, winterfe
 _posts/                 the blog article
 pages/                  one file per page, each with its permalink
 assets/                 css, js, fonts, img
-scripts/                build.sh, check_urls, launch_report, snapshot_site, page_facts,
-                        site_config, post_report.sh. Later: validate_data, check_parity,
-                        check_html, check_layout
+scripts/                build.sh, check_privacy, check_urls, launch_report, snapshot_site,
+                        page_facts, site_config, post_report.sh. Later: validate_data,
+                        check_parity, check_html, check_layout
 tests/                  tests for the build and for every script
 .github/workflows/      checks.yml, deploy.yml, snapshot.yml
 .github/actions/setup/  the tool versions the workflows install
-site-backup/            the first backup, and snapshot/ with the SEO snapshot. Left out of the build
+site-backup/            the first backup. The full snapshot is private and never committed
 SPEC.md                 this document
 README.md               run it, set up the repo, edit data, add a kitten, add a post, hand over
 ```
@@ -615,8 +617,8 @@ The build runs as eight chunks to launch, each one pull request that passes the 
 
 Chunk 0 captures everything worth keeping from Wix and proves the address rules on GitHub Pages before any page is designed.
 
-- [ ] Re-run the backup from the sitemap: all 27 addresses in the desktop and the phone layout, with a manifest of every image. Keep each page as Wix sent it under `site-backup/snapshot/raw/`. Store the image files outside the repo and commit the manifest.
-- [ ] Write the SEO snapshot for each address: status, title, description, canonical, headings, body text, internal links and structured data.
+- [ ] Re-run the backup from the sitemap: all 27 addresses in the desktop and the phone layout, with a manifest of every image. The backup names buyers, so it is stored privately and never committed. The image files are stored with it.
+- [ ] Write the SEO snapshot for each address: status, title, description, canonical, headings, body text, internal links and structured data. It is part of the private backup.
 - [ ] Create `_data/legacy_urls.yml` with the 27 addresses and what each becomes.
 - [ ] Export Search Console data once access arrives: pages, queries, clicks and links for 16 months. Add any address with clicks or links to the legacy list.
 - [ ] Set up the Jekyll skeleton, the `Gemfile`, and the `checks.yml`, `deploy.yml` and `snapshot.yml` workflows, and publish a staging site with `noindex`, the Preview banner and a preview map of every address.
@@ -631,16 +633,16 @@ Done when:
 
 #### Status on 26 December 2026
 
-The code for Chunk 0 is written and tested as one commit on the branch `chunk-0-foundations`. It waits on push access to become a pull request, and the three results that need GitHub or Wix are still open.
+Chunk 0 is in pull request 3 on the branch `chunk-0-foundations`, and its check passes on GitHub. Three results still wait on a step outside the code: a private home for the backup, the first deploy, and the owner’s Search Console access.
 
 | Part | State |
 | --- | --- |
-| Address list, redirect stubs, preview placeholders, preview map, build guards | Built. 135 tests pass against Jekyll 4.4.1 |
-| URL check, launch report, snapshot script | Built, and tested against local stand-ins for GitHub Pages and Wix |
-| Workflows: checks, deploy, snapshot | Written and linted. None has run on GitHub yet |
-| `Gemfile.lock` | Created at the first push, where rubygems.org is reachable |
-| Backup and SEO snapshot of the 27 addresses | Waits on the first run of the snapshot workflow |
-| Address spike on GitHub Pages | Waits on the first deploy, which posts the results on the pull request |
+| Address list, redirect stubs, preview placeholders, preview map, build guards | Built. 170 tests pass on GitHub with Jekyll 4.4.1 and Ruby 3.3.14 |
+| Privacy check, URL check, launch report, snapshot script | Built and tested. The privacy check and the URL check run before and after every build |
+| Workflows | The checks run green on pull request 3. The deploy runs at the first merge. The snapshot fetch ran once on a GitHub runner |
+| `Gemfile.lock` | Committed |
+| Backup and SEO snapshot of the 27 addresses | Fetched on 26 December 2026: 27 of 27 addresses answered in both layouts. The copy is a workflow artifact that expires on 27 December, so it still needs a private, lasting home |
+| Address spike on GitHub Pages | Waits on the Pages setting and the first deploy, which posts the results on the pull request |
 | Search Console export | Waits on the owner’s access |
 
 ### Chunk 1: Scaffold and Home
