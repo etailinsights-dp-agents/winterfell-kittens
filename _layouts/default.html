@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+{%- if site.staging %}
+{% include preview-banner.html %}
+{%- endif %}
+<main id="main">
+{{ content }}
+</main>
+</body>
+</html>

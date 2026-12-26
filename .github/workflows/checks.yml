@@ -1,0 +1,66 @@
+# Runs on every pull request: builds the preview site, checks every address in it,
+# runs the tests, and posts one report on the pull request.
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Build and check
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write # to post the report as a comment
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+
+      - name: Check privacy, build the preview site and check every address in it
+        run: scripts/build.sh preview
+
+      - name: Run the tests
+        run: |
+          set -o pipefail
+          mkdir -p _reports
+          python3 -m pytest | tee _reports/pytest.txt
+
+      - name: Report what still blocks a launch
+        run: python3 scripts/launch_report.py --report _reports/launch.md
+
+      - name: Write the report
+        if: always()
+        run: |
+          mkdir -p _reports
+          {
+            echo "# Checks"
+            echo
+            echo "## Privacy"
+            echo
+            tail -n 1 _reports/privacy.txt 2>/dev/null || echo "The privacy check did not run."
+            echo
+            cat _reports/urls-built.md 2>/dev/null || echo "The preview site was not built."
+            echo
+            echo "## Tests"
+            echo
+            tail -n 1 _reports/pytest.txt 2>/dev/null || echo "The tests did not run."
+            echo
+            cat _reports/launch.md 2>/dev/null || echo "The launch report was not written."
+          } > _reports/checks.md
+          cat _reports/checks.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post the report on the pull request
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: scripts/post_report.sh "${{ github.event.pull_request.number }}" checks _reports/checks.md

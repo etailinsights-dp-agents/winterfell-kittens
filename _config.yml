@@ -1,0 +1,37 @@
+# Production settings for www.winterfellsiberiankittens.com.
+#
+# The preview site is built with this file plus _config.staging.yml, which
+# overrides exactly three keys: url, baseurl and staging. _plugins/build_guards.rb
+# stops any build where those three disagree with each other.
+
+title: Winterfell Siberian Kittens
+lang: en
+
+# The live address is written once. Canonical tags read production_url on every
+# build, the preview included, so it shares the value of url through a YAML anchor.
+url: &production_url "https://www.winterfellsiberiankittens.com"
+production_url: *production_url
+baseurl: ""
+
+# Facts in this file still waiting for the owner's answer. A production build
+# fails while this list holds anything, so nothing unconfirmed can go live.
+confirm:
+  title: "Gate G1: the one business name used everywhere"
+
+timezone: America/New_York
+
+# Blog posts keep the Wix address pattern, /post/<slug>. Every page sets its own
+# permalink, with no trailing slash and no .html, to match its live address.
+permalink: /post/:title
+
+markdown: kramdown
+
+# Left out of the built site.
+exclude:
+  - README.md
+  - SPEC.md
+  - site-backup/
+  - scripts/
+  - tests/
+  - requirements.txt
+  - pytest.ini

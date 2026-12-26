@@ -4,12 +4,12 @@ Dec 26, 2026 · @DarrenETI
 
 ## Summary
 
-Rebuild the site rather than patch it. The brand idea and the breeder’s credentials are strong, but two fixed-width layouts, AI art where her cats should be, and a 93-listing page with 2 kittens available hide both. Part 1 is the audit behind that verdict and Part 2 is the build spec. This document supersedes the site audit report and the rebuild spec drafted on 26 December 2026. Status: draft for owner review, not yet in the repo.
+Rebuild the site rather than patch it. The brand idea and the breeder’s credentials are strong, but two fixed-width layouts, AI art where her cats should be, and a 93-listing page with 2 kittens available hide both. Part 1 is the audit behind that verdict, Part 2 is the build spec and Part 3 is the build plan. This document supersedes the site audit report and the rebuild spec drafted on 26 December 2026. Status: draft for owner review. The repo holds a copy as SPEC.md, refreshed with each chunk.
 
 | Item | Value |
 | --- | --- |
 | Current site | winterfellsiberiankittens.com, built in the classic Wix editor |
-| New site | Jekyll on a static host chosen under gate G6, repo `etailinsights-dp-agents/winterfell-kittens` |
+| New site | Jekyll on GitHub Pages for now, repo `etailinsights-dp-agents/winterfell-kittens` |
 | Live URLs | 27 in the sitemaps: 19 stay at their exact address, 8 retire behind redirects |
 | Waiting on | 6 owner decisions, listed under Decision gates |
 
@@ -128,7 +128,7 @@ Six owner decisions gate the work. Each has a recommended default, so building c
 | G3 | Where applications and messages are delivered and stored | A form service that emails her and keeps a copy in an account she owns (Forms) | Chunk 3 | Open |
 | G4 | What is public: a price or range, a phone number, the location wording, the allergy wording | Publish a price range. Show a phone number only if she wants calls. “Apex, NC (Raleigh area)”. “Lower-allergen”, never “hypoallergenic” alone. | Content sign-off | Open |
 | G5 | Photos: who supplies originals, and whether themed AI art stays | She supplies originals. No AI image of a cat anywhere. Themed art only as background decoration. | Chunk 1 | Open |
-| G6 | Hosting and ownership: accept GitHub Pages’ business-use limit or deploy elsewhere, and who holds the repo, the domain and Search Console | Build host-neutral. She gets admin access to the repo and keeps the domain. The launch host is chosen before Chunk 0 ends (Stack and hosting). | Chunk 0 | Open |
+| G6 | Hosting and ownership: accept GitHub Pages’ business-use limit or deploy elsewhere, and who holds the repo, the domain and Search Console | Build host-neutral. She gets admin access to the repo and keeps the domain. Hosting is decided for now: GitHub Pages, reviewed before cutover (Stack and hosting). Her repo access, the domain and Search Console stay open. | Chunk 0 | Open |
 
 ### Ranking protection
 
@@ -165,15 +165,15 @@ The site is a Jekyll build in the existing GitHub repo, deployed as static files
 | --- | --- | --- |
 | Generator | Jekyll 4, pinned in a `Gemfile` | Shared layouts and data files give one source of truth. Jekyll and the pull-request workflow match the DTE sites. |
 | Build | A GitHub Actions workflow on every pull request and on `main` | The automated checks and the image step run before anything is published |
-| Plugins | `jekyll-redirect-from`, `jekyll-sitemap`, `jekyll-feed` | Redirect stubs, the sitemap, and the blog feed at its current address |
+| Plugins | `_plugins/legacy_redirects.rb`, `jekyll-sitemap`, `jekyll-feed` | Redirect stubs, the sitemap, and the blog feed at its current address |
 | Repo | `etailinsights-dp-agents/winterfell-kittens`, public | Already holds `site-backup/` |
-| Launch host | A static host chosen under gate G6: GitHub Pages, or one with server-side redirects | See Hosting decision |
+| Launch host | GitHub Pages for now, decided on 26 December 2026 and reviewed before cutover | See Hosting decision |
 | Domain | `www.winterfellsiberiankittens.com`, unchanged | The address search engines already hold as canonical |
 | Fonts and scripts | Two font families, self-hosted. No third-party scripts by default. | Speed and privacy |
 
 #### Hosting decision
 
-[GitHub’s limits page](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) says Pages is not meant as free hosting for an online business or for sites mainly used for commercial transactions. This site takes no payments, but it is a business site. Under gate G6 the owner either accepts that limit, or the same repo deploys unchanged to a static host without it, such as Cloudflare Pages or Netlify. Those hosts also offer true server-side 301 redirects. Check their current terms before choosing. Because keeping rankings is her first concern, a host with server-side redirects is the recommended default: it answers the 8 retired addresses with real 301s and can answer trailing-slash forms too. GitHub Pages remains workable, with those two weaknesses.
+[GitHub’s limits page](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) says Pages is not meant as free hosting for an online business or for sites mainly used for commercial transactions. This site takes no payments, but it is a business site. Under gate G6 the owner either accepts that limit, or the same repo deploys unchanged to a static host without it, such as Cloudflare Pages or Netlify. Those hosts also offer true server-side 301 redirects. Check their current terms before choosing. Because keeping rankings is her first concern, a host with server-side redirects is the recommended default: it answers the 8 retired addresses with real 301s and can answer trailing-slash forms too. GitHub Pages remains workable, with those two weaknesses. Decision on 26 December 2026: the build and staging run on GitHub Pages for now, and the choice is reviewed before cutover with the Chunk 0 test results.
 
 GitHub Pages limits to design for: a 1 GB repository, a 1 GB published site, 100 GB of traffic a month, and a 10-minute deploy. Photos are therefore resized before they are committed (Design system: Imagery).
 
@@ -190,7 +190,7 @@ Rules:
 - Staging and production differ in exactly two settings, `url` and `baseurl`, plus one `staging: true` flag that turns on `noindex`, the banner and test-marked form submissions. They live in `_config.yml` and `_config.staging.yml`.
 - Every internal link, image and stylesheet path goes through Jekyll’s `relative_url` filter. The build fails on a hard-coded root-relative path.
 - Canonical tags always name the production address, on staging too.
-- The repo is public: no buyer or applicant data, no private folder links and no secrets are ever committed.
+- The repo is public: no buyer or applicant data, no private folder links and no secrets are ever committed. A check reads every committed file for a buyer’s label before each build.
 - Before launch the owner, or someone she names, gets admin access to the repo, and the README explains how to hand the repo and the domain to another maintainer.
 
 ### URL plan
@@ -200,7 +200,7 @@ All 27 live URLs keep answering: 19 are rebuilt at their exact address and 8 ret
 Rules:
 
 1. **Kept pages keep their exact path**, with no trailing slash and no `.html`. A page sets `permalink: /availablekittens`, Jekyll writes `availablekittens.html`, and GitHub Pages serves that file at `/availablekittens`. The address, the canonical tag and every inbound link stay as they are.
-2. **Retired addresses get a redirect stub**: an instant meta refresh plus a canonical tag, generated by `jekyll-redirect-from`. On a host with server-side redirects the same list is emitted as 301 rules instead.
+2. **Retired addresses get a redirect stub**: an instant meta refresh plus a canonical tag, generated from the legacy list by `_plugins/legacy_redirects.rb`. On a host with server-side redirects the same list is emitted as 301 rules instead.
 3. **Nothing is renamed.** Only new pages get new addresses.
 4. **Blog posts keep the Wix pattern.** `_config.yml` sets `permalink: /post/:title` for posts, not a `/blog/` pattern, and the existing post’s slug is set to match its live address exactly. The blog index stays at `/blog` and the feed at `/blog-feed.xml`.
 5. **Search data can overrule a retirement.** If Search Console shows a retired address earning clicks, it is rebuilt as a real page.
@@ -388,8 +388,10 @@ These are the only text and background pairs allowed. All pass the 4.5 to 1 mini
 - The first image in a kitten’s gallery is the kitten.
 - Themed illustration is allowed only as background texture in the hero and footer. It never shows characters, emblems or scenes from a book or screen franchise.
 - She supplies originals. Photos are committed at no more than 2000 px on the long edge and 500 KB. The build produces 480, 960 and 1600 px versions in WebP with a JPEG fallback.
+- Location and camera data are removed from every photo before it is committed. Photos taken at home can carry the home’s coordinates, and the repo is public.
 - Every image sets `width`, `height` and `alt`. Alt text is composed from data fields (“Orion, blue and white male kitten”), so it cannot be a filename. Images below the first screen load lazily.
 - Current kittens show up to 8 photos and placed kittens keep up to 3. That holds the repo and the published site inside the 1 GB limits. Review the archive size once a year.
+- Images from outside her own Wix media account, such as Wix’s free library, are listed apart in the image manifest and are replaced. Wix licenses its free media for [use within Wix only](https://support.wix.com/en/article/wix-media-adding-free-media-from-wix).
 
 #### Motion, voice and sign-off
 
@@ -534,8 +536,66 @@ The build is accepted on numbers, and a script checks each number on every pull 
 | Privacy | No family name or applicant field in any data file, and no secret in the repo | The validation script and a secret scan |
 | Forms | The application and the contact form submit from a phone and arrive in her inbox, and a failed send keeps the answers | A manual test on staging |
 | Owner review | She has opened every page on her own phone and signed off the fact sheet | Manual |
+| Open items | No fact still marked for confirmation and no placeholder photo remains in a production build | The build |
 
 Each pull request lists which checks ran and which results were manual, with “verified by execution” and “verified by inspection” reported separately.
+
+## Part 3: Build plan
+
+The site is built on GitHub Pages in nine chunks, each one pull request that must pass its checks before the next begins. Chunk 0, Chunk 1 and the page templates can start today. Only sign-off and launch wait on the owner.
+
+### How the work runs
+
+| Role | Does |
+| --- | --- |
+| Builder (Claude or Clara) | Writes each chunk on its own branch and opens one pull request |
+| Darren | Reviews and merges each pull request, and relays questions to the owner |
+| Owner | Answers the gates, sends photos and text, and signs off on staging |
+
+- **Branches.** One branch per chunk, named `chunk-0-foundations` through `chunk-8-improvements`, each merged into `main`.
+- **Merging.** Use “Squash and merge” for every chunk, so `main` holds one commit per chunk and any chunk can be reverted alone.
+- **Staging.** Until cutover, `main` deploys to the staging address with the staging flag on. A merge is the staging release.
+- **Pull request report.** Each one states what is in the pull request and what is out of scope, the check counts as `N new | M relevant | K total`, what was verified by running it and what by reading it, and which owner inputs are still open.
+- **No push access.** A builder who cannot push delivers each chunk as a complete repository archive, never a diff.
+- **Placeholders.** A fact awaiting her answer is listed under `confirm` in `_config.yml` or marked `confirm: true` in its data record, and a photo slot awaiting an original shows a labeled placeholder. A production build fails while either remains.
+- **Wix snapshot.** The snapshot of the Wix site is private, because its pages name buyers. The chunk that rebuilds a page commits that page’s title, description, canonical address, H1 and text, read by a person first and without those names.
+
+### Setup before Chunk 0
+
+Three settings, one lockfile and two requests come first, and none of them waits on the owner’s decisions.
+
+- [ ] In the repo’s Pages settings, set the source to GitHub Actions
+- [ ] Protect `main`: changes arrive by pull request, and the check named Build and check must pass before merging
+- [x] Give the builder a way to push: add the repo to the Claude GitHub App’s repository list for `etailinsights-dp-agents`
+- [x] Create `Gemfile.lock` and commit it. The workflows stop without it.
+- [ ] Ask the owner for Search Console access and the domain’s registrar login
+- [ ] Send the owner the homework checklist in Appendix A
+
+### Repo layout
+
+```text
+_config.yml             production settings and the post address pattern
+_config.staging.yml     the three settings that differ on staging
+Gemfile, Gemfile.lock   Jekyll 4.4.1 on Ruby 3.3.14, every gem pinned
+_data/                  legacy_urls and spike (Chunk 0). Later: site, litters, kittens,
+                        cats, faqs, testimonials, supplies, nav
+_layouts/               default, redirect, placeholder, preview-map, spike. Later: page, post
+_includes/              head, preview-banner. Later: header, footer, kitten-card,
+                        cat-profile, gallery, status-label, form-field
+_plugins/               legacy_redirects, build_guards, spike_fixtures, winterfell
+_posts/                 the blog article
+pages/                  one file per page, each with its permalink
+assets/                 css, js, fonts, img
+scripts/                build.sh, check_privacy, check_urls, launch_report, snapshot_site,
+                        page_facts, site_config, post_report.sh. Later: validate_data,
+                        check_parity, check_html, check_layout
+tests/                  tests for the build and for every script
+.github/workflows/      checks.yml, deploy.yml, snapshot.yml
+.github/actions/setup/  the tool versions the workflows install
+site-backup/            the first backup. The full snapshot is private and never committed
+SPEC.md                 this document
+README.md               run it, set up the repo, edit data, add a kitten, add a post, hand over
+```
 
 ### Build chunks
 
@@ -543,7 +603,7 @@ The build runs as eight chunks to launch, each one pull request that passes the 
 
 | Chunk | Delivers | Needs first |
 | --- | --- | --- |
-| 0. Foundations | A fresh backup of all 27 addresses with their images. An SEO snapshot of each: title, description, canonical, headings, text and links. The Search Console baseline, with every address that has clicks or links added to the legacy list. A staging spike that proves the URL rules, trailing-slash forms included. The hosting decision. | G6, Search Console access |
+| 0. Foundations | A fresh backup of all 27 addresses with their images. An SEO snapshot of each: title, description, canonical, headings, text and links. The Search Console baseline, with every address that has clicks or links added to the legacy list. A staging spike that proves the URL rules, trailing-slash forms included, with the results recorded for the hosting review. | G6, Search Console access |
 | 1. Scaffold and Home | The Jekyll project, config, design tokens, header, footer and Home, with the checks running | G5 for the hero photo |
 | 2. Kittens | Data files and validation, Available Kittens, the Kitten gallery, and the editing workflow | G2, kitten photos |
 | 3. Adoption | Adoption, Waitlist, the application form and the thank-you page | G3 |
@@ -552,6 +612,158 @@ The build runs as eight chunks to launch, each one pull request that passes the 
 | 6. Redirects and search | The 8 stubs, the not-found page, sitemap, feed, verification tags, structured data, the parity checks, and a full check run | Nothing new |
 | 7. Launch | Owner review on staging, fact-sheet sign-off, cutover, and weekly follow-up for eight weeks | G1, domain access |
 | 8. Improvements | One measured change at a time: fresh titles and descriptions, old listings moved to the Kitten gallery, long pages tightened | Four stable weeks after launch |
+
+### Chunk 0: Foundations
+
+Chunk 0 captures everything worth keeping from Wix and proves the address rules on GitHub Pages before any page is designed.
+
+- [ ] Re-run the backup from the sitemap: all 27 addresses in the desktop and the phone layout, with a manifest of every image. The backup names buyers, so it is stored privately and never committed. The image files are stored with it.
+- [ ] Write the SEO snapshot for each address: status, title, description, canonical, headings, body text, internal links and structured data. It is part of the private backup.
+- [ ] Create `_data/legacy_urls.yml` with the 27 addresses and what each becomes.
+- [ ] Export Search Console data once access arrives: pages, queries, clicks and links for 16 months. Add any address with clicks or links to the legacy list.
+- [ ] Set up the Jekyll skeleton, the `Gemfile`, and the `checks.yml`, `deploy.yml` and `snapshot.yml` workflows, and publish a staging site with `noindex`, the Preview banner and a preview map of every address.
+- [ ] Run the address spike on staging. Until its page is built, each kept address answers with a labeled placeholder, each retired address answers with its stub, and six test pages under `/spike/` show how the host maps an address to a file. Request each as written, with a trailing slash and with `.html`.
+- [ ] Record the spike results in the pull request, switch any failing parent to folder-style, and note what the hosting review needs to know.
+
+Done when:
+
+- The backup and the snapshot cover 27 of 27 addresses.
+- The spike table shows a status for every form of every test address, and each kept address answers with 200.
+- The deploy workflow passes and staging shows the banner.
+
+#### Status on 26 December 2026
+
+Chunk 0 is in pull request 3 on the branch `chunk-0-foundations`, and its check passes on GitHub. Three results still wait on a step outside the code: a private home for the backup, the first deploy, and the owner’s Search Console access.
+
+| Part | State |
+| --- | --- |
+| Address list, redirect stubs, preview placeholders, preview map, build guards | Built. 170 tests pass on GitHub with Jekyll 4.4.1 and Ruby 3.3.14 |
+| Privacy check, URL check, launch report, snapshot script | Built and tested. The privacy check and the URL check run before and after every build |
+| Workflows | The checks run green on pull request 3. The deploy runs at the first merge. The snapshot fetch ran once on a GitHub runner |
+| `Gemfile.lock` | Committed |
+| Backup and SEO snapshot of the 27 addresses | Fetched on 26 December 2026: 27 of 27 addresses answered in both layouts. The copy is a workflow artifact that expires on 27 December, so it still needs a private, lasting home |
+| Address spike on GitHub Pages | Waits on the Pages setting and the first deploy, which posts the results on the pull request |
+| Search Console export | Waits on the owner’s access |
+
+### Chunk 1: Scaffold and Home
+
+Chunk 1 turns the design system into working templates and ships Home, the page the owner approves the look on.
+
+- [ ] Write `_config.yml` and `_config.staging.yml`, with the permalink rules and the single business name.
+- [ ] Build the head include: title, description, canonical, sharing tags, verification tags, and `noindex` when the staging flag is on.
+- [ ] Build the header and its drawer menu from `_data/nav.yml`, and the footer.
+- [ ] Turn the color, type and spacing tokens into CSS, and self-host the two typefaces.
+- [ ] Build the shared parts: button, card, status label, gallery and form field.
+- [ ] Build Home with its current title, description and text, corrected only, with labeled placeholders where photos are still to come.
+- [ ] Wire the checks into `checks.yml`: build, markup, layout widths, text size, accessibility, links, speed budgets, and parity for Home.
+
+Done when:
+
+- Home passes every check at all seven widths.
+- The owner has approved Home at 390 px and 1280 px on staging.
+
+Needs a hero photo under G5. The build can proceed on a placeholder, but her approval waits for the real photo.
+
+### Chunk 2: Kittens
+
+Chunk 2 moves every listing into data and rebuilds the two kitten pages without losing a word that ranks.
+
+- [ ] Seed `litters.yml` and `kittens.yml` from the backup of Available Kittens and Kittens: names, sex, color, born dates and status, with no family names.
+- [ ] Write `validate_data` for the Data model rules.
+- [ ] Map each kitten’s photos from the backup, with a real photo of the kitten first and the character portraits left out.
+- [ ] Build Available Kittens: available kittens first, upcoming litters next, and earlier listings collapsed by litter with their text in the page.
+- [ ] Build the Kitten gallery at `/kittens`, starting with the 18 kittens it lists today.
+- [ ] Add the image step that produces the three sizes, and the script that shows each kitten’s age.
+- [ ] Set up the editing route chosen under G2, and document “add a kitten” in the README.
+
+Done when:
+
+- Validation passes and no family name exists anywhere in the repo.
+- Both pages pass text parity against their snapshots.
+- Available Kittens meets its weight budget.
+
+Needs G2. Until she decides, editing one data file as the README describes is the default.
+
+### Chunk 3: Adoption
+
+Chunk 3 rebuilds the path from interest to application and proves that a form sent from a phone arrives.
+
+- [ ] Put fees, ages and policy numbers in `site.yml`, each marked `confirm: true` until the fact sheet is signed.
+- [ ] Build Adoption with its current text and a fees table printed from site data.
+- [ ] Build Waitlist with its current text.
+- [ ] Build the application form: 22 questions in four parts, with the kitten list drawn from the records.
+- [ ] Connect both forms to the service chosen under G3, with test marking on staging.
+- [ ] Build the thank-you page and the failed-send path that keeps the answers.
+- [ ] Send a test application and a test message from a phone, and record the result in the pull request.
+
+Done when:
+
+- Both pages pass text parity.
+- A test application and a test message arrive where G3 says they should.
+
+Needs G3. Until she decides, the forms post to a test inbox and the chunk stays open.
+
+### Chunk 4: Our cats
+
+Chunk 4 moves the 16 breeding cats into data and builds the pages that draw on them.
+
+- [ ] Seed `cats.yml` from Kings & Queens and Titles & shows: names, role, color, origin, titles and published health notes.
+- [ ] Build Kings & Queens, Titles & shows and Parents’ baby book from those records.
+- [ ] Replace any cat image that is not a photograph of her cat with a labeled placeholder, and list each one for her.
+- [ ] Build Testimonials from its data file, hidden while the file is empty.
+
+Done when:
+
+- All four pages pass text parity.
+- Every cat has exactly one role, and no AI image of a cat remains.
+
+Needs her photos, which cat each baby photo shows, and the status of the two cats on the fact sheet.
+
+### Chunk 5: Content pages
+
+Chunk 5 carries over the remaining pages in full and adds About.
+
+- [ ] Build About Siberians, Colors & patterns and Breed standard with their current text.
+- [ ] Build Kitten supplies from a data file, with the food transition as a table.
+- [ ] Build Pickup and delivery, and How we raise our kittens at its current address.
+- [ ] Build the FAQ from `faqs.yml`: the 22 real questions, with fees and ages printed from site data.
+- [ ] Build Contact with the short form, her email, the response note and correct social links.
+- [ ] Build the Blog index, move the article into `_posts/` with its slug matched to the live address, and set the feed path.
+- [ ] Build About from facts already on the site.
+
+Done when:
+
+- Every kept page in this chunk passes text parity.
+- The article answers at its exact address and the feed at `/blog-feed.xml`.
+
+Needs G4 and her text for How we raise our kittens. Her own story for About can follow.
+
+### Chunk 6: Redirects and search
+
+Chunk 6 finishes the plumbing that protects the rankings and runs every check across the whole site.
+
+- [ ] Write `_plugins/legacy_redirects.rb` and the redirect layout, so the 8 stubs are generated from the legacy list.
+- [ ] Build the not-found page with its one retry without a trailing slash.
+- [ ] Add the sitemap, `robots.txt`, the carried-over structured data, and `Article` markup on the post.
+- [ ] Finish `check_urls` and `check_parity`, and run them over all 27 addresses and all 19 kept pages.
+- [ ] Complete the README: run the site locally, edit data, add a kitten, add a post, hand the site over.
+
+Done when:
+
+- `check_urls` passes 27 of 27 on staging and `check_parity` passes 19 of 19.
+- Every row of the acceptance table that a script can check passes.
+
+### Chunks 7 and 8: Launch and improvements
+
+Chunk 7 puts the site in front of the owner and then moves the domain. Chunk 8 begins four stable weeks later.
+
+- [ ] The owner opens every page on staging on her own phone and lists her changes.
+- [ ] The fact sheet is signed, and every `confirm` mark and placeholder photo is gone.
+- [ ] The hosting review reads the Chunk 0 results and either confirms GitHub Pages or names another host.
+- [ ] The cutover checklist below is worked through in order.
+- [ ] Search Console is checked weekly for eight weeks.
+
+Chunk 8 starts only once the weekly numbers have held for four weeks. It makes one change per pull request, in the order set under Ranking protection.
 
 ### Cutover checklist
 
@@ -569,8 +781,9 @@ Cutover starts only when every box under Before is ticked, and the Wix plan stay
 
 **Cutover**
 
-- [ ] Production config is live: `url` set, `baseurl` empty, `staging` off, and on GitHub Pages the `CNAME` file names `www.winterfellsiberiankittens.com`
-- [ ] DNS for `www` and the bare domain points at the host as its documentation describes, and HTTPS is enforced once the certificate is issued
+- [ ] Production config is live: `url` set, `baseurl` empty and `staging` off
+- [ ] The custom domain `www.winterfellsiberiankittens.com` is verified and saved in the repo’s Pages settings before any DNS change
+- [ ] DNS for `www` and the bare domain points at GitHub Pages as its custom-domain guide describes, and HTTPS is enforced once the certificate is issued
 - [ ] The URL script passes against production for all 27 addresses
 - [ ] The new sitemap is submitted in Search Console, and the Google, Bing and Facebook verifications still hold
 - [ ] A test application and a test contact message sent from a phone both arrive
@@ -678,5 +891,6 @@ Sources:
 - [Google Search Central: Making review rich results more helpful](https://developers.google.com/search/blog/2019/09/making-review-rich-results-more-helpful), 16 September 2019
 - [Search Engine Land: Multiple H1s won’t get in the way of your SEO, Google says](https://searchengineland.com/?p=322909)
 - [GitHub Docs: GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+- [GitHub Docs: Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 - [Cloudflare: Redirects](https://developers.cloudflare.com/pages/configuration/redirects/) and [Netlify: Redirects](https://docs.netlify.com/routing/redirects/), for server-side 301 support
 - The repo backup in `site-backup/`, captured 26 December 2026

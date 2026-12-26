@@ -1,0 +1,113 @@
+# Runs on every push to main: builds the preview site, publishes it to GitHub Pages,
+# then requests every address from the published site and records how it answered.
+#
+# Until cutover, main is the preview. The production deploy replaces this in Chunk 7.
+name: Deploy preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time. A newer push waits for the running deploy to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read # to read where Pages serves this repo
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+
+      - name: Check privacy, build the preview site and check every address in it
+        run: scripts/build.sh preview
+
+      - name: Run the tests
+        run: python3 -m pytest
+
+      # Fails with a clear message when Pages is not switched on for the repo.
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Confirm the preview settings match where Pages serves this repo
+        run: |
+          served="${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}"
+          built="$(python3 scripts/site_config.py --staging)"
+          if [ "$served" != "$built" ]; then
+            echo "::error::Pages serves this repo at $served, but _config.staging.yml builds for $built."
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      pages: write # to publish to Pages
+      id-token: write # to prove the deploy comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  verify:
+    name: Check the published site
+    needs: deploy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write # to post the report on the merged pull request
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          ruby: "false"
+
+      - name: Request every address from the published site
+        run: |
+          python3 scripts/check_urls.py live --staging --commit "$GITHUB_SHA" --wait 900 \
+            --report _reports/urls-live.md --json _reports/urls-live.json
+
+      - name: Write the report
+        if: always()
+        run: cat _reports/urls-live.md >> "$GITHUB_STEP_SUMMARY" || echo "The check wrote no report." >> "$GITHUB_STEP_SUMMARY"
+
+      # The record of how the host answered lands on the pull request that was just merged.
+      - name: Post the report on the merged pull request
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" --jq '.[0].number // empty')
+          if [ -n "$number" ] && [ -f _reports/urls-live.md ]; then
+            scripts/post_report.sh "$number" published-site _reports/urls-live.md
+          else
+            echo "No pull request belongs to this commit, so the report stays in the run summary."
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: url-check
+          path: _reports/
+          retention-days: 90

@@ -1,0 +1,10 @@
+# Preview site settings, layered over _config.yml:
+#   jekyll build --config _config.yml,_config.staging.yml
+#
+# Only these three keys may differ from production. The staging flag turns on
+# noindex, the Preview banner, the preview map and placeholders for pages that
+# are not built yet.
+
+url: "https://etailinsights-dp-agents.github.io"
+baseurl: "/winterfell-kittens"
+staging: true

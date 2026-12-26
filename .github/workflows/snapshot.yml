@@ -1,0 +1,60 @@
+# Backs up the live Wix site: every address in both layouts, the sitemaps, and what
+# search engines see on each page.
+#
+# The pages list buyers by name and town, and this repo is public. So nothing is
+# committed here. The snapshot is kept for three days as the artifact "wix-snapshot":
+# download it from the run's page and store it privately.
+#
+# Run it by hand from the Actions tab: once now, and again just before cutover.
+# Photos are not downloaded here. Run "scripts/snapshot_site.py images" on a private
+# machine for those.
+name: Snapshot the live site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    name: Snapshot
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          ruby: "false"
+
+      - name: Fetch every address and write the snapshot
+        id: capture
+        run: |
+          set +e
+          python3 scripts/snapshot_site.py all --out "$RUNNER_TEMP/wix-snapshot"
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
+      # Counts only. Page titles and text stay out of the public run summary.
+      - name: Show what was captured
+        if: always()
+        run: python3 scripts/snapshot_site.py report --out "$RUNNER_TEMP/wix-snapshot" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the snapshot as a short-lived artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: wix-snapshot
+          path: ${{ runner.temp }}/wix-snapshot
+          retention-days: 3
+          if-no-files-found: error
+
+      - name: Fail if the snapshot needs attention
+        if: steps.capture.outputs.status != '0'
+        run: |
+          echo "::error::The snapshot was saved, but something in it needs attention. See the summary of this run."
+          exit 1

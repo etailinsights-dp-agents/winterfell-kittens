@@ -1,8 +1,34 @@
 # Winterfell Siberian Kittens — Site Backup
 
-Backup of the original Wix site captured on **2026-12-26** prior to rebuild.
+Nothing in this folder is ever published: it is left out of the build, and the URL check fails if any of it reaches the built site.
 
-Use this as a reference for content, copy, and structure decisions during the new build.
+## 1. `snapshot/` — private, and not in the repo
+
+The full record of the Wix site is written by `scripts/snapshot_site.py` (the **Snapshot the live site** workflow). It covers all 27 addresses in `_data/legacy_urls.yml`, each in the desktop and the phone layout.
+
+**It is never committed.** The Wix pages label each placed kitten with the buyer's first name, last initial and town, and this repo is public. Git ignores `snapshot/`, and `scripts/check_privacy.py` fails the checks if a buyer's label is committed anywhere. Keep the snapshot in private storage that will last.
+
+| Path | Holds |
+|---|---|
+| `snapshot/SUMMARY.md` | What was captured, and anything that needs attention |
+| `snapshot/raw/` | Every answer exactly as Wix sent it, gzipped: pages, sitemaps, `robots.txt`, the blog feed |
+| `snapshot/pages/<address>.json` | What search engines see: status, title, description, canonical, headings, links, structured data, images |
+| `snapshot/text/<address>.<layout>.txt` | The page's own text, without the site-wide menu and footer |
+| `snapshot/images.json` | Every image and where it is used |
+| `snapshot/sitemap.json` | The addresses in the live sitemaps, compared with the address list |
+| `snapshot/fetch.json` | The log of every request: when, status, size, checksum |
+
+`extract` can be re-run at any time without the network and always gives the same files from `raw/`:
+
+```sh
+python3 scripts/snapshot_site.py extract
+```
+
+A page's title, description, headings and text enter the repo only when the chunk that rebuilds the page commits them, read by a person first and without the buyers' names.
+
+## 2. The first backup (below)
+
+Captured on **2026-12-26** before the rebuild: 13 of the 27 addresses, desktop layout only, without images. The text extract of Available Kittens was removed because it named buyers. The rest can go once the snapshot has a private home.
 
 ## Pages
 
