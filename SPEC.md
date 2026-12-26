@@ -744,7 +744,7 @@ Needs G2. Until she decides, editing one data file as the README describes is th
 
 #### Status on 26 December 2026
 
-Chunk 2 is built on the branch `chunk-2-kittens`, and every check passes in the workspace. Six answers and the kitten photos wait on the owner.
+Chunk 2 is in pull request 5 on the branch `chunk-2-kittens`, and its check passes on GitHub. Six answers and the kitten photos wait on the owner.
 
 | Part | State |
 | --- | --- |
@@ -757,6 +757,7 @@ Chunk 2 is built on the branch `chunk-2-kittens`, and every check passes in the 
 | Kitten photos | The 17 kittens that are still here each show a labeled slot. They wait on her originals (gate G5) or on the private snapshot |
 | Description of Available Kittens | Not captured: the Wix page’s source could not be read. The page carries a stand-in, and a production build stops until the Wix description is in |
 | Owner’s answers | Valentina, Laima’s color, the birth year of litter E.2, the litter letters worked out from names, and the two ages (Appendix A) |
+| Checks on GitHub | 415 tests pass. All 27 preview pages pass at seven widths in Chrome, Available Kittens also with every earlier litter unfolded, and axe-core finds no WCAG 2.1 A or AA failure. Lighthouse on Available Kittens scores 100 for performance, accessibility and SEO, with the largest paint at 0.9 s |
 
 ### Chunk 3: Adoption
 

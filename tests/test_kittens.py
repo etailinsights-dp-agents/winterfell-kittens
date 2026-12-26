@@ -160,7 +160,7 @@ RULES = {
     "litter-expected-format": (add_litter(id="P.2", expected="March 2027"), 'expected must be a month written as "YEAR-MONTH", such as "2027-03". It is "March 2027".'),
     "litter-flag": (litter("N.2", lambda record: record.update(lettered="no")), 'litter N.2: lettered must be true or false. It is "no".'),
     "litter-placed-unborn": (add_litter(id="P.2", expected="2027-03", placed=True), "litter P.2 is marked placed, but it is not born yet."),
-    "litter-parent-without-cat-records": (litter("N.2", lambda record: record.update(queen="Salvia")),
+    "litter-parent-without-cat-records": (litter("N.2", lambda record: record.update(queen="sample-queen")),
                                           "litter N.2 names its queen, but there are no cat records yet (_data/cats.yml)."),
     "litter-unknown-field": (litter("N.2", lambda record: record.update(letter="N")), "litter N.2 has an unknown field, letter."),
     "facts-go-home-age": (facts(lambda data: data.update(go_home_age_weeks=10, go_home_age_latest_weeks=14)),
