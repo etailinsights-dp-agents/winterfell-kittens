@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{%- comment %} A preview-only page. It shows the shared parts of the design with made-up sample content. {% endcomment -%}
+<section class="section">
+  <div class="wrap">
+    <h1>The shared parts</h1>
+    <div class="prose">
+      <p class="preview-note"><strong>Sample content.</strong> The kittens and photos on this page are made up to show each part. They are not listings.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="wrap">
+    <div class="preview-section">
+      <h2>Buttons</h2>
+      <div class="preview-swatch">
+        <div class="preview-row">
+          <a class="button" href="#main">Apply for a kitten</a>
+          <a class="button button--outline" href="#main">Join the waitlist</a>
+        </div>
+        <div class="preview-row preview-dark">
+          <a class="button button--light" href="#main">See available kittens</a>
+          <a class="button button--outline-light" href="#main">Apply for a kitten</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <h2>Status labels</h2>
+      <p class="preview-row">
+        {%- for status in site.data.statuses %}
+        {%- assign key = status[0] %}
+        {% include status-label.html status=key %}
+        {%- endfor %}
+      </p>
+    </div>
+
+    <div class="preview-section">
+      <h2>Kitten card</h2>
+      <div class="cards">
+        {% include kitten-card.html name="Sample kitten one" sex="female" color="blue and white" born="October 30, 2026" go_home="January 22, 2027" status="available" %}
+        {% include kitten-card.html name="Sample kitten two" sex="male" color="silver tabby" born="October 30, 2026" go_home="January 22, 2027" status="reserved" %}
+        {% include kitten-card.html name="Sample kitten three" sex="female" color="golden" born="October 30, 2026" go_home="January 22, 2027" status="waitlist_only" %}
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <h2>Gallery</h2>
+      {%- assign slots = "First photo|Second photo|Third photo|Fourth photo" | split: "|" %}
+      {% include gallery.html label="Sample photos" slots=slots %}
+    </div>
+
+    <div class="preview-section">
+      <h2>Form fields</h2>
+      {%- assign choices = "Join the waitlist|Reserve an available kitten|Undecided" | split: "|" %}
+      <form action="#main" method="get">
+        {% include form-field.html id="sample-name" label="First name" autocomplete="given-name" required=true %}
+        {% include form-field.html id="sample-email" label="Email" type="email" autocomplete="email" required=true error="Enter an email address, such as name@example.com." %}
+        {% include form-field.html id="sample-request" label="Your request" type="select" options=choices %}
+        {% include form-field.html id="sample-family" label="Your family" type="textarea" hint="Who lives in your home, and who will care for the kitten?" %}
+      </form>
+    </div>
+  </div>
+</section>

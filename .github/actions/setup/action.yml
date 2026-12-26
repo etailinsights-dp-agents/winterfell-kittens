@@ -1,10 +1,13 @@
 name: Set up the tools
-description: Installs the Ruby gems and the Python packages at the versions the repo pins.
+description: Installs the Ruby gems, the Python packages and, when asked, the browser tools, at the versions the repo pins.
 
 inputs:
   ruby:
     description: Install Ruby and the gems. Jobs that only run the Python scripts set this to false.
     default: "true"
+  browser-tools:
+    description: Install Node, Lighthouse and axe-core for the checks that open pages in Chrome.
+    default: "false"
 
 runs:
   using: composite
@@ -30,4 +33,16 @@ runs:
         cache: pip
 
     - run: pip install --quiet -r requirements.txt
+      shell: bash
+
+    # Lighthouse and axe-core, at the versions in package-lock.json. Chrome itself
+    # comes with the runner image.
+    - if: inputs.browser-tools == 'true'
+      uses: actions/setup-node@v7
+      with:
+        node-version-file: .node-version
+        cache: npm
+
+    - if: inputs.browser-tools == 'true'
+      run: npm ci --no-audit --no-fund
       shell: bash

@@ -50,4 +50,26 @@ module Winterfell
 
     stop_build(topic, missing.map { |name| "Layout _layouts/#{name}.html is missing." })
   end
+
+  module Filters
+    # The link to a kept page:  {{ "/adoptionapplication#apply" | page_url }}
+    #
+    # Menus and pages name a page by its address in _data/legacy_urls.yml and
+    # nothing else. This filter turns that address into the form the page answers
+    # on (a folder-style page gets its trailing slash), under the site's base
+    # path. A link to an address that is not kept there stops the build, so a typo
+    # in a link can never be published.
+    def page_url(input)
+      path, part = input.to_s.split("#", 2)
+      site = @context.registers[:site]
+      url  = (site.data["kept_urls"] || {})[path]
+      if url.nil?
+        from = @context.registers[:page] && @context.registers[:page]["url"]
+        Winterfell.stop_build("Links", ["#{from || "A page"} links to #{path.inspect} with page_url, but that is not a kept address in _data/legacy_urls.yml."])
+      end
+      relative_url(part ? "#{url}##{part}" : url)
+    end
+  end
 end
+
+Liquid::Template.register_filter(Winterfell::Filters)

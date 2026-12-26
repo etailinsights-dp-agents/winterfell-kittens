@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Says what still stands between this repo and a site that may go live.
 
-It runs the production build. That build stops while a kept page is unbuilt or a
-fact is unconfirmed, and lists each blocker. This script turns the list into a
-short report for the pull request.
+It runs the production build. That build stops while a kept page is unbuilt, a
+fact is unconfirmed or a photo is still to come, and lists each blocker. This
+script turns the list into a short report for the pull request.
 
   python3 scripts/launch_report.py            report only, exit status 0 while blockers are the only problem
   python3 scripts/launch_report.py --strict   also fail while any blocker remains (used at cutover)
@@ -32,6 +32,7 @@ def count(number: int, noun: str) -> str:
     return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
 
 _BLOCKER = re.compile(r"^\s*Launch blocker:\s+(.*\S)\s*$")
+_PHOTOS = re.compile(r"^Photo to come: (\d+) on ")
 
 
 def production_build(root: Path, destination: Path) -> tuple[int, str]:
@@ -72,9 +73,12 @@ def report(root: Path) -> tuple[str, str]:
 
     pages = [blocker for blocker in blockers if blocker.startswith("Not built yet")]
     facts = [blocker for blocker in blockers if blocker.startswith("Unconfirmed")]
-    other = [blocker for blocker in blockers if blocker not in pages and blocker not in facts]
+    photos = [blocker for blocker in blockers if blocker.startswith("Photo to come")]
+    other = [blocker for blocker in blockers if blocker not in pages + facts + photos]
+    slots = sum(int(match.group(1)) for match in map(_PHOTOS.match, photos) if match)
     lines.append(f"**Not ready: {count(len(blockers), 'blocker')}.** A production build stops while any remain: "
-                 f"{count(len(pages), 'page')} to build, {count(len(facts), 'fact')} to confirm"
+                 f"{count(len(pages), 'page')} to build, {count(len(facts), 'fact')} to confirm, "
+                 f"{count(slots, 'photo')} to add on {count(len(photos), 'page')}"
                  + (f", {len(other)} other" if other else "") + ".")
     lines += ["", "<details><summary>Every blocker</summary>", ""]
     lines += [f"- {blocker}" for blocker in blockers]

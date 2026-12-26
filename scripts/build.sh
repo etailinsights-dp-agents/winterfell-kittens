@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Checks that no file names a buyer, builds the site, and checks every address in the result.
+# Checks that no file names a buyer, builds the site, and checks the result: every
+# address, the markup of every page, and each rebuilt page against what the Wix page said.
 #
 # The workflows and a person at a keyboard run this same script, so a pass means
 # the same thing everywhere.
@@ -24,4 +25,9 @@ python3 scripts/check_privacy.py | tee _reports/privacy.txt
 
 # The staging flag in the settings is the only switch between the two builds.
 JEKYLL_ENV=production $jekyll build --config "$configs" --destination "$site"
-python3 scripts/check_urls.py built --site "$site" $staging --report "_reports/urls-built.md"
+# All three checks run even when one fails, so that one report shows everything.
+status=0
+python3 scripts/check_urls.py built --site "$site" $staging --report "_reports/urls-built.md" || status=1
+python3 scripts/check_html.py --site "$site" --report "_reports/html.md" || status=1
+python3 scripts/check_parity.py --site "$site" --report "_reports/parity.md" || status=1
+exit $status

@@ -1,3 +1,5 @@
 # Python packages the scripts and their tests need.
 PyYAML==6.0.3
 pytest==9.1.1
+# Drives the Google Chrome that is already on the machine, for scripts/check_layout.py.
+playwright==1.63.0

@@ -1,0 +1,31 @@
+{%- comment -%}
+  One form field: the label above, a hint if there is one, the field, and an error
+  written in words under it.
+
+    {% include form-field.html id="email" label="Email" type="email" autocomplete="email" required=true %}
+
+  type: text, email, tel, textarea or select (with options, a list of words).
+{%- endcomment -%}
+<div class="field{% if include.error %} field--error{% endif %}">
+  <label for="{{ include.id }}">{{ include.label | escape }}{% if include.required %} (required){% endif %}</label>
+  {%- if include.hint %}
+  <p class="field__hint" id="{{ include.id }}-hint">{{ include.hint | escape }}</p>
+  {%- endif %}
+  {%- capture described %}{% if include.hint %}{{ include.id }}-hint{% endif %}{% if include.error %} {{ include.id }}-error{% endif %}{% endcapture %}
+  {%- assign described = described | strip %}
+  {%- if include.type == "textarea" %}
+  <textarea id="{{ include.id }}" name="{{ include.id }}" rows="5"{% if include.required %} required{% endif %}{% if described != "" %} aria-describedby="{{ described }}"{% endif %}{% if include.error %} aria-invalid="true"{% endif %}></textarea>
+  {%- elsif include.type == "select" %}
+  <select id="{{ include.id }}" name="{{ include.id }}"{% if include.required %} required{% endif %}{% if described != "" %} aria-describedby="{{ described }}"{% endif %}{% if include.error %} aria-invalid="true"{% endif %}>
+    <option value="">Choose one</option>
+    {%- for option in include.options %}
+    <option>{{ option | escape }}</option>
+    {%- endfor %}
+  </select>
+  {%- else %}
+  <input id="{{ include.id }}" name="{{ include.id }}" type="{{ include.type | default: 'text' }}"{% if include.autocomplete %} autocomplete="{{ include.autocomplete }}"{% endif %}{% if include.required %} required{% endif %}{% if described != "" %} aria-describedby="{{ described }}"{% endif %}{% if include.error %} aria-invalid="true"{% endif %}>
+  {%- endif %}
+  {%- if include.error %}
+  <p class="field__error" id="{{ include.id }}-error"><span class="visually-hidden">Error: </span>{{ include.error | escape }}</p>
+  {%- endif %}
+</div>

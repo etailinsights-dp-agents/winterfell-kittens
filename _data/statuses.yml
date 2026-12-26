@@ -1,0 +1,15 @@
+# What a kitten's status is called on the site. A status is always written in words.
+# Color is only the second signal: "available" alone gets the green label.
+#
+# "placed" has no label. A placed kitten leaves Available Kittens for the Kitten gallery.
+
+available:
+  label: Available
+waitlist_only:
+  label: Waitlist first
+awaiting_deposit:
+  label: Reservation pending
+reserved:
+  label: Reserved
+on_hold:
+  label: On hold

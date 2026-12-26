@@ -9,7 +9,8 @@
 #
 # The list is checked first. A malformed entry, a duplicate, a redirect to an
 # address that is not kept, or a real page sitting on a retired address stops
-# the build. The preview build also gets a map of all addresses at /preview-map.
+# the build. The preview build also gets a map of all addresses at /preview-map and
+# a page that shows the shared parts of the design at /preview-parts.
 module Winterfell
   module LegacyUrls
     Entry = Struct.new(:path, :action, :name, :chunk, :to, :was, :folder_style, keyword_init: true) do
@@ -114,7 +115,7 @@ module Winterfell
 
       staging = site.config["staging"] == true
       Winterfell.require_layouts(site, "Legacy addresses", "redirect")
-      Winterfell.require_layouts(site, "Legacy addresses", "placeholder", "preview-map") if staging
+      Winterfell.require_layouts(site, "Legacy addresses", "placeholder", "preview-map", "preview-parts") if staging
 
       in_use   = LegacyUrls.urls_in_use(site)
       problems = []
@@ -146,7 +147,12 @@ module Winterfell
         row
       end
       site.data["legacy_status"] = status
-      site.pages << preview_map(site) if staging
+      # For the page_url filter: each kept address and the form its page answers on.
+      site.data["kept_urls"] = status.select { |row| row["action"] == "keep" }.to_h { |row| [row["path"], row["url"]] }
+      if staging
+        site.pages << preview_page(site, "/preview-map", "preview-map", "Preview map")
+        site.pages << preview_page(site, "/preview-parts", "preview-parts", "The shared parts")
+      end
 
       kept  = status.select { |row| row["action"] == "keep" }
       built = kept.count { |row| row["built"] }
@@ -184,13 +190,14 @@ module Winterfell
       page
     end
 
-    # The map names the commit it was built from. After a deploy, the live check
-    # waits until the published map names the commit it expects.
-    def preview_map(site)
-      page = Winterfell.page_at(site, "/preview-map")
+    # A page that exists on the preview only. Each one knows the commit it was built
+    # from: after a deploy, the live check waits until the published map names the
+    # commit it expects.
+    def preview_page(site, url, layout, title)
+      page = Winterfell.page_at(site, url)
       page.data.merge!(
-        "layout"       => "preview-map",
-        "title"        => "Preview map",
+        "layout"       => layout,
+        "title"        => title,
         "preview_only" => true,
         "commit"       => ENV["GITHUB_SHA"],
         "sitemap"      => false

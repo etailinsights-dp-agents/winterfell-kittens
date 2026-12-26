@@ -1,0 +1,33 @@
+{%- comment -%}
+  The business markup that the Wix home page carries, kept on the home page: whose
+  site this is and where the cattery is. Every value is printed from _config.yml.
+
+  Not carried over: the Wix block that described a search box. The new site has no
+  search page behind it, and Google stopped showing that box in November 2024.
+{%- endcomment -%}
+{%- if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ site.title | jsonify }},
+  "url": {{ site.production_url | append: "/" | jsonify }}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": {{ site.title | jsonify }},
+  "url": {{ site.production_url | append: "/" | jsonify }},
+  "image": {{ site.production_url | append: "/assets/img/share.jpg" | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": {{ site.address.locality | jsonify }},
+    "addressRegion": {{ site.address.region | jsonify }},
+    "addressCountry": {{ site.address.country | jsonify }}
+  },
+  "sameAs": [{% for account in site.social %}{{ account.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>
+{%- endif %}

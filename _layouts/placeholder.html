@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
-<section class="note" data-placeholder>
-  <p class="eyebrow">Not built yet</p>
-  <h1>{{ page.title | escape }}</h1>
-  <p>This address is reserved for the rebuilt page, which arrives in Chunk {{ page.chunk }} of the build plan. Until then this placeholder shows that the address answers on the new host.</p>
-  <p>The live page today: <a href="{{ site.production_url }}{{ page.url }}">{{ site.production_url }}{{ page.url }}</a></p>
+<section class="section" data-placeholder>
+  <div class="wrap prose">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="preview-note"><strong>This page is not built yet.</strong> It arrives in Chunk {{ page.chunk }} of the build plan. Until then this placeholder shows that the address answers on the new host.</p>
+    <p>The live page today: <a href="{{ site.production_url }}{{ page.url }}">{{ site.production_url }}{{ page.url }}</a></p>
+  </div>
 </section>

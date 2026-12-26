@@ -8,6 +8,7 @@ variable and defaults to the Bundler one used in the workflows.
 from __future__ import annotations
 
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -21,7 +22,10 @@ JEKYLL = shlex.split(os.environ.get("JEKYLL", "bundle exec jekyll"))
 
 # Everything Jekyll reads. Copied to a scratch folder when a test changes the source.
 SOURCE_PARTS = ["_config.yml", "_config.staging.yml", "_data", "_includes", "_layouts", "_plugins", "_posts", "assets", "pages",
-                "README.md", "SPEC.md"]
+                "README.md", "SPEC.md", "site-backup/baseline"]
+
+_PERMALINK = re.compile(r"^permalink:\s*(\S+)\s*$", re.MULTILINE)
+_PHOTO_SLOT = re.compile(r"\{%-?\s*include\s+photo-slot\.html\s+what=\"([^\"]*)\"[^%]*%\}")
 
 
 def build(source: Path, destination: Path, staging: bool, commit: str | None = None) -> subprocess.CompletedProcess:
@@ -64,24 +68,75 @@ def edit_yaml(path: Path, change) -> None:
     path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
 
-def add_page(source: Path, permalink: str, name: str = "", body: str = "A finished page.") -> Path:
+def add_page(source: Path, permalink: str, name: str = "", body: str = "<h1>A finished page</h1>\n<p>Its text.</p>") -> Path:
     """Adds a real page at an address, the way a later chunk will."""
     pages = source / "pages"
     pages.mkdir(exist_ok=True)
     file = pages / ((name or permalink.strip("/").replace("/", "-") or "home") + ".md")
-    file.write_text(f"---\nlayout: default\ntitle: Page at {permalink}\npermalink: {permalink}\n---\n{body}\n", encoding="utf-8")
+    file.write_text(
+        f"---\nlayout: default\ntitle: Page at {permalink}\ndescription: What the page at {permalink} is about.\n"
+        f"permalink: {permalink}\n---\n{body}\n", encoding="utf-8")
     return file
 
 
-def finish_everything(source: Path) -> None:
-    """Clears every launch blocker in a scratch copy: all kept pages built, nothing to confirm."""
+def page_addresses(source: Path) -> set[str]:
+    """The address of every page that has a source file in pages/."""
+    return {match.group(1) for file in (source / "pages").glob("*") for match in [_PERMALINK.search(file.read_text(encoding="utf-8"))] if match}
+
+
+def unbuilt(source: Path) -> list[str]:
+    """Kept addresses that still have no page of their own, the blog post included."""
     legacy = yaml.safe_load((source / "_data" / "legacy_urls.yml").read_text(encoding="utf-8"))
+    built = page_addresses(source)
+    waiting = []
     for item in legacy:
-        if item["action"] == "keep" and not item["path"].startswith("/post/"):
-            add_page(source, item["path"] + ("/" if item.get("folder_style") else ""))
+        if item["action"] != "keep":
+            continue
+        if item["path"].startswith("/post/"):
+            post = next((source / "_posts").glob(f"*-{item['path'].rsplit('/', 1)[1]}.md"))
+            if "placeholder: true" in post.read_text(encoding="utf-8"):
+                waiting.append(item["path"])
+        elif item["path"] not in built and item["path"] + "/" not in built:
+            waiting.append(item["path"])
+    return waiting
+
+
+def photo_slots(source: Path) -> dict[str, int]:
+    """How many photos are still to come, for each page that waits for any."""
+    found = {}
+    for file in (source / "pages").glob("*"):
+        text = file.read_text(encoding="utf-8")
+        count = len(_PHOTO_SLOT.findall(text))
+        if count:
+            found[_PERMALINK.search(text).group(1)] = count
+    return found
+
+
+def open_blockers(source: Path) -> int:
+    """How many launch blockers a copy of the site has, counted from its source files."""
+    config = yaml.safe_load((source / "_config.yml").read_text(encoding="utf-8"))
+    return len(unbuilt(source)) + len(config.get("confirm") or {}) + len(photo_slots(source))
+
+
+def finish_everything(source: Path) -> None:
+    """Clears every launch blocker in a scratch copy: all kept pages built, every
+    photo in place and nothing left to confirm."""
+    legacy = yaml.safe_load((source / "_data" / "legacy_urls.yml").read_text(encoding="utf-8"))
+    built = page_addresses(source)
+    for item in legacy:
+        address = item["path"] + ("/" if item.get("folder_style") else "")
+        if item["action"] == "keep" and not item["path"].startswith("/post/") and address not in built:
+            add_page(source, address)
     for post in (source / "_posts").glob("*.md"):
         text = post.read_text(encoding="utf-8")
-        post.write_text(text.replace("layout: placeholder", "layout: default").replace("placeholder: true", "placeholder: false"), encoding="utf-8")
+        text = text.replace("layout: placeholder", "layout: default")
+        text = text.replace("placeholder: true", "placeholder: false\ndescription: What the post is about.")
+        post.write_text(text.rstrip("\n") + "\n\n# The post\n\nIts text.\n", encoding="utf-8")
+    # Her photos arrive: each waiting slot becomes a picture.
+    for file in (source / "pages").glob("*"):
+        text = file.read_text(encoding="utf-8")
+        picture = "<img src=\"{{ '/assets/img/share.jpg' | relative_url }}\" alt=\"\\1\" width=\"1200\" height=\"630\">"
+        file.write_text(_PHOTO_SLOT.sub(picture, text), encoding="utf-8")
     edit_yaml(source / "_config.yml", lambda config: config.pop("confirm", None))
 
 

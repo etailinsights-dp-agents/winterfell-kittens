@@ -1,0 +1,129 @@
+---
+# The title and the description are carried over from the Wix page unchanged, so that
+# the page keeps what it ranks with. scripts/check_parity.py compares them with
+# site-backup/baseline/index.yml on every build.
+layout: default
+permalink: /
+title: "WinterfellCats | Siberian cat breeder"
+description: "Winterfellcats Siberian Cats specializes in healthy, well‑socialized, hypoallergenic kittens from championship Siberian bloodlines—raised at home near Raleigh, NC with love and integrity. https://www.winterfellsiberiankittens.com/"
+---
+<section class="hero">
+  <div class="wrap hero__grid">
+    <h1 class="hero__title">{{ site.title | escape }}</h1>
+    <p class="hero__place">{{ site.location | escape }}. TICA registered.</p>
+    <div class="hero__actions">
+      <a class="button button--light" href="{{ '/availablekittens' | page_url }}">See available kittens</a>
+      <a class="button button--outline-light" href="{{ site.data.nav.apply.url | page_url }}">Apply for a kitten</a>
+    </div>
+    <div class="hero__photo">
+      {% include photo-slot.html what="A portrait of one of our cats" shape="arch" %}
+    </div>
+    <p class="hero__lead">{{ site.title | escape }} is a boutique cattery specializing in exceptional Siberian kittens from international championship and therapy-cat bloodlines. Celebrated for their majestic beauty, lower allergenic potential, and affectionate, dog-like personalities, our kittens are lovingly raised in our spacious, cage-free family home, where they have room to explore, play, socialize and thrive.</p>
+  </div>
+  <div class="wrap">
+    <ul class="trust">
+      <li>
+        <span class="trust__name">TICA registered</span>
+        <a href="{{ site.tica_verify_url }}">Verify our TICA registration</a>
+      </li>
+      <li>
+        <span class="trust__name">Parents health tested</span>
+        <span class="trust__detail">Cardiac HCM exams and genetic testing</span>
+      </li>
+      <li>
+        <span class="trust__name">1 year health guarantee</span>
+        <a href="#guarantee">Read the guarantee</a>
+      </li>
+      <li>
+        <span class="trust__name">Raised in-home</span>
+        <span class="trust__detail">In our cage-free family home</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="why">Why families choose {{ site.title | escape }}</h2>
+      <p class="section__lead">Dog-like companions. Unique beauty and grace. Raised with love.</p>
+    </div>
+    <div class="ledger">
+      <div class="ledger__row">
+        <h3>Raised in-home</h3>
+        <p>Well-socialized kittens raised in a loving, large, clean home, with 5 dedicated large rooms for nurseries. Litter-Robot trained.</p>
+      </div>
+      <div class="ledger__row">
+        <h3>Hypoallergenic</h3>
+        <p>Low Fel d 1 Siberians, known for reduced allergens.</p>
+      </div>
+      <div class="ledger__row">
+        <h3>Kitten health</h3>
+        <ul>
+          <li>Parents health tested</li>
+          <li>30-day health insurance</li>
+          <li>2 FVRCP vaccines</li>
+          <li>1 year health guarantee and high-quality food</li>
+        </ul>
+      </div>
+      <div class="ledger__row">
+        <h3>Championship bloodlines</h3>
+        <div>
+          <p>International champion and therapy lineage with proven temperament.</p>
+          <ul class="links">
+            <li><a href="{{ '/titlesandshows' | page_url }}">Show gallery</a></li>
+            <li><a href="{{ '/sireandqueens' | page_url }}">Meet our sires and queens</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ledger__row">
+        <h3>Ethical breeding</h3>
+        <p>TICA best breeding standards, early queen retirement and health-first breeding practices. No cage policy.</p>
+      </div>
+      <div class="ledger__row">
+        <h3>Private family community</h3>
+        <p>Exclusive Facebook group, and growth updates in shared photo folders per litter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="philosophy">
+  <div class="wrap split">
+    <div>
+      <h2 id="philosophy">Our philosophy</h2>
+      <div class="prose">
+        <p>We believe that welcoming a kitten into your family is more than a transaction; it’s the beginning of a lifelong bond. Every Winterfell kitten is raised in our home with love, premium nutrition, early socialization, and age-appropriate veterinary care.</p>
+        <p>Following TICA guidelines, our kittens remain with us until at least 12 to 14 weeks of age, giving them the time they need to grow into confident, affectionate companions.</p>
+        <p>To make the experience even more special, each kitten is given a birth name inspired by the book series <cite>A Song of Ice and Fire</cite>, a tribute to our namesake and love for the magical world of Winterfell. Families on our waitlist or those with reserved kittens receive access to a shared photo and video folder, regularly updated so you can watch your kitten grow and revisit those memories anytime.</p>
+        <p>Once you join the waitlist for your kitten, we invite you to join our private Winterfellcats Facebook group, where over 100 families of Winterfell-only adopters share stories, updates, and adorable pictures as the kittens grow. It’s a space to stay connected, celebrate milestones, and enjoy the community of fellow Siberian lovers.</p>
+      </div>
+    </div>
+    {% include photo-slot.html what="Kittens at home in one of the nursery rooms" shape="portrait" %}
+  </div>
+</section>
+
+<section class="section" id="guarantee" aria-labelledby="guarantee-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="guarantee-title">1 year health guarantee</h2>
+      <div class="prose">
+        <p>We are dedicated to safeguarding the well-being of our Siberian kittens, recognizing that purchasing a Siberian kitten is a significant commitment.</p>
+        <p>Therefore, we place paramount importance on the fitness of our Siberian breeders to produce robust and healthy kittens. Our Siberian cat parents undergo comprehensive veterinary examinations, blood tests for disease screening, cardiac HCM exams (echocardiography), and genetic testing.</p>
+        <p>These measures ensure our ability to confidently uphold our promise to clients by providing a one-year health guarantee against fatal genetic defects. If the kitten has a fatal genetic condition, it will be replaced.</p>
+      </div>
+    </div>
+    <p class="note">Free 30-day Trupanion health insurance for all kittens.</p>
+  </div>
+</section>
+
+<section class="paths" aria-label="Find your kitten">
+  <div class="wrap">
+    <p>We’d be honored to match you with the perfect Winterfell Siberian kitten to bring love, companionship, and joy into your home.</p>
+    <div class="paths__actions">
+      <a class="button button--light" href="{{ '/availablekittens' | page_url }}">See available kittens</a>
+      <a class="button button--outline-light" href="{{ site.data.nav.apply.url | page_url }}">Apply for a kitten</a>
+    </div>
+    <p class="paths__more"><a href="{{ '/adoptionapplication' | page_url }}">Our adoption process</a></p>
+  </div>
+</section>

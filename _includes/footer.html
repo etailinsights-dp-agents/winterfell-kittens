@@ -1,0 +1,40 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-menu" id="footer-menu" aria-label="All pages">
+      <div class="footer-menu__column">
+        <ul>
+          <li><a href="{{ '/' | page_url }}">Home</a></li>
+        {%- for item in site.data.nav.menu %}{% unless item.pages %}
+          <li><a href="{{ item.url | page_url }}">{{ item.label | escape }}</a></li>
+        {%- endunless %}{% endfor %}
+        {%- for item in site.data.nav.footer %}
+          <li><a href="{{ item.url | page_url }}">{{ item.label | escape }}</a></li>
+        {%- endfor %}
+        </ul>
+      </div>
+      {%- for item in site.data.nav.menu %}{% if item.pages %}
+      <div class="footer-menu__column">
+        <p class="footer-menu__title">{{ item.label | escape }}</p>
+        <ul>
+        {%- for sub in item.pages %}
+          <li><a href="{{ sub.url | page_url }}">{{ sub.label | escape }}</a></li>
+        {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}{% endfor %}
+    </nav>
+
+    <div class="site-footer__about">
+      <p class="wordmark wordmark--footer">{% include wordmark.html %}</p>
+      <p>TICA registered. <a href="{{ site.tica_verify_url }}">Verify our TICA registration</a></p>
+      <p>{{ site.location | escape }}</p>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <ul class="site-footer__social">
+      {%- for account in site.social %}
+        <li><a href="{{ account.url }}">{{ account.name | escape }}</a></li>
+      {%- endfor %}
+      </ul>
+      <p class="site-footer__legal">&copy; {{ site.time | date: "%Y" }} {{ site.legal_name | escape }}</p>
+    </div>
+  </div>
+</footer>

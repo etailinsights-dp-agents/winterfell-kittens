@@ -28,7 +28,7 @@ _BLOCKS = {
 _HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 
 # Attributes the preview build sets so that the checks can tell what a page is.
-_MARKERS = {"data-placeholder", "data-spike-file", "data-build-commit"}
+_MARKERS = {"data-placeholder", "data-spike-file", "data-build-commit", "data-photo-placeholder", "data-site-nav"}
 _SPACES = re.compile(r"[ \t\r\f\v\u00a0\u200b]+")
 _REFRESH = re.compile(r"^\s*(\d+)\s*[;,]\s*url\s*=\s*(.+?)\s*$", re.IGNORECASE)
 
@@ -105,8 +105,12 @@ class PageFacts:
 
 
 def words_in(text: str) -> list[str]:
-    """The words of a text in order: lower case, with punctuation dropped."""
-    return re.findall(r"[0-9a-z\u00c0-\u024f]+(?:['\u2019][0-9a-z]+)*", text.lower())
+    """The words of a text in order: lower case, with punctuation dropped.
+
+    A curly apostrophe and a straight one give the same word, so "it's" matches
+    however the page typed it.
+    """
+    return re.findall(r"[0-9a-z\u00c0-\u024f]+(?:'[0-9a-z]+)*", text.lower().replace("\u2019", "'"))
 
 
 def _tidy(chunks: list[str]) -> str:

@@ -9,7 +9,7 @@ import pytest
 
 import check_urls
 from check_urls import Answer, check_built, check_live, forms_of, same_address
-from conftest import ROOT, build, output
+from conftest import ROOT, build, output, unbuilt
 from ghpages_emulator import serve
 from site_config import load_legacy, load_settings, load_spike, output_file
 
@@ -17,6 +17,8 @@ PREVIEW = load_settings(ROOT, staging=True)
 PRODUCTION = load_settings(ROOT, staging=False)
 LEGACY = load_legacy(ROOT)
 BASE = "/winterfell-kittens"
+WAITING = len(unbuilt(ROOT))  # kept pages that are still placeholders, counted from the source files
+DONE = 19 - WAITING
 
 
 @pytest.fixture
@@ -66,7 +68,7 @@ def test_same_address_treats_the_bare_origin_like_the_home_page():
 def test_built_check_passes_on_the_preview_build(preview_site):
     report = check_built(preview_site, PREVIEW, LEGACY)
     assert report.problems == []
-    assert (report.kept, report.built, report.placeholders, report.stubs) == (19, 0, 19, 8)
+    assert (report.kept, report.built, report.placeholders, report.stubs) == (19, DONE, WAITING, 8)
     assert report.links_checked > 50
 
 
@@ -103,7 +105,7 @@ def test_built_check_refuses_a_preview_build_as_production(preview_site):
      "litter/a-litter---available.html: link to ../nowhere is broken"),
     (lambda site: ((site / "kittens").mkdir(), (site / "kittens" / "index.html").write_text((site / "kittens.html").read_text())),
      "/kittens: both kittens.html and kittens/index.html were built."),
-    (lambda site: rewrite(site / "assets" / "css" / "preview.css", "main {", "main { background: url(/assets/img/x.png);"),
+    (lambda site: rewrite(site / "assets" / "css" / "preview.css", ".preview-banner {", ".preview-banner { background: url(/assets/img/x.png);"),
      "assets/css/preview.css: url(/assets/img/x.png) is a root path."),
     (lambda site: rewrite(site / "kittens.html", "</head>", '<meta http-equiv="refresh" content="0; url=/winterfell-kittens/blog"></head>'),
      "/kittens: a kept page must not forward anywhere"),
@@ -125,14 +127,18 @@ def test_built_check_accepts_relative_links_and_links_to_other_sites(site):
 def test_command_line_reports_and_sets_the_exit_status(site, tmp_path, capsys):
     report = tmp_path / "reports" / "built.md"
     assert check_urls.main(["built", "--site", str(site), "--staging", "--report", str(report)]) == 0
-    assert "**Passed.** 19 kept addresses (0 built, 19 placeholders), 8 redirect stubs" in report.read_text()
+    assert f"**Passed.** 19 kept addresses ({DONE} built, {WAITING} placeholders), 8 redirect stubs" in report.read_text()
     (site / "kittens.html").unlink()
     assert check_urls.main(["built", "--site", str(site), "--staging"]) == 1
     printed = capsys.readouterr().out
-    # The missing page, plus each file that links to it: six stubs and the preview map.
-    assert "**Failed: 8 problems.**" in printed
+    # The missing page, plus each file that links to it: the six stubs that forward
+    # there and every page, through its menu.
     assert "- /kittens: kittens.html was not built." in printed
-    assert printed.count("link to /winterfell-kittens/kittens is broken: no such file.") == 7
+    linking = [file for file in site.rglob("*.html") if '"/winterfell-kittens/kittens"' in file.read_text(encoding="utf-8")
+               or "url=/winterfell-kittens/kittens\"" in file.read_text(encoding="utf-8")]
+    assert len(linking) == 6 + 26
+    assert printed.count("link to /winterfell-kittens/kittens is broken: no such file.") == len(linking)
+    assert f"**Failed: {len(linking) + 1} problems.**" in printed
 
 
 # Running site
@@ -162,17 +168,18 @@ def test_live_check_passes_against_the_local_stand_in(preview_site):
     assert spike["/spike/parent/"].status == 404
 
     assert [(answer.status, problem) for _, answer, problem in result["extras"]] == [(404, None)]
-    assert [(href, answer.status) for href, answer, _ in result["stylesheets"]] == [(f"{BASE}/assets/css/preview.css", 200)]
+    assert [(href, answer.status) for href, answer, _ in result["stylesheets"]] == [
+        (f"{BASE}/assets/css/site.css", 200), (f"{BASE}/assets/css/preview.css", 200)]
 
 
 def test_live_report_has_a_row_for_every_address_and_form(preview_site):
     with serve(preview_site, BASE) as base:
         result = check_live(base, PREVIEW, LEGACY, load_spike(ROOT))
     markdown = check_urls.live_markdown(result, "https://example.test" + BASE, PREVIEW, "abc1234def")
-    assert "**Passed.** 27 of 27 addresses answer as the list says: 19 kept (0 built, 19 placeholders) and 8 that forward." in markdown
+    assert f"**Passed.** 27 of 27 addresses answer as the list says: 19 kept ({DONE} built, {WAITING} placeholders) and 8 that forward." in markdown
     assert "| `/kittens` | Kitten gallery | 200, placeholder | 404 | 200, placeholder |" in markdown
     assert "| `/sold-litter-a` | forwards to `/kittens` | 200, forwards to `/winterfell-kittens/kittens` | 404 |" in markdown
-    assert "| `/` | Home | 200, placeholder | n/a | 200, placeholder |" in markdown
+    assert "| `/` | Home | 200 | n/a | 200 |" in markdown, "the home page is built, so it is no placeholder"
     assert "- With a trailing slash: 26 answered 404." in markdown
     assert "`/adoptionapplication` is also the folder of `/adoptionapplication/waitlist`. It answered 200, placeholder" in markdown
     assert "| `/spike/both/` | 200, file `spike/both/index.html` |" in markdown
@@ -273,7 +280,8 @@ def test_the_real_build_publishes_nothing_from_the_repo_but_the_site(preview_sit
     top = sorted(item.name for item in preview_site.iterdir())
     for private in ("site-backup", "scripts", "tests", "README.md", "SPEC.md", "Gemfile", "requirements.txt", "pytest.ini", "_reports"):
         assert private not in top
-    assert {file.suffix for file in preview_site.rglob("*") if file.is_file()} == {".html", ".css"}
+    assert {file.suffix for file in preview_site.rglob("*") if file.is_file()} == {".html", ".css", ".js", ".woff2", ".jpg", ".png", ".txt"}
+    assert sorted(file.name for file in preview_site.rglob("*.txt")) == ["OFL-Cormorant-Garamond.txt", "OFL-Jost.txt"]
 
 
 # Waiting for the right build after a deploy

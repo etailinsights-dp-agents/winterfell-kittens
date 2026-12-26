@@ -1,84 +1,74 @@
-/* Styles for the preview build only: the banner, placeholders, the preview map
-   and the address test pages. The site's own stylesheet arrives in Chunk 1. */
-
-:root {
-  --ink: #0e0c0e;
-  --mist: #f2f1f4;
-  --white: #ffffff;
-  --plum: #410b3f;
-  --slate: #414047;
-  --line: #d9d5de;
-  --green: #1f6f43;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--mist);
-  color: var(--ink);
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-
-a { color: var(--plum); overflow-wrap: anywhere; }
+/* Styles for the preview build only: the banner, the placeholders, the preview map
+   and the address test pages. It is loaded after site.css and only styles its own
+   classes, so it can never change how a real page looks. */
 
 .preview-banner {
+  --label: 1; /* a label, as in site.css */
   background: var(--plum);
   color: var(--white);
-  padding: 12px 16px;
+  font-size: var(--size-label);
+  padding: var(--s2) var(--gutter);
 }
-.preview-banner p { margin: 0; }
+
 .preview-banner a {
   color: var(--white);
   display: inline-block;
-  padding: 10px 0;
-  min-height: 44px;
+  padding-block: var(--s3);
 }
 
-main {
-  margin: 0 auto;
-  max-width: 46rem;
-  padding: 24px 16px 64px;
+.preview-note {
+  border-left: 3px solid var(--plum);
+  margin-bottom: var(--s5);
+  padding-left: var(--s4);
 }
 
-h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 16px; overflow-wrap: anywhere; }
-h2 { font-size: 1.25rem; margin: 40px 0 12px; }
-
-.eyebrow {
-  color: var(--slate);
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  margin: 0 0 8px;
-  text-transform: uppercase;
+.preview-map {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.note {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 24px 20px;
+.preview-map li {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: var(--s1);
+  padding-block: var(--s3);
 }
 
-.map, .plain { list-style: none; margin: 0; padding: 0; }
-.map li, .plain li {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  margin: 0 0 8px;
-  padding: 12px 16px;
-}
-.map a { display: block; font-weight: 600; padding: 10px 0; min-height: 44px; }
-.map-name { color: var(--slate); display: block; }
-
-.label {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--slate);
+.preview-map a {
   display: inline-block;
-  font-size: 0.875rem;
-  margin-top: 8px;
-  padding: 2px 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  padding-block: var(--s3);
 }
-.label-done { background: var(--green); border-color: var(--green); color: var(--white); }
 
-code { background: var(--mist); border-radius: 4px; padding: 2px 6px; overflow-wrap: anywhere; }
+.preview-map__what { color: var(--slate); }
+
+.preview-section + .preview-section { margin-top: var(--s7); }
+.preview-section > h2 { margin-bottom: var(--s4); }
+
+.preview-swatch {
+  align-items: start;
+  display: grid;
+  gap: var(--s5);
+}
+
+.preview-dark {
+  background: var(--night);
+  padding: var(--s5);
+}
+
+.preview-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+@media (min-width: 900px) {
+  .preview-map li {
+    align-items: center;
+    column-gap: var(--s5);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+  }
+}

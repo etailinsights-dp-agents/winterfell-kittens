@@ -1,0 +1,23 @@
+{%- comment -%}
+  A row of photos that scrolls sideways by touch, trackpad or arrow keys, and snaps
+  to each photo. The two buttons appear only when scripts run.
+
+    {% include gallery.html label="Photos of Arya" photos=kitten.photos %}
+
+  photos: a list of items with src, alt, width and height.
+  slots:  a list of descriptions, for photos that are still to come.
+{%- endcomment -%}
+<div class="gallery" data-gallery>
+  <ul class="gallery__track" data-gallery-track tabindex="0" aria-label="{{ include.label | escape }}">
+  {%- for photo in include.photos %}
+    <li><img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy"></li>
+  {%- endfor %}
+  {%- for what in include.slots %}
+    <li>{% include photo-slot.html what=what %}</li>
+  {%- endfor %}
+  </ul>
+  <div class="gallery__buttons">
+    <button class="button button--outline" type="button" data-gallery-move="back" hidden>Back</button>
+    <button class="button button--outline" type="button" data-gallery-move="on" hidden>Next</button>
+  </div>
+</div>
