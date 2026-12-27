@@ -1,0 +1,42 @@
+# Facts that more than one page prints. Each is stored here once and printed from here.
+
+# Ages, in weeks.
+#   selection_age_weeks       when waitlist families start to reserve
+#   go_home_age_weeks         the earliest age a kitten goes home. A kitten's go-home
+#                             date is its birth date plus this, unless its record
+#                             gives a later go_home_on.
+#   go_home_age_latest_weeks  the upper end of the range the pages state
+selection_age_weeks: 6
+go_home_age_weeks: 12
+go_home_age_latest_weeks: 14
+
+# Where the kittens that are home with their families are listed.
+#   available_kittens  under "Earlier litters" on Available Kittens, as on the Wix
+#                      site today. The Kitten gallery then lists the kittens that are
+#                      still here, which is also what its Wix page does.
+#   gallery            in the Kitten gallery, which then holds every kitten, while
+#                      Available Kittens keeps only the kittens that are still here.
+#                      Planned for after the launch has settled (SPEC.md, Chunk 8).
+earlier_listings: available_kittens
+
+# Printed under "Upcoming litters" on Available Kittens, after any litter that
+# _data/litters.yml announces. A blank line starts a new paragraph.
+upcoming_litters: |
+  We are expecting multiple litters to be born in December 2026.
+
+  Several of our queens are expected to have kittens over the coming months, with many kittens anticipated to be ready for their new homes this winter.
+
+  Families interested in a future kitten are encouraged to join our waitlist, as reservations are offered to waitlist families first.
+
+# Questions for the owner. A production build stops while this list holds anything.
+confirm:
+  selection_age_weeks: >-
+    Fact sheet: the Wix site gives the selection age as about 5 weeks, 5 to 7 weeks,
+    6 weeks or more, and around 6 weeks. Available Kittens says around 6, which is stored.
+  go_home_age_weeks: >-
+    Fact sheet: the Wix site says 12 to 14 weeks, and three months. 12 and 14 are stored.
+  litter_letters: >-
+    The Wix page prints a litter code beside each kitten from A.2 to N.2, but not for
+    Helaena Targaryen and Harwin (stored as litter H.2) or for the 2025 kittens (stored
+    as litters N to Z, by the first letter of their names). Confirm these letters, or
+    say that those litters should be shown by birth date only.

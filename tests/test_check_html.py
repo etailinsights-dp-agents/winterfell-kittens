@@ -9,7 +9,7 @@ import pytest
 import check_html
 from check_html import check_html as check
 from check_html import page_problems, verification_tags
-from conftest import ROOT
+from conftest import ROOT, kittens_here
 from page_facts import read_page
 
 TAGS = {"google-site-verification": "abc"}
@@ -136,7 +136,8 @@ def test_the_preview_build_and_a_finished_production_build_pass(preview_site, la
         report = check(site, verification_tags(ROOT))
         assert report.problems == []
     assert report.pages == 19 and report.stubs == 8, "production: the kept pages and the stubs, nothing else"
-    assert report.images == 2, "the two photos that stand in for her own in the finished copy"
+    here = len(kittens_here(ROOT))
+    assert report.images == 2 + 2 * here, "the two photos on Home, and each kitten that is still here on both kitten pages"
 
 
 def test_command_line(preview_site, tmp_path, capsys):

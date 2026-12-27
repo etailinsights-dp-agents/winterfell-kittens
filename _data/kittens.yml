@@ -1,0 +1,810 @@
+# One record per kitten. Available Kittens and the Kitten gallery are printed from
+# this file, in the order the kittens are written here. A new kitten goes at the top.
+#
+# THIS REPO IS PUBLIC. Never write the name, town or contact of a buyer or a family
+# here, in any field. The build stops on a field it does not know, and the privacy
+# check stops on a status line copied from Wix.
+#
+# Fields
+#   name      Required. Two kittens of one litter cannot share a name.
+#   litter    Required. The id of the kitten's litter in _data/litters.yml. The birth
+#             date comes from there.
+#   sex       male or female
+#   color     Required, written as it should be shown.
+#   status    available         open for anyone to reserve
+#             waitlist_only     offered to waitlist families first
+#             awaiting_deposit  a family is sending the reservation deposit
+#             reserved          deposit received
+#             on_hold           may stay as a breeding cat
+#             placed            home with its family
+#   go_home_on
+#             Optional, as YEAR-MONTH-DAY: the pickup date, when it is later than the
+#             earliest one. Without it the pages show the birth date plus the go-home
+#             age in _data/site.yml. Never earlier than that.
+#   photos    Optional list of files in photos/. The first is the kitten's own portrait.
+#   note      Optional public note, such as personality or collar color. A new line
+#             starts a new paragraph.
+#   pedigree_url
+#             Optional link to the kitten's pedigree.
+#   confirm   Optional. A question for the owner about this record. It blocks the
+#             launch until the line is removed.
+#
+# Source: the Wix page Available Kittens, read on 26 December 2026: 115 kittens. The
+# status lines there name buyers and were left out. A kitten is "placed" here unless
+# the Wix page Kittens still lists it, which is how she marks a kitten as still with her.
+
+- name: Orion
+  litter: born-2026-07-07
+  sex: male
+  color: Blue with White
+  status: available
+  go_home_on: 2026-12-24
+  note: Neutered, all vaccines and microchipped.
+
+- name: Nissa Nissa
+  litter: N.2
+  sex: female
+  color: Black Silver Spotted Mitted Tabby
+  status: available
+  go_home_on: 2027-01-23
+
+- name: Laima
+  litter: born-2026-04-29
+  sex: female
+  color: Blue Smoke Mitted Neva Masquerade
+  status: reserved
+  go_home_on: 2026-12-24
+  note: Spayed, all vaccines and microchipped.
+  confirm: >-
+    The Available Kittens page on Wix gives her color as Blue Smoke Mitted Neva Masquerade. The
+    Kittens page there says Blue Silver Lynx Point with White (Neva Masquerade). The first is
+    stored. Which is right?
+
+- name: Navira Blackwood
+  litter: N.2
+  sex: female
+  color: Black Silver Spotted Mitted Tabby
+  status: reserved
+  go_home_on: 2027-01-23
+  note: Black spot on back of foot.
+
+- name: Naerys Targaryen
+  litter: N.2
+  sex: female
+  color: Seal Lynx Mitted Neva Masquerade
+  status: reserved
+  go_home_on: 2027-01-23
+
+- name: Nastya
+  litter: born-2026-09-29
+  sex: female
+  color: Blue Classic Torbie with White
+  status: reserved
+  go_home_on: 2027-01-16
+  note: |-
+    Personality: Sweet-natured, gentle, playful and affectionate.
+    Nastya is a sweet little girl who approaches new experiences at her own pace. She particularly enjoys playing with toys and loves receiving affection and gentle petting.
+
+- name: Kasna of Volantis
+  litter: K.2
+  sex: female
+  color: 'Black Silver Gold "Bimetallic" Tabby'
+  status: reserved
+  go_home_on: 2026-12-27
+  note: Purple collar.
+
+- name: Kiera of Tyrosh
+  litter: K.2
+  sex: female
+  color: Black Silver / Cream Mackerel Torbie
+  status: reserved
+  go_home_on: 2026-12-27
+  note: |-
+    Personality: Sweet-natured, calm, gentle and affectionate.
+    Kiera is a delightful little sweetheart with a gentle disposition who enjoys quiet companionship, cuddles and curling up in your lap. She is a wonderful choice for a family looking for a loving, relaxed companion.
+
+- name: Megan
+  litter: born-2026-09-12
+  sex: female
+  color: Blue Silver Torbie with White
+  status: reserved
+  go_home_on: 2027-01-09
+  note: |-
+    Personality: Gentle, affectionate, observant and sweet-natured.
+    A beautiful Siberian with elegant blue silver and cream markings, a plush coat and an enchanting expression. Megan is the most active of the group, full of playful energy and personality. Her lively spirit is beautifully balanced by her affectionate nature and love of human attention.
+    Will arrive spayed, fully vaccinated and microchipped.
+
+- name: Malysh
+  litter: born-2026-09-12
+  sex: male
+  color: Red Silver Classic Tabby with White
+  status: reserved
+  go_home_on: 2027-01-09
+  note: |-
+    Rare blue eye traditional.
+    Personality: Sweet-natured, affectionate, gentle and curious.
+    An exceptional traditional Siberian with a soft red silver coat and rare dominant blue eyes, giving him a beautifully distinctive appearance. Malysh is an adorable little purr machine who begins purring the moment you pet him, showing just how much he enjoys human affection and attention.
+    Neutered, fully vaccinated and microchipped.
+
+- name: Marusya
+  litter: born-2026-09-12
+  sex: female
+  color: Blue Silver Classic Torbie with Red Tip Tail
+  status: reserved
+  go_home_on: 2027-01-09
+  note: |-
+    Personality: Confident, inquisitive, outgoing and playful.
+    A gorgeous Siberian with a beautiful combination of blue silver and cream markings, complemented by her luxurious coat.
+    Will arrive spayed, fully vaccinated and microchipped.
+
+- name: Makar
+  litter: born-2026-09-12
+  sex: male
+  color: Red Classic Tabby with White
+  status: reserved
+  go_home_on: 2027-01-09
+  note: |-
+    Rare blue eye traditional.
+    Personality: Extremely affectionate, people-oriented and cuddly.
+    A striking traditional Siberian with a rich red coat and rare dominant blue eyes, creating an exceptional color combination. Makar is a lovable little sweetheart who actively seeks human affection and will climb into your arms on his own, making him an especially endearing companion.
+    Will go home neutered, fully vaccinated and microchipped.
+
+- name: Kella of Winterfell
+  litter: K.2
+  sex: female
+  color: Black Silver Spotted Torbie
+  status: reserved
+  go_home_on: 2026-12-27
+  note: |-
+    Personality: Very affectionate, easy-going, outgoing, playful and full of life.
+    Kella has a wonderfully engaging personality, combining her playful spirit with a loving, affectionate nature. Full of life and charm, she is a wonderful choice for a family looking for an interactive, sociable companion.
+
+- name: Karsi (Free Folk)
+  litter: K.2
+  sex: female
+  color: Black Silver Gold Bimetallic
+  status: reserved
+  go_home_on: 2026-12-27
+  note: Pink collar.
+
+- name: Kedge Whiteye
+  litter: K.2
+  sex: male
+  color: Black Silver Spotted Tabby
+  status: reserved
+  go_home_on: 2026-12-27
+  note: Blue collar.
+
+- name: Lynara Stark
+  litter: L.2
+  sex: female
+  color: Black Silver Mackerel Tabby
+  status: reserved
+  go_home_on: 2026-12-26
+  note: Teal collar.
+
+- name: Kermit Tully
+  litter: K.2
+  sex: male
+  color: Red Silver Tabby
+  status: reserved
+  go_home_on: 2026-12-19
+
+- name: Lysa Arryn
+  litter: L.2
+  sex: female
+  color: Black Silver Mackerel Tabby
+  status: placed
+  note: Yellow collar.
+
+- name: Luceon Frey
+  litter: L.2
+  sex: male
+  color: Blue Silver Mackerel Tabby with White
+  status: placed
+
+- name: Meera Reed
+  litter: M.2
+  sex: female
+  color: Blue, Cream and Gold Tortie
+  status: placed
+
+- name: Maron Martell
+  litter: M.2
+  sex: male
+  color: Cream Classic
+  status: placed
+
+- name: Myles
+  litter: M.2
+  sex: male
+  color: Red Gold Mackerel Tabby
+  status: placed
+
+- name: Larra Rogare
+  litter: L.2
+  sex: female
+  color: Seal Lynx Neva Masquerade Colorpoint
+  status: placed
+
+- name: Jaehaerys I Targaryen
+  litter: J.2
+  sex: male
+  color: Bimetallic Gold, Black Silver with White
+  status: placed
+
+- name: Jocelyn Baratheon
+  litter: J.2
+  sex: female
+  color: Blue Silver
+  status: placed
+  note: Pink collar.
+
+- name: Jaehaera Targaryen
+  litter: J.2
+  sex: female
+  color: Bimetallic Light Gold, Blue Silver with White
+  status: placed
+
+- name: Jonquil Darke
+  litter: J.2
+  sex: female
+  color: Black Silver
+  status: placed
+  note: Red collar.
+
+- name: Nergal
+  litter: born-2026-06-10
+  sex: male
+  color: Silver Seal Lynx Neva Masquerade
+  status: placed
+  pedigree_url: "https://www.pawpeds.com/db/?a=p&ids=3:1787169;2:1714038&g=4&p=sib&o=elastic"
+
+- name: Imry Florent
+  litter: I.2
+  sex: male
+  color: Black Silver
+  status: placed
+
+- name: Iolande Martell
+  litter: I.2
+  sex: female
+  color: Black Silver & Gold Bimetallic
+  status: placed
+
+- name: Iron Captain
+  litter: I.2
+  sex: male
+  color: Black Silver & Gold Bimetallic
+  status: placed
+
+- name: Irri
+  litter: I.2
+  sex: female
+  color: Black Silver
+  status: placed
+  note: Dothraki Handmaid.
+
+- name: Helaena Targaryen
+  litter: H.2
+  sex: female
+  color: Blue Silver Spotted Tabby
+  status: placed
+
+- name: Harwin (Stark's Guard)
+  litter: H.2
+  sex: male
+  color: Black Smoke with White
+  status: placed
+
+- name: Ferrego Antaryon
+  litter: F.2
+  sex: male
+  color: Black Silver Spotted Tabby
+  status: placed
+
+- name: Falcon
+  litter: F.2
+  sex: female
+  color: Blue Silver with Some Gold
+  status: placed
+
+- name: Falia
+  litter: F.2
+  sex: female
+  color: Blue Silver
+  status: placed
+
+- name: Frenya
+  litter: F.2
+  sex: female
+  color: Blue Silver and Light Gold (Bimetallic) Spotted Tabby
+  status: placed
+
+- name: Florian (Florian the Fool)
+  litter: F.2
+  sex: male
+  color: Black Silver Spotted Tabby
+  status: placed
+
+- name: Dorna
+  litter: D.2
+  sex: female
+  color: Blue Silver Mackerel Tabby
+  status: placed
+
+- name: Lady Ashford
+  litter: A.2
+  sex: female
+  color: Black Silver with White
+  status: placed
+
+- name: Betha Blackwood
+  litter: B.2
+  sex: female
+  color: Black Smoke with White
+  status: placed
+
+- name: Queen Alicent Hightower
+  litter: A.2
+  sex: female
+  color: Black Silver Spotted Tabby
+  status: placed
+
+- name: Ser Arlan of Pennytree
+  litter: A.2
+  sex: male
+  color: Blue Silver Spotted Tabby
+  status: placed
+
+- name: Alys Rivers Witch Queen at Harrenhal
+  litter: A.2
+  sex: female
+  color: Black Silver
+  status: placed
+
+- name: Asha Greyjoy
+  litter: A.2
+  sex: female
+  color: Black Silver Tabby
+  status: placed
+
+- name: Drogo Dothraki Khal
+  litter: D.2
+  sex: male
+  color: Black Silver Spotted Tabby
+  status: placed
+
+- name: Ser Duncan the Tall
+  litter: D.2
+  sex: male
+  color: Black Silver Mackerel Tabby
+  status: placed
+
+- name: Calla Cockshaw
+  litter: C.2
+  sex: female
+  color: Black Silver with White
+  status: placed
+
+- name: 'Baelor "Breakspear" Targaryen'
+  litter: B.2
+  sex: male
+  color: Black Silver Mackerel Tabby
+  status: placed
+
+- name: Ser Criston Cole
+  litter: C.2
+  sex: male
+  color: Seal Lynx Neva Masquerade
+  status: placed
+
+- name: Daenerys Targaryen
+  litter: D.2
+  sex: female
+  color: Seal Lynx Neva Masquerade
+  status: placed
+
+- name: Prince Daeron the Daring
+  litter: D.2
+  sex: male
+  color: Seal Lynx Neva Masquerade
+  status: placed
+
+- name: 'Dalla "Wildling"'
+  litter: D.2
+  sex: female
+  color: Blue Silver Mackerel Tabby
+  status: placed
+
+- name: Maester Cressen - Dragonstone
+  litter: C.2
+  sex: male
+  color: Solid White
+  status: placed
+
+- name: Bran Stark
+  litter: B.2
+  sex: male
+  color: Black Silver Mackerel Tabby
+  status: placed
+
+- name: Zia Frey
+  litter: Z
+  sex: female
+  color: 'Black Silver and Gold "Bimetallic"'
+  status: placed
+
+- name: Zharaq zo Loraq the Liberator
+  litter: Z
+  sex: female
+  color: 'Black Silver and Gold "Bimetallic"'
+  status: placed
+
+- name: Zahrina
+  litter: Z
+  sex: female
+  color: Black Silver
+  status: placed
+
+- name: Yelka
+  litter: "Y"
+  sex: female
+  color: Black Smoke
+  status: placed
+
+- name: Xandarro Xhore
+  litter: X
+  sex: male
+  color: Red Silver Neva Masquerade
+  status: placed
+
+- name: Xhondo Dhoru
+  litter: X
+  sex: male
+  color: Red Gold Silver Spotted Tabby
+  status: placed
+
+- name: Xaro Xhoan Daxos
+  litter: X
+  sex: male
+  color: Blue Silver Spotted Tabby
+  status: placed
+
+- name: Ygritte
+  litter: "Y"
+  sex: female
+  color: Seal Lynx Neva Masquerade
+  status: placed
+
+- name: Xhobar Qhoqua
+  litter: X
+  sex: male
+  color: Red Silver Red Spotted Tabby
+  status: placed
+
+- name: Yoren
+  litter: "Y"
+  sex: male
+  color: Black Silver
+  status: placed
+
+- name: Ysilla
+  litter: "Y"
+  sex: female
+  color: Black Smoke
+  status: placed
+
+- name: Xara Xhoan
+  litter: X
+  sex: female
+  color: Black Silver Spotted Tabby
+  status: placed
+
+- name: Wex Pyke
+  litter: W
+  sex: male
+  color: Red Silver Gold Spotted Tabby
+  status: placed
+  note: >-
+    Personality: Wex is a playful and curious kitten who enjoys chasing toys and wrestling with
+    other kittens. Wex would do best in a home with another kitten or young cat to play with and
+    older children or adults who can give him gentle attention at his pace. His beautiful unique red
+    silver gold coat and fluffy fur hint at the stunning cat he’ll grow into.
+
+- name: Walton Stark, the King of the North
+  litter: W
+  sex: male
+  color: Black Silver Spotted Tabby with White
+  status: placed
+
+- name: Princess Xanda Qo
+  litter: X
+  sex: female
+  color: Black Silver Red Torbie
+  status: placed
+
+- name: Lady Walysa Flowers
+  litter: W
+  sex: female
+  color: Black Silver Spotted Tabby with White
+  status: placed
+  note: >-
+    Personality: Walysa is a gentle, observant, and playful kitten that enjoys pouncing her friends.
+    She enjoys playing and especially loves spending time with kittens she knows well. Her striking
+    black silver stripes and fluffy coat with a thick white undercoat make her truly stunning, and
+    she’ll grow into an elegant, eye-catching cat.
+
+- name: Lord Velaryan
+  litter: V
+  sex: male
+  color: Black Silver Harlequin
+  status: placed
+  note: >-
+    Personality: Velaryan is a playful, sweet, and cuddly kitten who loves the company of both
+    people and other cats. He’s curious, friendly, and highly adaptable so that he will thrive in
+    almost any environment. His gentle, social nature makes him an excellent choice for families
+    with children or homes with other pets.
+
+- name: Vhagar
+  litter: V
+  sex: male
+  color: Black Silver Spotted Tabby with White
+  status: placed
+
+- name: Lady Walda Rivers
+  litter: W
+  sex: female
+  color: Black Silver Gold (Bimetallic) Mackerel Tabby with White
+  status: placed
+  note: The daughter of Ser Walder Rivers.
+
+- name: Vaemond
+  litter: V
+  sex: male
+  color: Black Silver Spotted Tabby with White
+  status: placed
+  note: Black spot on foot.
+
+- name: Visenya
+  litter: V
+  sex: female
+  color: Black Smoke with White
+  status: placed
+
+- name: Viserys
+  litter: V
+  sex: male
+  color: Silver Seal Lynx Neva Masquerade
+  status: placed
+
+- name: Willow Heddle
+  litter: W
+  sex: female
+  color: Black Silver Gold (Bimetallic) Mackerel Tabby with White
+  status: placed
+
+- name: Vermithor
+  litter: V
+  sex: male
+  color: Seal Mitted Neva Masquerade with Blue Eyes
+  status: placed
+
+- name: Urrax
+  litter: U
+  sex: female
+  color: Seal Lynx Colorpoint
+  status: placed
+
+- name: Ursula Upcliff
+  litter: U
+  sex: female
+  color: Bimetallic (Gold + Silver) Neva Masquerade
+  status: placed
+
+- name: Lady Umberlyn
+  litter: U
+  sex: female
+  color: Black Silver with White
+  status: placed
+  note: Possible gold, to be determined.
+
+- name: Ulrika
+  litter: U
+  sex: female
+  color: Black Silver
+  status: placed
+
+- name: Ulf of the Moon Brothers
+  litter: U
+  sex: male
+  color: Bimetallic with White
+  status: placed
+
+- name: Tessarion
+  litter: T
+  sex: male
+  color: Blue Solid
+  status: placed
+
+- name: Thamara of Asshai
+  litter: T
+  sex: female
+  color: Black Smoke
+  status: placed
+
+- name: Taena of Myr
+  litter: T
+  sex: female
+  color: Black Smoke with White Tip Tail
+  status: placed
+
+- name: Ulrick Dayne
+  litter: U
+  sex: male
+  color: Bimetallic (Gold + Silver) Neva Masquerade
+  status: placed
+  note: Blue collar.
+
+- name: Togarion Targaryen
+  litter: T
+  sex: male
+  color: Black Silver Tabby with White
+  status: placed
+
+- name: Torrhen Stark
+  litter: T
+  sex: male
+  color: Blue with White
+  status: placed
+
+- name: Silverwing
+  litter: S
+  sex: female
+  color: Black Silver with White
+  status: placed
+
+- name: Syrax
+  litter: S
+  sex: male
+  color: Red Silver Colorpoint
+  status: placed
+
+- name: Seasmoke
+  litter: S
+  sex: female
+  color: Blue Silver with White
+  status: placed
+
+- name: Renly Baratheon
+  litter: R
+  sex: male
+  color: Black Silver with White
+  status: placed
+
+- name: Roslin Frey
+  litter: R
+  sex: female
+  color: Black Smoke with White
+  status: placed
+
+- name: Lady Piper
+  litter: P
+  sex: female
+  color: Seal Colorpoint
+  status: placed
+
+- name: Quentyn Martell
+  litter: Q
+  sex: male
+  color: Black Smoke
+  status: placed
+
+- name: Qarth City of Queens
+  litter: Q
+  sex: male
+  color: Seal Lynx Colorpoint
+  status: placed
+
+- name: Queen of Dragons
+  litter: Q
+  sex: female
+  color: Blue Solid
+  status: placed
+
+- name: Quincy Saltpans
+  litter: Q
+  sex: male
+  color: Seal Lynx Colorpoint
+  status: placed
+  note: Green collar.
+
+- name: Qyle Martell
+  litter: Q
+  sex: male
+  color: Black Silver Mackerel Tabby with White
+  status: placed
+
+- name: Petyr Baelish
+  litter: P
+  sex: male
+  color: Black Silver Mackerel Tabby
+  status: placed
+
+- name: Preston Greenfield
+  litter: P
+  sex: male
+  color: White
+  status: placed
+
+- name: Oswell Whent
+  litter: O
+  sex: male
+  color: Black Silver Mackerel Tabby
+  status: placed
+  note: Orange collar.
+
+- name: Osha
+  litter: O
+  sex: female
+  color: Black Silver Mackerel Tabby
+  status: placed
+  note: Blue collar.
+
+- name: Olenna Tyrell
+  litter: O
+  sex: female
+  color: Blue Silver Mackerel Tabby
+  status: placed
+
+- name: Ser Oakheart
+  litter: O
+  sex: male
+  color: Black Silver Mackerel Tabby with White
+  status: placed
+  note: Green collar.
+
+- name: Otho Bracken
+  litter: O
+  sex: male
+  color: Black Silver Mackerel Tabby with White
+  status: placed
+  note: White collar.
+
+- name: Ned Stark
+  litter: "N"
+  sex: male
+  color: Red Silver Mackerel Tabby
+  status: placed
+
+- name: Nymeria - Arya's Direwolf
+  litter: "N"
+  sex: female
+  color: Seal Lynx Colorpoint with Blue Eyes
+  status: placed
+  note: Light pink collar.
+
+- name: Naerys Targaryen
+  litter: "N"
+  sex: female
+  color: Seal Lynx Colorpoint with Blue Eyes
+  status: placed
+  note: Light purple collar.
+
+- name: Nestor Royce
+  litter: "N"
+  sex: male
+  color: Black Silver Mackerel Tabby
+  status: placed
+
+- name: Night King
+  litter: "N"
+  sex: male
+  color: Colorpoint with Blue Eyes
+  status: placed
+
+- name: Obara Sand
+  litter: O
+  sex: female
+  color: Blue and White
+  status: placed

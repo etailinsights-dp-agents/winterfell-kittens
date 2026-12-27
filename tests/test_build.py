@@ -9,7 +9,7 @@ import yaml
 
 import re
 
-from conftest import ROOT, add_page, build, edit_yaml, open_blockers, output, photo_slots, unbuilt
+from conftest import ROOT, add_page, build, edit_yaml, fails_with, kittens_without_photo, open_blockers, output, photo_slots, unbuilt
 from page_facts import read_page
 from site_config import load_legacy, load_spike, output_file
 
@@ -27,16 +27,6 @@ def page(site: Path, url: str):
 
 def legacy_file(source: Path) -> Path:
     return source / "_data" / "legacy_urls.yml"
-
-
-def fails_with(source: Path, tmp_path: Path, *messages: str, staging: bool = True) -> str:
-    process = build(source, tmp_path / "out", staging=staging)
-    text = output(process)
-    assert process.returncode != 0, "the build should have stopped\n" + text
-    for message in messages:
-        assert message in text, f"missing {message!r} in:\n{text}"
-    assert not (tmp_path / "out" / "index.html").exists(), "a stopped build must not write the site"
-    return text
 
 
 # The list itself
@@ -66,7 +56,8 @@ def test_kept_address_answers_with_the_live_canonical_and_is_a_placeholder_until
 
 def test_the_chunks_built_so_far():
     assert "/" not in UNBUILT, "Chunk 1 builds the home page"
-    assert len(UNBUILT) == 18
+    assert "/availablekittens" not in UNBUILT and "/kittens" not in UNBUILT, "Chunk 2 builds the two kitten pages"
+    assert len(UNBUILT) == 16
 
 
 @pytest.mark.parametrize("entry", RETIRED, ids=lambda entry: entry.path)
@@ -104,9 +95,12 @@ def test_preview_map_lists_every_address_and_every_blocker(preview_site):
         assert f">{entry.path}</a>" in html, entry.path
     assert f"Before launch ({open_blockers(ROOT)})" in html
     assert "Unconfirmed in _config.yml: title" in html
-    assert "Not built yet: /availablekittens" in html
+    assert "Not built yet: /adoptionapplication (" in html
+    assert "Not built yet: /availablekittens" not in html
     for address, count in photo_slots(ROOT).items():
         assert f"Photo to come: {count} on {address}" in html
+    waiting = kittens_without_photo(ROOT)
+    assert f"Photo to come: {len(waiting)} for kittens still here ({', '.join(waiting)})" in html
     assert read_page(html).canonical is None, "a preview-only page names no live address"
 
 
@@ -121,11 +115,12 @@ def test_spike_pages_exist_on_the_preview_only(preview_site, launch_ready):
 # Production build
 
 def test_production_build_stops_while_anything_is_unfinished(tmp_path):
-    text = fails_with(ROOT, tmp_path, "Unconfirmed in _config.yml: title", "Not built yet: /availablekittens",
+    text = fails_with(ROOT, tmp_path, "Unconfirmed in _config.yml: title", "Not built yet: /adoptionapplication (",
                       "Not built yet: /post/welcoming-your-winterfell-siberian-kitten-home",
                       f"The site was not built ({open_blockers(ROOT)} problems).", staging=False)
     assert "Not built yet: /sold-litter-a" not in text, "retired addresses are not blockers"
     assert "Not built yet: / " not in text, "the home page is built"
+    assert "Not built yet: /kittens (" not in text and "Not built yet: /availablekittens (" not in text
 
 
 def test_production_build_succeeds_once_everything_is_finished(launch_ready):
@@ -202,8 +197,8 @@ def test_a_real_page_on_a_retired_address_stops_the_build(scratch, tmp_path):
 
 
 def test_a_kept_page_built_in_the_wrong_form_stops_the_build(scratch, tmp_path):
-    add_page(scratch, "/kittens/", name="kittens")
-    fails_with(scratch, tmp_path, "answers at /kittens/, but the list expects /kittens")
+    add_page(scratch, "/faqs/", name="faqs")
+    fails_with(scratch, tmp_path, "answers at /faqs/, but the list expects /faqs")
 
 
 def test_a_missing_layout_stops_the_build(scratch, tmp_path):
@@ -215,17 +210,17 @@ def test_a_missing_layout_stops_the_build(scratch, tmp_path):
 
 def test_a_real_page_replaces_its_placeholder(scratch, tmp_path):
     before = open_blockers(scratch)
-    add_page(scratch, "/kittens", body="<h1>Kitten gallery</h1>\n<p>The kitten gallery.</p>")
+    add_page(scratch, "/faqs", body="<h1>FAQ</h1>\n<p>The real questions.</p>")
     process = build(scratch, tmp_path / "out", staging=True)
     assert process.returncode == 0, output(process)
     assert f"19 kept ({19 - len(UNBUILT) + 1} built)" in output(process)
-    facts = page(tmp_path / "out", "/kittens")
+    facts = page(tmp_path / "out", "/faqs")
     assert facts.marker("data-placeholder") is None
-    assert "The kitten gallery." in facts.text
-    assert facts.canonical == LIVE + "/kittens"
+    assert "The real questions." in facts.text
+    assert facts.canonical == LIVE + "/faqs"
     preview_map = (tmp_path / "out" / "preview-map.html").read_text(encoding="utf-8")
     assert f"Before launch ({before - 1})" in preview_map
-    assert "Not built yet: /kittens (" not in preview_map
+    assert "Not built yet: /faqs (" not in preview_map
 
 
 def test_folder_style_fallback_builds_an_index_and_stubs_follow_it(scratch, tmp_path):
@@ -331,25 +326,25 @@ def test_the_two_typefaces_are_served_from_the_site_itself(preview_site):
 
 def test_a_photo_slot_blocks_the_launch_and_is_listed_on_the_preview(launch_ready, tmp_path):
     source, _ = launch_ready
-    file = add_page(source, "/kittens", body='<h1>Kittens</h1>\n{% include photo-slot.html what="A kitten" %}')
+    file = add_page(source, "/faqs", body='<h1>FAQ</h1>\n{% include photo-slot.html what="A kitten" %}')
     try:
-        fails_with(source, tmp_path, "Photo to come: 1 on /kittens", "The site was not built (1 problem).", staging=False)
+        fails_with(source, tmp_path, "Photo to come: 1 on /faqs", "The site was not built (1 problem).", staging=False)
         process = build(source, tmp_path / "preview", staging=True)
         assert process.returncode == 0, output(process)
-        assert "Photo to come: 1 on /kittens" in (tmp_path / "preview" / "preview-map.html").read_text(encoding="utf-8")
-        assert page(tmp_path / "preview", "/kittens").marker("data-photo-placeholder") is not None
+        assert "Photo to come: 1 on /faqs" in (tmp_path / "preview" / "preview-map.html").read_text(encoding="utf-8")
+        assert page(tmp_path / "preview", "/faqs").marker("data-photo-placeholder") is not None
     finally:
-        add_page(source, "/kittens")
+        add_page(source, "/faqs")
 
 
 def test_a_photo_slot_that_arrives_through_another_part_also_blocks_the_launch(launch_ready, tmp_path):
     source, _ = launch_ready
-    card = '{% include kitten-card.html name="Arya" sex="female" color="blue" born="May 1" go_home="August 1" status="available" %}'
-    add_page(source, "/kittens", body="<h1>Kittens</h1>\n" + card)
+    row = '{% assign slots = "A kitten at play" | split: "|" %}{% include gallery.html label="Photos" slots=slots %}'
+    add_page(source, "/faqs", body="<h1>FAQ</h1>\n" + row)
     try:
-        fails_with(source, tmp_path, "Photo to come on /kittens", staging=False)
+        fails_with(source, tmp_path, "Photo to come on /faqs", staging=False)
     finally:
-        add_page(source, "/kittens")
+        add_page(source, "/faqs")
 
 
 # Copies that must not fall behind
@@ -382,8 +377,8 @@ def test_a_menu_link_to_an_address_that_is_not_kept_stops_the_build(scratch, tmp
 # Links to pages
 
 def test_a_link_to_an_address_that_is_not_kept_stops_the_build(scratch, tmp_path):
-    add_page(scratch, "/kittens", body="<h1>Kittens</h1>\n<a href=\"{{ '/kitens' | page_url }}\">A typo</a>")
-    fails_with(scratch, tmp_path, 'Links: /kittens links to "/kitens" with page_url, but that is not a kept address')
+    add_page(scratch, "/faqs", body="<h1>FAQ</h1>\n<a href=\"{{ '/kitens' | page_url }}\">A typo</a>")
+    fails_with(scratch, tmp_path, 'Links: /faqs links to "/kitens" with page_url, but that is not a kept address')
 
 
 def test_the_menu_marks_the_page_you_are_on(preview_site):

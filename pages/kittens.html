@@ -1,0 +1,74 @@
+---
+# The title is carried over from the Wix page unchanged. That page has no description,
+# so this one is new. scripts/check_parity.py compares the page with
+# site-backup/baseline/kittens.yml on every build.
+#
+# What the page lists follows earlier_listings in _data/site.yml: the kittens that
+# are still here, as its Wix page does, or every kitten once the old listings move here.
+layout: default
+permalink: /kittens
+title: "Kittens (List) | Winterfellcats"
+description: "Our Siberian kittens, litter by litter, with their names, colors and birth dates."
+confirm:
+  valentina: >-
+    The Wix page lists a kitten named Valentina, Seal Smoke Point with White (Neva
+    Masquerade), on a blank card: no photo, sex, birth date or status, and she is not
+    on Available Kittens. She is left out until those are known. Send them, or say
+    that she should not be listed.
+---
+{%- assign lists = site.data.kitten_lists -%}
+{%- assign everyone = false -%}
+{%- if site.data.site.earlier_listings == "gallery" %}{% assign everyone = true %}{% endif -%}
+<section class="section page-head">
+  <div class="wrap">
+    {%- if everyone %}
+    <h1>Kitten gallery</h1>
+    <p class="section__lead">Every Winterfell kitten, litter by litter.</p>
+    {%- else %}
+    <h1>Available Siberian Kittens</h1>
+    <p class="section__lead">Discover your future Winterfell companion.</p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="list">
+  <div class="wrap">
+    <h2 id="list">Kittens list</h2>
+    {%- if lists.gallery.size == 0 %}
+    <div class="prose">
+      <p>No kitten is with us right now. The next litters are announced on Available Kittens.</p>
+    </div>
+    {%- endif %}
+    <div class="groups" data-show-more="24">
+      {%- for litter in lists.gallery %}
+      <section class="group" id="{{ litter.anchor }}" data-group data-count="{{ litter.kittens.size | at_least: 1 }}" aria-labelledby="{{ litter.anchor }}-title">
+        <div class="group__head">
+          <h3 id="{{ litter.anchor }}-title" tabindex="-1">{{ litter.heading | escape }}</h3>
+          <p>{% include litter-facts.html litter=litter %}</p>
+        </div>
+        {%- for note in litter.notes %}
+        <p class="group__note">{{ note | escape }}</p>
+        {%- endfor %}
+        {%- if litter.kittens.size > 0 %}
+        <div class="cards">
+          {%- for kitten in litter.kittens %}
+          {% include kitten-card.html kitten=kitten level=4 grouped=true %}
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </section>
+      {%- endfor %}
+      <p class="groups__more"><button class="button button--outline" type="button" data-show-more-button hidden>Show more kittens</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="paths" aria-label="Next steps">
+  <div class="wrap">
+    <p>See which kittens can be reserved today, and how the waitlist works.</p>
+    <div class="paths__actions">
+      <a class="button button--light" href="{{ '/availablekittens' | page_url }}">See available kittens</a>
+      <a class="button button--outline-light" href="{{ site.data.nav.apply.url | page_url }}">Apply for a kitten</a>
+    </div>
+  </div>
+</section>

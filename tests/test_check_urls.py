@@ -150,9 +150,13 @@ def test_live_check_passes_against_the_local_stand_in(preview_site):
     assert len(rows) == 27
     assert [row.problem for row in rows.values() if row.problem] == []
 
-    kittens = rows["/kittens"].answers
-    assert (kittens["written"].status, kittens["slash"].status, kittens["html"].status) == (200, 404, 200)
-    assert kittens["written"].placeholder and kittens["written"].noindex
+    waiting = rows["/faqs"].answers
+    assert (waiting["written"].status, waiting["slash"].status, waiting["html"].status) == (200, 404, 200)
+    assert waiting["written"].placeholder and waiting["written"].noindex
+
+    kittens = rows["/kittens"].answers["written"]
+    assert kittens.status == 200 and not kittens.placeholder and kittens.noindex, "built in Chunk 2, and still a preview"
+    assert kittens.title == "Kittens (List) | Winterfellcats"
 
     home = rows["/"].answers
     assert set(home) == {"written", "html"} and home["html"].request == "/index.html"
@@ -177,7 +181,8 @@ def test_live_report_has_a_row_for_every_address_and_form(preview_site):
         result = check_live(base, PREVIEW, LEGACY, load_spike(ROOT))
     markdown = check_urls.live_markdown(result, "https://example.test" + BASE, PREVIEW, "abc1234def")
     assert f"**Passed.** 27 of 27 addresses answer as the list says: 19 kept ({DONE} built, {WAITING} placeholders) and 8 that forward." in markdown
-    assert "| `/kittens` | Kitten gallery | 200, placeholder | 404 | 200, placeholder |" in markdown
+    assert "| `/faqs` | FAQ | 200, placeholder | 404 | 200, placeholder |" in markdown
+    assert "| `/kittens` | Kitten gallery | 200 | 404 | 200 |" in markdown
     assert "| `/sold-litter-a` | forwards to `/kittens` | 200, forwards to `/winterfell-kittens/kittens` | 404 |" in markdown
     assert "| `/` | Home | 200 | n/a | 200 |" in markdown, "the home page is built, so it is no placeholder"
     assert "- With a trailing slash: 26 answered 404." in markdown

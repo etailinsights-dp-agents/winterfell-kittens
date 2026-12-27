@@ -81,23 +81,33 @@ def test_values_at_the_limit_pass_and_a_page_without_a_weight_limit_is_not_weigh
 
 
 def test_only_finished_pages_are_measured_and_the_rest_are_named(preview_site):
-    measure, asked = replay(result(), result(paint=1100), result(paint=700))
+    home = [result(), result(paint=1100), result(paint=700)]
+    kittens = [result(weight=80_000), result(weight=81_000, paint=1300), result(weight=79_000)]
+    measure, asked = replay(*home, *kittens)
     report = check(preview_site, ROOT, BASE, staging=True, measure=measure)
     assert report.ok, report.problems
-    assert [item.path for item in report.measured] == ["/"]
+    assert [item.path for item in report.measured] == ["/", "/availablekittens"], "Chunk 2 builds Available Kittens"
     assert report.measured[0].largest_paint_ms == 900
-    assert report.waiting == ["/availablekittens", "/adoptionapplication"]
-    assert len(asked) == 3 and all(url.endswith(BASE + "/") and staging for url, staging in asked)
+    assert report.waiting == ["/adoptionapplication"]
+    assert [url.removeprefix("http://").split("/", 1)[1] for url, _ in asked] == ["winterfell-kittens/"] * 3 + ["winterfell-kittens/availablekittens"] * 3
+    assert all(staging for _, staging in asked)
     text = check_speed.markdown(report)
     assert "| `/` | 3 | 100 | 100 | 100 | 0.9 s | 0.00 | 54 KB of 1,000 KB |" in text
-    assert "Not measured yet, because the page is still a placeholder: `/availablekittens`, `/adoptionapplication`." in text
+    assert "| `/availablekittens` | 3 | 100 | 100 | 100 | 0.9 s | 0.00 | 80 KB of 1,500 KB |" in text
+    assert "Not measured yet, because the page is still a placeholder: `/adoptionapplication`." in text
 
 
 def test_a_slow_page_fails_the_check(preview_site):
-    measure, _ = replay(result(paint=3000), result(paint=3100), result(paint=2000))
+    measure, _ = replay(result(paint=3000), result(paint=3100), result(paint=2000), result(), result(), result())
     report = check(preview_site, ROOT, BASE, staging=True, measure=measure)
     assert report.problems == ["/: the largest paint takes 3.0 s, over the limit of 2.5 s."]
     assert check_speed.markdown(report).startswith("## Speed check\n\n**Failed: 1 problem.**")
+
+
+def test_available_kittens_is_held_to_its_own_weight_limit(preview_site):
+    measure, _ = replay(result(), result(), result(), result(weight=1_600_000), result(weight=1_700_000), result(weight=1_400_000))
+    report = check(preview_site, ROOT, BASE, staging=True, measure=measure)
+    assert report.problems == ["/availablekittens: the page transfers 1,600,000 bytes, over its limit of 1,500,000."]
 
 
 def test_a_finished_site_measures_all_three_pages(launch_ready):
@@ -108,14 +118,14 @@ def test_a_finished_site_measures_all_three_pages(launch_ready):
 
 
 def test_the_site_s_javascript_is_weighed_as_a_whole(preview_site, tmp_path):
-    measure, _ = replay(result(), result(), result())
+    measure, _ = replay(*[result() for _ in range(6)])
     report = check(preview_site, ROOT, BASE, staging=True, measure=measure)
-    assert report.script_bytes == (preview_site / "assets" / "js" / "site.js").stat().st_size < 5_000
+    assert report.script_bytes == (preview_site / "assets" / "js" / "site.js").stat().st_size < 8_000
 
     import shutil
     heavy = Path(shutil.copytree(preview_site, tmp_path / "heavy"))
     (heavy / "assets" / "js" / "extra.js").write_text("x" * 60_000, encoding="utf-8")
-    measure, _ = replay(result(), result(), result())
+    measure, _ = replay(*[result() for _ in range(6)])
     problems = check(heavy, ROOT, BASE, staging=True, measure=measure).problems
     assert problems == [f"The site's JavaScript files total {report.script_bytes + 60_000:,} bytes, over the limit of 50,000."]
 

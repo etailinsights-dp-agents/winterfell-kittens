@@ -33,6 +33,9 @@ verification:
 
 lang: en
 
+# The one way a date is written on the site: October 30, 2026.
+date_format: "%B %-d, %Y"
+
 # The live address is written once. Canonical tags read production_url on every
 # build, the preview included, so it shares the value of url through a YAML anchor.
 url: &production_url "https://www.winterfellsiberiankittens.com"
@@ -65,3 +68,7 @@ exclude:
   - tests/
   - requirements.txt
   - pytest.ini
+  # Her photos as she sent them. The site publishes the sized copies that
+  # scripts/build_photos.py writes into assets/photos/.
+  - photos/
+  - assets/photos/manifest.json

@@ -1,0 +1,378 @@
+# What search engines read on the Wix page at /availablekittens on 26 December 2026,
+# and every deliberate difference in the rebuilt page. scripts/check_parity.py
+# compares the built page with this file on every build.
+#
+# Read by a person before it was committed: it names no buyer. On the Wix page each
+# listing ends with a status line that names the family and their town. Those lines
+# were left out when this file was written, and only the status word was kept.
+
+path: /availablekittens
+captured: 2026-12-26
+source: >-
+  The live page, read in a browser on 26 December 2026: its title, its headings and
+  its text. The text was compared with the text of the first backup, taken the same
+  day. The page source could not be read, so the description and any business
+  markup were not captured (see the first change below).
+
+title: "Available Kittens | Winterfellcats"
+# Not captured. The page carries a stand-in until the Wix description is read.
+description:
+canonical: https://www.winterfellsiberiankittens.com/availablekittens
+
+# The Wix page has two top headings, and neither names the page.
+h1:
+  - Upcoming Litters
+  - Reserved Kittens Section
+
+# Not captured. The Wix page Kittens, which is built the same way, carries none.
+structured_data: []
+
+changes:
+  - what: description
+    now: "Our Siberian kittens that can be reserved today, the litters that are on the way, and how waitlist reservations work."
+    why: >-
+      A stand-in. The description of the Wix page was not captured, so nobody knows
+      yet whether it has one. The page lists this under confirm, which stops a
+      production build until the Wix description is read and carried over here.
+  - what: h1
+    now: Available kittens
+    why: >-
+      A page gets one top heading, and it names the page. "Upcoming Litters" stays on
+      the page as a section heading.
+  - what: heading
+    was: Reserved Kittens Section
+    now: Reserved kittens
+    why: >-
+      A section heading now. Kittens that are home are listed under their own
+      heading, "Earlier litters".
+
+not_carried_over:
+  - text: with their new families name and location
+    why: The names and towns of families are no longer published.
+  - text: Litter N was born Oct. 30th more information will come soon!
+    why: >-
+      Out of date. The kittens of that litter are listed on the page. The new page
+      prints this line by itself for a litter that has no kitten listed yet.
+  - text: Available - Christmas Eve
+    why: A note from the day it was written. The card shows the go-home date.
+  - text: All Reserved, Cobreeding arrangement Sold Under Additional Note
+    why: >-
+      Words from the status lines of kittens that are home, and the label in front
+      of the note on litter E.2. A kitten that is home shows no status.
+  - text: Go Home approx. mid 8th 3rd 28th 14th 17th 20-25 19th 30th Sept Oct Dec Jan Feb Nov November 13
+    why: >-
+      A go-home date is shown only while the kitten is still here, and dates are
+      written one way: October 30, 2026.
+  - text: Maker Mackeral Masquarde Masquarade Bimetalic Bimettalic Bi-metallic B-metallic Torti Ey e TBD w/ Ser. M ale Fem ale Color point
+    why: Misspellings, broken words and shorthand, written out or corrected.
+  - text: WinterfellCats
+    why: The business name is written one way, from _config.yml (gate G1).
+  - text: "https://www.pawpeds.com/db/?a=p&ids=3:1787169;2:1714038&g=4&p=sib&o=elastic"
+    why: Carried over as the address of the link "Pedigree of Nergal", not as words.
+  - text: F2 D2 C2 B2 A2
+    why: "Litter codes are written one way: F.2."
+
+# The page's own text, without the site-wide menu and footer, and without the
+# status lines that name buyers. Each listing is followed by its status word.
+text: |
+  WinterfellCats Kittens 
+  Each litter is named alphabetically, with all kitten names inspired by “A Song of Ice and Fire” book series including Game of Thrones, House of the Dragon, A Knight of the Seven Kingdoms, etc. 
+  Kings & Queens
+  Kittens are typically reserved by families that are on our waitlist. Kitten reservations start when kittens are around 6 weeks of age by Waitlist families. Kitten may go home between 12–14 weeks of age per TICA best breeding practices. 
+  If you'd like to apply to be added to the Waitlist, please fill out an application on our adoption page. After a brief conversation to discuss kittens, the selection process, pricing and your family. 
+  Deposits are not accepted at the time of an application. Since submitting an application does not guarantee waitlist placement, as we only match kittens with families who are the best fit. 
+  Adoption / Waitlist Application 
+  Current Waitlist 
+  Upcoming Litters 
+  Litter N was born Oct. 30th more information will come soon! 
+  We are expecting multiple litters to be born in December 2026 
+  Several of our queens are expected to have kittens over the coming months, with many kittens anticipated to be ready for their new homes this winter. 
+  Families interested in a future kitten are encouraged to join our waitlist, as reservations are offered to waitlist families first. 
+  Available Kittens Section 
+  Waitlist families have access to shared folders for additional pictures and videos 
+  Kitten Labels 
+  Waitlist Only: Currently offered to waitlist families first. 
+  Available: Open for anyone to reserve. 
+  Awaiting Deposit: Awaiting Family to send reservation deposit. 
+  Reserved: Deposit received & kitten has a home. 
+  On Hold: Being considered to be a breeding cat. 
+  Fur Color and Pattern Descriptions 
+  TICA Registered Breeder List 
+  We have a trusted kitten courier that can fly with your kitten to any US airport
+  Orion Blue with White (Male) Born July. 7, 2026 Go Home approx. Dec. 24, 2026
+  Neutered, All Vaccines & Microchipped
+  Available - Christmas Eve
+  Nissa Nissa - N.2 Black Silver Spotted Mitted Tabby (Female) Born Oct. 30, 2026 Go Home approx. Jan. 23, 2026
+  Available
+  Reserved Kittens Section Once a kitten has been reserved by their family the kittens profile will be moved down into the section below with their new families name and location.
+  Laima Blue Smoke Mitted Neva Masquerade (Female) Born April 29, 2026 Go Home approx. Dec. 24, 2026
+  Spayed, All Vaccines & Microchipped
+  Reserved
+  Navira Blackwood - N.2 Black Silver Spotted Mitted Tabby (Female) Black Spot on Back of Foot Born Oct. 30, 2026 Go Home approx. Jan. 23, 2026
+  Reserved
+  Naerys Targaryen - N.2 Seal Lynx Mitted Neva Masquerade (Female) Born Oct. 30, 2026 Go Home approx. Jan. 23, 2026
+  Reserved
+  Nastya Blue Classic Torbie w/ White (Female) Born Sept. 29, 2026 Go Home approx. January 16, 2027
+  Personality: Sweet-natured, gentle, playful and affectionate.
+  Nastya is a sweet little girl who approaches new experiences at her own pace. She particularly enjoys playing with toys and loves receiving affection and gentle petting.
+  Reserved
+  Winterfell International Breeder Collaboration
+  Kasna of Volantis - K.2 Black Silver Gold "Bimetallic" Tabby (Female) Born Sept. 21, 2026 Go Home approx. Dec. 27, 2026
+  Purple Collar
+  Reserved
+  Kiera of Tyrosh- K.2 Black Silver / Cream Mackerel Torbie (Female) Born Sept. 21, 2026 Go Home approx. Dec. 27, 2026
+  Personality: Sweet-natured, Calm, gentle and affectionate
+  Kiera is a delightful little sweetheart with a gentle disposition who enjoys quiet companionship, cuddles and curling up in your lap. She is a wonderful choice for a family looking for a loving, relaxed companion.
+  Reserved
+  Megan Blue Silver Torbie with White (Female) Born Sept. 12, 2026 Go Home approx. January 9, 2027
+  Personality: Gentle, affectionate, observant and sweet-natured.
+  A beautiful Siberian with elegant blue silver and cream markings, a plush coat and an enchanting expression. Megan is the most active of the group, full of playful energy and personality. Her lively spirit is beautifully balanced by her affectionate nature and love of human attention.
+  Will arrive spayed, fully vaccinated and microchipped.
+  Reserved
+  Winterfell International Breeder Collaboration
+  Malysh Red Silver Classic Tabby with White (male) Rare Blue Eye Traditional Born Sept. 12, 2026 Go Home approx. January 9, 2027
+  Personality: Sweet-natured, affectionate, gentle and curious
+  An exceptional traditional Siberian with a soft red silver coat and rare dominant blue eyes, giving him a beautifully distinctive appearance. Malysh is an adorable little purr machine who begins purring the moment you pet him, showing just how much he enjoys human affection and attention.
+  Neutered, fully vaccinated and microchipped.
+  Reserved
+  Winterfell International Breeder Collaboration
+  Marusya Blue Silver Classic Torbie w/ Red Tip Tail (Female) Born Sept. 12, 2026 Go Home approx. January 9, 2027
+  Personality: Confident, inquisitive, outgoing and playful.
+  A gorgeous Siberian with a beautiful combination of blue silver and cream markings, complemented by her luxurious coat.
+  Will arrive spayed, fully vaccinated and microchipped.
+  Reserved
+  Winterfell International Breeder Collaboration
+  Maker Red Classic Tabby with White (male) Rare Blue Ey e Traditional Born Sept. 12, 2026 Go Home approx. January 9, 2027
+  Personality: Extremely affectionate, people-oriented and cuddly.
+  A striking traditional Siberian with a rich red coat and rare dominant blue eyes, creating an exceptional color combination. Makar is a lovable little sweetheart who actively seeks human affection and will climb into your arms on his own, making him an especially endearing companion.
+  Will go home neutered, fully vaccinated and microchipped.
+  Reserved
+  Winterfell International Breeder Collaboration
+  Kella of Winterfell - K.2 Black Silver Spotted Torbie (Female) Born Sept. 21, 2026 Go Home approx. Dec. 27, 2026
+  Personality: Very affectionate, Easy-going, Outgoing playful and full of life
+  Kella has a wonderfully engaging personality, combining her playful spirit with a loving, affectionate nature. Full of life and charm, she is a wonderful choice for a family looking for an interactive, sociable companion.
+  Reserved
+  Karsi (Free Folk) - K.2 Black Silver Gold Bimetalic (Female) Born Sept. 21, 2026 Go Home approx. Dec. 27, 2026
+  Pink Collar
+  Reserved
+  Kedge Whiteye - K.2 Black Silver spotted tabby (Male) Born Sept. 21, 2026 Go Home approx. Dec. 27, 2026
+  Blue Collar
+  Reserved
+  Lynara Stark - L.2 Black Silver Mackerel Tabby (Female) Born Sept. 23, 2026 Go Home approx. Dec. 26, 2026
+  Teal Collar
+  Reserved
+  Kermit Tully - K.2 Red Silver Tabby (Male) Born Sept. 21, 2026 Go Home approx. Dec. 19, 2026
+  Reserved
+  Lysa Arryn - L.2 Black Silver Mackerel Tabby (Female) Born Sept. 23, 2026 Go Home approx. Dec. 19, 2026
+  Yellow Collar
+  Reserved
+  Luceon Frey - L.2 Blue Silver Mackerel Tabby with White (M ale) Born Sept. 23, 2026 Go Home approx. Dec. 19, 2026
+  Reserved
+  Meera Reed - M.2 Blue, Cream and Gold Torti (Female) Born Sept. 24, 2026 Go Home approx. Dec. 19, 2026
+  Reserved
+  Maron Martell - M.2 Cream Classic (Male) Born Sept. 24, 2026 Go Home approx. Dec. 19, 2026
+  Reserved
+  Myles - M.2 Red Gold Mackeral Tabby (Male) Born Sept. 24, 2026 Go Home approx. Dec. 19, 2026
+  Reserved
+  Larra Rogare- L.2 Seal Lynx Neva Masquerade Color point (Female) Born Sept. 23, 2026 Go Home approx. Dec. 19, 2026
+  Reserved
+  Jaehaerys I Targaryen J.2 Bimetallic Gold, Black Silver with White (Male) Born August 19, 2026 Go Home approx. Nov. 14, 2026
+  Reserved
+  Jocelyn Baratheon J.2 Blue Silver (Female) Born August 19, 2026 Go Home approx. Nov. 14, 2026
+  Pink Collar
+  Reserved
+  Jaehaera Targaryen J.2 Bimetallic Light Gold, Blue Silver with White (Female) Born August 19, 2026 Go Home approx. Nov. 14, 2026
+  Reserved
+  Jonquil Darke J.2 Black Silver (Female) Born August 19, 2026 Go Home approx. Nov. 14, 2026
+  Red Collar
+  Reserved
+  Nergal Silver Seal Lynx Neva Masquarde (Male) Born June 10, 2026 Go Home approx. mid October 2026
+  Pedigree: https://www.pawpeds.com/db/?a=p&ids=3:1787169;2:1714038&g=4&p=sib&o=elastic
+  Reserved
+  Imry Florent I.2 Black Silver (Male) Born May 19th, 2026 Go Home: August 8th, 2026
+  Reserved
+  Iolande Martell I.2 Black Silver & Gold Bi-metallic (Female) Born May 19th, 2026 Go Home: August 8th, 2026
+  Reserved
+  Iron Captain I.2 Black Silver & Gold B-metallic (Male) Born May 19th, 2026 Go Home: August 8th, 2026
+  Reserved
+  Irri- I.2 Dothraki Handmaid Black Silver (Female) Born May 19th, 2026 Go Home: August 8th, 2026
+  Reserved
+  Helaena Targaryen Blue Silver Spotted Tabby (Female) Born May 10, 2026 Go Home approx. August 1, 2026
+  Reserved
+  Harwin (Stark's Guard) Black Smoke with white (Male) Born May 10, 2026 Go Home approx. August 1, 2026
+  Reserved
+  FERREGO ANTARYON - F2 Black Silver Spotted Tabby (Male) Born March 12, 2026 Go Home approx. June 6, 2026
+  Sold
+  Falcon - F2 Blue Silver with some Gold (Female) Born March 12, 2026 Go Home approx. June 6, 2026
+  Reserved
+  Falia - F2 Blue Silver (Female) Born March 12, 2026 Go Home approx. June 6, 2026
+  Reserved
+  Frenya - F2 Blue Silver and Light Gold (Bimetalic) Spotted Tabby (Female) Born March 12, 2026 Go Home approx. June 6, 2026
+  Reserved
+  FLORIAN (Florian the Fool) - F2 Black Silver Spotted Tabby (Male) Born March 12, 2026 Go Home approx. June 6, 2026
+  Reserved
+  Litter E-2 3 Kittens 1 Smoke (Female) 1 Bimettalic Silver + Gold (Male) 1 Blue Silver w/ Blue eyes(Male) Born Feb. 6, 2025 Go Home approx. May 3rd, 2026
+  Additional Note: This litter was produced in collaboration with another breeder. One kitten will be selected by the breeder of the queen before reservations open to the public. Pricing for remaining kittens may vary depending on eye color once their features can be evaluated.
+  All Reserved, Cobreeding arrangement
+  Dorna- D2 Blue Silver Mackerel Tabby (Female) Born December 31, 2025 Go Home approx. March 28th, 2026
+  Reserved
+  Lady Ashford - A2 Black Silver with White (Female) Born December 14, 2025 Go Home approx. March 8th, 2026
+  Reserved
+  Betha Blackwood - B2 Black Smoke with White (Female) Born December 18, 2025 Go Home approx. March 14th, 2026
+  Reserved
+  Queen Alicent Hightower - A2 Black Silver Spotted Tabby (Female) Born December 14, 2025 Go Home approx. March 8th, 2026
+  Reserved
+  Ser. Arlan of Pennytree - A2 Blue Silver Spotted Tabby (Male) Born December 14, 2025 Go Home approx. March 8th, 2026
+  Reserved
+  Alys Rivers Witch Queen at Harrenhal - A2 Black Silver (Female) Born December 14, 2025 Go Home approx. March 8th, 2026
+  Reserved
+  Asha Greyjoy - A2 Black Silver Tabby (Female) Born December 14, 2025 Go Home approx. March 8th, 2026
+  Reserved
+  Drogo Dothraki Khal - D2 Black Silver Spotted Tabby (Male) Born December 31, 2025 Go Home approx. March 28th, 2026
+  Reserved
+  Ser Duncan the Tall - D2 Black Silver Mackerel Tabby (Male) Born December 31, 2025 Go Home approx. March 28th, 2026
+  Reserved
+  Calla Cockshaw - C2 Black Silver with White (Female) Born December 29, 2025 Go Home approx. March 28th, 2026
+  Hold
+  Baelor "Breakspear" Targaryen - B 2 Black Silver Mackerel Tabby (Male) Born December 18, 2025 Go Home approx. March 14th, 2026
+  Reserved
+  Ser Criston Cole - C2 Seal Lynx Neva Masquarade (Male) Born December 29, 2025 Go Home approx. March 28th, 2026
+  Reserved
+  Daenerys Targaryen- D2 Seal Lynx Neva Masquarade (Female) Born December 31, 2025 Go Home approx. March 28th, 2025
+  Reserved
+  Prince Daeron the Daring - D2 Seal Lynx Neva Masquarade (Male) Born December 31, 2025 Go Home approx. March 28th, 2025
+  Reserved
+  Dalla "Wildling" - D2 Blue Silver Mackerel Tabby (Female) Born December 31, 2025 Go Home approx. March 28th, 2025
+  Reserved
+  Maester Cressen -Dragonstone - C 2 Solid White (Male) Born December 29, 2025 Go Home approx. March 28th, 2025
+  Reserved
+  Bran Stark - B2 Black Silver Mackerel Tabby (Male) Born December 18, 2025 Go Home approx. March 14th, 2025
+  Reserved
+  Zia Frey Black Silver and Gold "Bimetallic" (Female) Born October 28, 2025 Go Home approx. January 17th, 2025
+  Reserved
+  Zharaq zo Loraq the Liberator Black Silver and Gold "Bimetallic" (Fem ale) Born October 28, 2025 Go Home approx. January 17th, 2025
+  Reserved
+  Zahrina Black Silver (Female) Born October 28, 2025 Go Home approx. January 17th, 2025
+  Reserved
+  Yelka Black Smoke (Female) Born September 16, 2025 Go Home approx. December 20-25, 2025
+  Reserved
+  Xandarro Xhore Red Silver Neva Masquarade (Male) Born August 26, 2025 Go Home approx. November 30, 2025
+  Reserved
+  Xhondo Dhoru Red Gold Silver Spotted Tabby (Male) Born August 26, 2025 Go Home approx. November 30, 2025
+  Reserved
+  Xaro Xhoan Daxos Blue Silver Spotted Tabby (Male) Born August 26, 2025 Go Home approx. November 30, 2025
+  Reservation
+  Ygritte Seal Lynx Neva Masquerade (Female) Born September 16, 2025 Go Home approx. December 20-25, 2025
+  Reserved
+  Xhobar Qhoqua Red Silver Red Spotted Tabby (Male) Born August 26, 2025 Go Home approx. November 22, 2025
+  Reserved
+  Yoren Black Silver (Male) Born September 16, 2025 Go Home approx. December 13, 2025
+  Reservation Pending
+  Ysilla Black Smoke (Female) Born September 16, 2025 Go Home approx. December 13, 2025
+  Reserved
+  Xara Xhoan Black Silver Spotted Tabby (Female) Born August 26, 2025 Go Home approx. November 22, 2025
+  Reserved
+  Wex Pyke Red Silver Gold Spotted Tabby (Male) Born July 29, 2025 Go Home approx. October 25, 2025
+  Personality: Wex is a playful and curious kitten who enjoys chasing toys and wrestling with other kittens. Wex would do best in a home with another kitten or young cat to play with and older children or adults who can give him gentle attention at his pace. His beautiful unique red silver gold coat and fluffy fur hint at the stunning cat he’ll grow into.
+  Reserved
+  Walton Stark, the King of the North Black Silver spotted tabby with white (Male) Born July 29, 2025 Go Home approx. October 25, 2025
+  Reserved
+  Princess Xanda Qo Black Silver Red Torbie (Female) Born August 26, 2025 Go Home approx. November 22, 2025
+  Reserved
+  Lady Walysa Flowers Black Silver spotted tabby with white (Female) Born July 29, 2025 Go Home approx. October 25, 2025
+  Personality: Walysa is a gentle, observant, and playful kitten that enjoys pouncing her friends. She enjoys playing and especially loves spending time with kittens she knows well. Her striking black silver stripes and fluffy coat with a thick white undercoat make her truly stunning, and she’ll grow into an elegant, eye-catching cat.
+  Reserved
+  Lord Velaryan Black Silver Harlequin (Male) Born July 21, 2025 Go Home approx. October 18, 2025
+  Personality: Velaryan is a playful, sweet, and cuddly kitten who loves the company of both people and other cats. He’s curious, friendly, and highly adaptable so that he will thrive in almost any environment. His gentle, social nature makes him an excellent choice for families with children or homes with other pets.
+  Reserved
+  Vhagar Black Silver Spotted Tabby with white (Male) Born July 21, 2025 Go Home approx. October 18, 2025
+  Reserved
+  Lady Walda Rivers The daughter of Ser Walder Rivers Black Silver Gold (Bimetallic) Mackerel Tabby with white (Female) Born July 29, 2025 Go Home approx. October 25, 2025
+  Reserved
+  Vaemond Black Silver spotted tabby with white black spot on foot (Male) Born July 21, 2025 Go Home approx. October 18, 2025
+  Reserved
+  Visenya Black Smoke with white (Female) Born July 21, 2025 Go Home approx. October 18, 2025
+  Reserved
+  Viserys Silver Seal Lynx Neva Masquerade (Male) Born July 21, 2025 Go Home approx. October 18, 2025
+  Reserved
+  Willow Heddle Black Silver Gold (Bimetallic) Mackerel Tabby with white (Female) Born July 29, 2025 Go Home approx. October 18, 2025
+  Reserved
+  Vermithor Seal mitted Neva Masquerade w Blue eyes(Male) Born July 21, 2025 Go Home approx. October 18, 2025
+  Reservation
+  Urrax Seal Lynx Colorpoint (Female) Born June 17, 2025 Go Home approx. Sept 6, 2025
+  Reserved
+  Ursula Upcliff Bimetallic (Gold + Silver) Neva Masquerade (Female) Born June 17, 2025 Go Home approx. Sept 6, 2025
+  Reserved
+  Lady Umberlyn Black Silver with white possible gold TBD (Female) Born June 17, 2025 Go Home approx. Sept 6, 2025
+  Reserved
+  Ulrika Black Silver (Female) Born June 17, 2025 Go Home approx. Sept 6, 2025
+  Pending
+  Ulf of the Moon Brothers Bimetallic with White (Male) Born June 17, 2025 Go Home approx. Sept 6, 2025
+  Reserved
+  Tessarion Blue Solid (Male) Born June 15, 2025 Go Home approx. Sept 6, 2025
+  Reserved
+  Thamara of Asshai Black Smoke (Female) Born June 15, 2025 Go Home approx. Sept 6, 2025
+  Reserved
+  Taena of Myr Black Smoke with White Tip Tail (Female) Born June 15, 2025 Go Home approx. Sept 6, 2025
+  Reserved
+  Ulrick Dayne Bimetallic (Gold + Silver) Neva Masquerade (Male) Born June 17, 2025 Go Home approx. Sept 6, 2025
+  Collar Blue
+  Reserved
+  Togarion Targaryen Black Silver Tabby with White (Male) Born June 15, 2025 Go Home approx. Sept 6, 2025
+  Under Reserved
+  Torrhen Stark Blue with White (Male) Born June 15, 2025 Go Home approx. Sept 6, 2025
+  Reserved
+  Silverwing Black Silver with White (Female) Born May 6, 2025 Go Home approx. July 26, 2025
+  Reserved
+  Syrax Red Silver color point (Male) Born May 6, 2025 Go Home approx. July 26, 2025
+  Reserved
+  Seasmoke Blue Silver with White (Female) Born May 6, 2025 Go Home approx. July 26, 2025
+  Reserved
+  Renly Baratheon Black Silver with White (male) Born May 6, 2025 Go Home approx. July 26, 2025
+  Reserved
+  Roslin Frey Black Smoke with White (Female) Born May 6, 2025 Go Home approx. July 26, 2025
+  Reserved
+  Lady Piper Seal Colorpoint (Female) Born February 9, 2025 Go Home May. 3, 2025
+  Reserved
+  Quentyn Martell Black Smoke (Male) Born March 2, 2025 Go Home May. 24, 2025
+  Reserved
+  Qarth City of Queens Seal Lynx Colorpoint (Male) Born March 2, 2025 Go Home May. 24, 2025
+  Reserved
+  Queen of Dragons Blue Solid (female) Born March 2, 2025 Go Home May. 24, 2025
+  Reserved
+  Quincy Saltpans Seal Lynx Colorpoint (Male) Born March 2, 2025 Collar Green Go Home May. 24, 2025
+  Reserved
+  Qyle Martell Black Silver Mackerel Tabby with White (Male) Born March 2, 2025 Go Home May. 24, 2025
+  Reserved
+  Petyr Baelish Black Silver Mackerel Tabby (Male) Born February 9, 2025 Go Home May. 3, 2025
+  Reserved
+  Preston Greenfield White (Male) Born February 9, 2025 Go Home May. 3, 2025
+  Reserved
+  Oswell Whent Black Silver Mackerel Tabby (Male) Born January 26, 2025 Go Home April. 19, 2025
+  Collar Orange
+  Reserved
+  Osha Black Silver Mackerel Tabby (Female) Born January 26, 2025 Go Home April. 19, 2025
+  Collar Blue
+  Reserved
+  Olenna Tyrell Blue Silver Mackerel Tabby (Female) Born January 26, 2025 Go Home April. 19, 2025
+  Reserved
+  Ser. Oakheart Black Silver Mackerel Tabby with White (Male) Born January 26, 2025 Go Home April. 19, 2025
+  Collar Green
+  Reserved
+  Otho Bracken Black Silver Mackerel Tabby with White (Male) Born January 26, 2025 Go Home April. 19, 2025
+  Collar White
+  Reserved
+  Ned Stark Red Silver Mackerel Tabby (male) Born January 22, 2025 Go Home April. 16, 2025
+  Reserved
+  Nymeria -Arya's Direwolf Seal Lynx Colorpoint / Blue eyes (Female) Born January 22, 2025
+  Collar - Light Pink
+  Reserved
+  Naerys Targaryen Seal Lynx Colorpoint / Blue eyes (Female) Born January 22, 2025 Go Home April. 16, 2025
+  Collar Light Purple
+  Reserved
+  Nestor Royce Black/ Silver Mackerel Tabby (male) Born January 22, 2025 Go Home April. 16, 2025
+  Reserved
+  Night King Colorpoint / Blue eyes (male) Born January 22, 2025 Go Home April. 16, 2025
+  Reserved
+  Obara Sand Blue and white (Female) Born January 26, 2025 Go Home April. 19, 2025
+  Reserved

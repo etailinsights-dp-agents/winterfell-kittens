@@ -1,0 +1,116 @@
+# What search engines read on the Wix page at /kittens on 26 December 2026, and
+# every deliberate difference in the rebuilt page. scripts/check_parity.py compares
+# the built page with this file on every build.
+#
+# Read by a person before it was committed: it names no buyer.
+
+path: /kittens
+captured: 2026-12-26
+source: >-
+  site-backup/kittens.html, the desktop layout, and the live page read in a browser
+  on 26 December 2026. The two agree.
+
+title: "Kittens (List) | Winterfellcats"
+# The Wix page has no description.
+description:
+canonical: https://www.winterfellsiberiankittens.com/kittens
+
+# The Wix page has three top headings.
+h1:
+  - Kittens List
+  - Available Siberian Kittens
+  - Discover your future Winterfell companion.
+
+# The Wix page carries no business markup.
+structured_data: []
+
+changes:
+  - what: description
+    now: "Our Siberian kittens, litter by litter, with their names, colors and birth dates."
+    why: The Wix page has none, and every page needs its own.
+  - what: h1
+    was: Available Siberian Kittens
+    now: Available Siberian Kittens
+    why: >-
+      A page gets one top heading. This is the one the Wix page shows largest. "Kittens
+      List" stays as the heading of the list.
+  - what: heading
+    was: Discover your future Winterfell companion.
+    now: Discover your future Winterfell companion.
+    as: text
+    why: It is the line under the top heading, and a line of text is not a heading.
+
+not_carried_over:
+  - text: Read More
+    why: The buttons on the Wix page open nothing.
+  - text: Valentina Seal Smoke Point with White (Neva Masquerade)
+    why: >-
+      Her card on the Wix page is blank: no photo, sex, birth date or status, and she
+      is not on Available Kittens. The page lists her under confirm, which stops a
+      production build until the owner says what to do.
+  - text: Blue Silver Lynx Point with White (Neva Masquerade)
+    why: >-
+      Laima's color on this Wix page. Available Kittens gives another, and one value
+      is stored. Her record is marked for the owner to confirm.
+  - text: w/ Bimetalic
+    why: Shorthand and a misspelling, written out or corrected.
+
+# The page's own text, without the site-wide menu and footer.
+text: |
+  Kittens List
+  Valentina
+  Seal Smoke Point with White (Neva Masquerade)
+  Read More
+  Nissa Nissa
+  Black Silver Spotted Mitted Tabby
+  Read More
+  Naerys Targaryen
+  Seal Lynx Mitted Neva Masquerade
+  Read More
+  Kasna of Volantis
+  Black Silver Gold "Bimetallic" Tabby
+  Read More
+  Megan
+  Blue Silver Torbie with White
+  Read More
+  Marusya
+  Blue Silver Classic Torbie w/ Red Tip Tail
+  Read More
+  Kella of Winterfell
+  Black Silver Spotted Torbie
+  Read More
+  Kedge Whiteye
+  Black Silver spotted tabby
+  Read More
+  Kermit Tully
+  Red Silver Tabby
+  Read More
+  Laima
+  Blue Silver Lynx Point with White (Neva Masquerade)
+  Read More
+  Navira Blackwood
+  Black Silver Spotted Mitted Tabby
+  Read More
+  Nastya
+  Blue Classic Torbie w/ White
+  Read More
+  Kiera of Tyrosh
+  Black Silver / Cream Mackerel Torbie
+  Read More
+  Malysh
+  Red Silver Classic Tabby with White
+  Read More
+  Makar
+  Red Classic Tabby with White
+  Read More
+  Karsi (Free Folk)
+  Black Silver Gold Bimetalic
+  Read More
+  Lynara Stark
+  Black Silver Mackerel Tabby
+  Read More
+  Orion
+  Blue with White
+  Read More
+  Available Siberian Kittens
+  Discover your future Winterfell companion.

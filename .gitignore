@@ -23,3 +23,7 @@ __pycache__/
 
 # Tools for the checks ("npm ci")
 node_modules/
+
+# The sized copies of her photos. scripts/build_photos.py makes them from photos/
+# before every build, so only the one prepared copy of each photo is committed.
+/assets/photos/

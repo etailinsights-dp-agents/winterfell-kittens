@@ -1,15 +1,23 @@
-# What a kitten's status is called on the site. A status is always written in words.
-# Color is only the second signal: "available" alone gets the green label.
+# What a kitten's status is called on the site, and what it means. A status is
+# always written in words. Color is only the second signal: "available" alone gets
+# the green label.
 #
-# "placed" has no label. A placed kitten leaves Available Kittens for the Kitten gallery.
+# The meanings are the ones the Wix page gives under "Kitten Labels".
+#
+# "placed" has no label: the kitten is home with its family.
 
 available:
   label: Available
+  meaning: Open for anyone to reserve.
 waitlist_only:
   label: Waitlist first
+  meaning: Currently offered to waitlist families first.
 awaiting_deposit:
   label: Reservation pending
+  meaning: Awaiting the family's reservation deposit.
 reserved:
   label: Reserved
+  meaning: Deposit received, and the kitten has a home.
 on_hold:
   label: On hold
+  meaning: Being considered to be a breeding cat.

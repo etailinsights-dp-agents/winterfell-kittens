@@ -14,7 +14,9 @@ every page that is not a redirect stub:
   header                  at most 64 px tall on a phone (under 600 px wide)
 
 On the home page the menu is opened as well, and each of its groups, and the same
-three rules are applied to what appears.
+rules are applied to what appears. A page that keeps part of its content folded
+away, such as the earlier litters on Available Kittens, is measured a second time
+with everything unfolded.
 
 At 390 and 1280 px every page is also read by axe-core for failures of WCAG 2.1
 level A and AA.
@@ -204,6 +206,14 @@ def menu_states(page, width: int):
         yield f"{prefix}{name} open"
 
 
+# Opens everything a page keeps folded away outside the menu, and says how much that was.
+UNFOLD = """() => {
+  const folded = document.querySelectorAll("main details:not([open])");
+  folded.forEach((item) => { item.open = true; });
+  return folded.length;
+}"""
+
+
 def check_layout(site: Path, base_path: str, pages: list[str] | None = None, widths: list[int] | None = None,
                  axe_file: Path | None = None, axe_widths: list[int] | None = None) -> LayoutReport:
     from playwright.sync_api import sync_playwright
@@ -253,6 +263,9 @@ def check_layout(site: Path, base_path: str, pages: list[str] | None = None, wid
                     if path == MENU_PAGE:
                         for state in menu_states(page, width):
                             measure(page, path, f"{where}, {state}", with_axe)
+                    # What a visitor unfolds must hold up too: the earlier litters, a question's answer.
+                    if page.evaluate(UNFOLD):
+                        measure(page, path, f"{where}, everything unfolded", with_axe)
                 context.close()
         finally:
             browser.close()

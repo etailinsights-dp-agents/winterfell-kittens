@@ -25,12 +25,12 @@ WITH_BADGE = WIX_TEXT + "\n5 STAR RATINGS"
 BADGE_LEFT_OUT = [{"text": "5 STAR RATINGS", "why": "No source."}]
 
 BASELINE = {
-    "path": "/kittens",
+    "path": "/faqs",
     "captured": "2026-12-26",
     "source": "a test",
     "title": "Kittens | Winterfellcats",
     "description": "Siberian kittens\n\nraised at home.",
-    "canonical": "https://www.winterfellsiberiankittens.com/kittens",
+    "canonical": "https://www.winterfellsiberiankittens.com/faqs",
     "h1": ["Kittens raised at home"],
     "structured_data": [],
     "text": WIX_TEXT,
@@ -42,7 +42,7 @@ BODY = """<h1>Kittens raised at home</h1>
 
 
 def built(body: str = BODY, title: str = "Kittens | Winterfellcats", description: str = "Siberian kittens raised at home.",
-          canonical: str = "https://www.winterfellsiberiankittens.com/kittens", head: str = ""):
+          canonical: str = "https://www.winterfellsiberiankittens.com/faqs", head: str = ""):
     return read_page(
         f'<!DOCTYPE html><html lang="en"><head><title>{title}</title><meta name="description" content="{description}">'
         f'<link rel="canonical" href="{canonical}">{head}</head><body><nav>Menu words</nav><main>{body}</main></body></html>')
@@ -120,6 +120,28 @@ def test_a_wix_page_with_no_top_heading_accepts_the_new_one_only_as_a_listed_cha
     assert compare(none, built(body=BODY.replace("<h1>", "<h2>").replace("</h1>", "</h2>")), VALUES).problems != []
 
 
+def test_a_top_heading_may_be_reworded_or_become_text_when_the_baseline_says_so():
+    wix = baseline(h1=["Kittens raised at home", "Reserved Kittens Section", "Discover your companion."],
+                   text=WIX_TEXT + "\nReserved Kittens Section\nDiscover your companion.")
+    body = BODY + "<p>Discover your companion.</p><h2>Reserved kittens</h2>"
+    unlisted = compare(wix, built(body), VALUES)
+    assert "the top heading 'Reserved Kittens Section' is no longer a heading on the page" in " ".join(unlisted.problems)
+
+    wix["changes"] = [
+        {"what": "heading", "was": "Reserved Kittens Section", "now": "Reserved kittens", "why": "A section heading."},
+        {"what": "heading", "was": "Discover your companion.", "now": "Discover your companion.", "as": "text", "why": "A line of text."},
+    ]
+    listed = compare(wix, built(body), VALUES)
+    assert listed.problems == []
+    assert "h1: 'Reserved Kittens Section' is now the heading 'Reserved kittens'. A section heading." in listed.lines
+    assert "h1: 'Discover your companion.' is now the text 'Discover your companion.'. A line of text." in listed.lines
+
+    gone = compare(wix, built(BODY), VALUES)
+    assert gone.problems[:2] == [
+        "the baseline says the top heading 'Reserved Kittens Section' becomes 'Reserved kittens', but that is not a heading on the page.",
+        "the baseline says the top heading 'Discover your companion.' becomes 'Discover your companion.', but that is not in the page's text."]
+
+
 def test_business_markup_must_be_carried_over():
     marked = baseline(structured_data=["WebSite", "LocalBusiness"])
     with_one = '<script type="application/ld+json">{"@type": "WebSite", "name": "x"}</script>'
@@ -173,44 +195,49 @@ def write_baseline(folder: Path, name: str, data) -> Path:
 
 
 @pytest.mark.parametrize("change, message", [
-    (lambda data: data.pop("title"), "kittens.yml has no title."),
-    (lambda data: data.pop("text"), "kittens.yml has no text."),
+    (lambda data: data.pop("title"), "faqs.yml has no title."),
+    (lambda data: data.pop("text"), "faqs.yml has no text."),
     (lambda data: data.update(h1="Kittens"), "h1 must be a list"),
-    (lambda data: data.update(changes=[{"what": "text", "now": "x", "why": "y"}]), "each change needs what: title, description or h1"),
+    (lambda data: data.update(changes=[{"what": "text", "now": "x", "why": "y"}]), "each change needs what: title, description, h1 or heading"),
     (lambda data: data.update(changes=[{"what": "title", "now": "x"}]), "the change to title needs both now and why"),
     (lambda data: data.update(not_carried_over=[{"text": "x"}]), "each entry under not_carried_over needs text and why"),
-], ids=["no-title", "no-text", "h1-not-a-list", "unknown-change", "change-without-reason", "left-out-without-reason"])
+    (lambda data: data.update(changes=[{"what": "heading", "was": "Not a heading there", "now": "x", "why": "y"}]),
+     "the heading change names 'Not a heading there', which is not one of the top headings under h1"),
+    (lambda data: data.update(changes=[{"what": "heading", "was": "Kittens raised at home", "now": "x", "as": "link", "why": "y"}]),
+     "a heading change is as: heading or text. Found 'link'"),
+], ids=["no-title", "no-text", "h1-not-a-list", "unknown-change", "change-without-reason", "left-out-without-reason",
+        "heading-not-listed", "heading-as-unknown"])
 def test_a_baseline_with_a_mistake_is_refused(tmp_path, change, message):
     data = baseline()
     change(data)
-    _, problems = load_baseline(write_baseline(tmp_path, "kittens.yml", data))
+    _, problems = load_baseline(write_baseline(tmp_path, "faqs.yml", data))
     assert any(message in problem for problem in problems), problems
 
 
 def test_a_baseline_that_is_not_yaml_is_refused(tmp_path):
-    _, problems = load_baseline(write_baseline(tmp_path, "kittens.yml", "title: [unclosed"))
-    assert "kittens.yml is not valid YAML" in problems[0]
+    _, problems = load_baseline(write_baseline(tmp_path, "faqs.yml", "title: [unclosed"))
+    assert "faqs.yml is not valid YAML" in problems[0]
 
 
 # A whole site
 
 @pytest.fixture
 def rebuilt(scratch, tmp_path) -> tuple[Path, Path]:
-    """A scratch copy where /kittens is rebuilt too, with its baseline: (source, site)."""
-    add_page(scratch, "/kittens", body=BODY)
-    file = scratch / "pages" / "kittens.md"
-    file.write_text(file.read_text().replace("title: Page at /kittens", 'title: "Kittens | Winterfellcats"')
-                    .replace("description: What the page at /kittens is about.", "description: Siberian kittens raised at home."))
-    write_baseline(scratch / "site-backup" / "baseline", "kittens.yml", baseline())
+    """A scratch copy where /faqs is rebuilt too, with its baseline: (source, site)."""
+    add_page(scratch, "/faqs", body=BODY)
+    file = scratch / "pages" / "faqs.md"
+    file.write_text(file.read_text().replace("title: Page at /faqs", 'title: "Kittens | Winterfellcats"')
+                    .replace("description: What the page at /faqs is about.", "description: Siberian kittens raised at home."))
+    write_baseline(scratch / "site-backup" / "baseline", "faqs.yml", baseline())
     process = build(scratch, tmp_path / "site", staging=True)
     assert process.returncode == 0, output(process)
     return scratch, tmp_path / "site"
 
 
-def test_the_repo_today_passes_with_the_home_page_compared(preview_site):
+def test_the_repo_today_passes_with_its_three_rebuilt_pages_compared(preview_site):
     report = check(preview_site, ROOT, LEGACY)
     assert report.all_problems == []
-    assert [page.path for page in report.pages] == ["/"]
+    assert [page.path for page in report.pages] == ["/", "/availablekittens", "/kittens"]
     lines = report.pages[0].lines
     assert lines[:3] == ["title: unchanged", "description: unchanged", "canonical: unchanged"]
     assert any(line.startswith("h1: changed on purpose to 'Winterfell Siberian Kittens'.") for line in lines)
@@ -219,25 +246,51 @@ def test_the_repo_today_passes_with_the_home_page_compared(preview_site):
     assert lines[-1] == "text: 99% of 282 distinct words kept. Not on the new page: shares"
 
 
+def test_available_kittens_keeps_its_title_its_headings_and_its_words(preview_site):
+    lines = check(preview_site, ROOT, LEGACY).pages[1].lines
+    assert lines[0] == "title: unchanged" and lines[2] == "canonical: unchanged"
+    assert lines[1].startswith("description: changed on purpose. A stand-in."), "the Wix description is still to be read"
+    assert any(line.startswith("h1: changed on purpose to 'Available kittens'.") for line in lines)
+    assert any(line.startswith("h1: 'Reserved Kittens Section' is now the heading 'Reserved kittens'.") for line in lines)
+    assert "h1: 'Upcoming Litters' is still a heading on the page" in lines
+    assert lines[-1] == "text: 99% of 636 distinct words kept. Not on the new page: after, below, send"
+
+
+def test_the_kitten_gallery_keeps_every_word_of_its_wix_page(preview_site):
+    lines = check(preview_site, ROOT, LEGACY).pages[2].lines
+    assert lines[0] == "title: unchanged"
+    assert lines[1] == "description: changed on purpose. The Wix page has none, and every page needs its own."
+    assert any(line.startswith("h1: changed on purpose to 'Available Siberian Kittens'.") for line in lines)
+    assert any(line.startswith("h1: 'Discover your future Winterfell companion.' is now the text") for line in lines)
+    assert "h1: 'Kittens List' is still a heading on the page" in lines
+    assert lines[-1] == "text: 100% of 59 distinct words kept"
+
+
+def test_no_baseline_names_a_buyer():
+    import check_privacy
+    for file in sorted((ROOT / "site-backup" / "baseline").glob("*.yml")):
+        assert check_privacy.buyer_lines(file.read_text(encoding="utf-8")) == [], file.name
+
+
 def test_a_second_rebuilt_page_is_compared_too(rebuilt):
     source, site = rebuilt
     report = check(site, source, LEGACY)
     assert report.all_problems == []
-    assert sorted(page.path for page in report.pages) == ["/", "/kittens"]
+    assert sorted(page.path for page in report.pages) == ["/", "/availablekittens", "/faqs", "/kittens"]
 
 
 def test_a_page_rebuilt_without_a_baseline_fails(rebuilt):
     source, site = rebuilt
-    (source / "site-backup" / "baseline" / "kittens.yml").unlink()
+    (source / "site-backup" / "baseline" / "faqs.yml").unlink()
     assert check(site, source, LEGACY).all_problems == [
-        "/kittens is built, but site-backup/baseline/ has no baseline for it. Write what the Wix page said before the page is rebuilt."]
+        "/faqs is built, but site-backup/baseline/ has no baseline for it. Write what the Wix page said before the page is rebuilt."]
 
 
 def test_a_baseline_may_wait_for_its_page(scratch, preview_site):
-    write_baseline(scratch / "site-backup" / "baseline", "kittens.yml", baseline())
+    write_baseline(scratch / "site-backup" / "baseline", "faqs.yml", baseline())
     report = check(preview_site, scratch, LEGACY)
-    assert report.ok and report.waiting == ["/kittens"]
-    assert "A baseline is ready for these pages, which are not built yet: /kittens." in check_parity.markdown(report)
+    assert report.ok and report.waiting == ["/faqs"]
+    assert "A baseline is ready for these pages, which are not built yet: /faqs." in check_parity.markdown(report)
 
 
 def test_a_baseline_for_an_address_that_is_not_kept_or_a_second_one_fails(scratch, preview_site):
@@ -272,7 +325,7 @@ def test_the_home_page_follows_a_new_business_name_without_touching_the_baseline
 
 def test_command_line(preview_site, tmp_path, capsys):
     assert check_parity.main(["--site", str(preview_site), "--report", str(tmp_path / "parity.md")]) == 0
-    assert (tmp_path / "parity.md").read_text().startswith("## Ranking parity\n\n**Passed.** 1 rebuilt page compared")
+    assert (tmp_path / "parity.md").read_text().startswith("## Ranking parity\n\n**Passed.** 3 rebuilt pages compared")
     broken = shutil.copytree(preview_site, tmp_path / "broken")
     home = broken / "index.html"
     home.write_text(home.read_text(encoding="utf-8").replace("<title>WinterfellCats", "<title>Winterfell Cats"), encoding="utf-8")
