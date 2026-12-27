@@ -850,6 +850,7 @@ Cutover starts only when every box under Before is ticked, and the Wix plan stay
 - [ ] The owner has signed off staging and the fact sheet
 - [ ] The Search Console baseline is exported
 - [ ] A full backup of the Wix site, with original photos, is stored outside Wix
+- [ ] The kitten and litter records are brought up to date with the Wix pages in the week of the cutover, and the baselines of the two kitten pages are read again
 - [ ] The domain’s registrar and DNS login are confirmed, and any email records on the domain are noted
 - [ ] The cutover date avoids her busiest season for enquiries
 - [ ] The DNS time-to-live is lowered at least a week ahead
